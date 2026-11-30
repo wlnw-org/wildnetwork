@@ -14,8 +14,10 @@ BirdWeather-derived rows are never exported: redistribution has not been agreed 
 Acartia and Orcasound are not exported either while their licence is "unknown-pending" (src/config/sources.json),
 events or aggregates; any record tagged "unknown-pending" is skipped whatever its source. OBIS records keep their own
 licence: CC0 and CC BY go to events/, CC BY-NC only to noncommercial/, anything else is never stored. Tests: python3 -m unittest scripts/test_aws_export.py
-Station coordinates are generalised to about 1 km (0.01 degree); species listed in
-scripts/sensitive_species.txt (one scientific name per line, optional) are generalised to 0.1 degree.
+Station coordinates are generalised to about 1 km (0.01 degree). Taxa listed in scripts/sensitive_species.txt
+(species, genus or family, matched on the record's species name and its genus, as on the live map) are generalised to
+whole degrees (about 110 km) and are never linked to the station that recorded them (deployment_id, sensor type and
+model are left empty), matching src/lib/sensitiveTaxa.ts and src/lib/eventFeature.ts.
 
 Usage (on a machine with the production DATABASE_URL):
   pip install duckdb
@@ -52,13 +54,14 @@ def build_events(con, src: str = "pg.public", sensitive: list[str] = ()) -> int:
     """Creates temp table ev with the exportable events from schema `src`; returns how many were dropped for licence."""
     con.execute("CREATE OR REPLACE TEMP TABLE sensitive(name TEXT)")
     if sensitive:
-        con.executemany("INSERT INTO sensitive VALUES (?)", [(s,) for s in sensitive])
+        con.executemany("INSERT INTO sensitive VALUES (?)", [(s.strip().lower(),) for s in sensitive])
     con.execute(f"""
 CREATE OR REPLACE TEMP TABLE ev AS
 WITH base AS (
   SELECT e.*, COALESCE(e.license, CASE WHEN e.source_system NOT IN ('inaturalist','gbif') THEN 'cc-by' END) AS lic,
          d.sensor_type, d.sensor_model, d.coord_uncertainty_m, g.grp AS taxon_group,
-         (SELECT count(*) FROM sensitive s WHERE s.name = e.scientific_name) > 0 AS is_sensitive
+         (SELECT count(*) FROM sensitive s
+            WHERE s.name IN (lower(trim(e.scientific_name)), lower(split_part(trim(e.scientific_name), ' ', 1)))) > 0 AS is_sensitive
   FROM {src}.events e
   JOIN {src}.deployments d ON d.id = e.deployment_id
   LEFT JOIN {src}.species_group g ON g.scientific_name = e.scientific_name
@@ -68,10 +71,13 @@ SELECT
   event_id, '0.1' AS wdx_version, event_start, event_end, scientific_name, vernacular_name, taxon_rank, taxon_id,
   COALESCE(taxon_group, 'other') AS taxon_group, confidence, classifier_name, classifier_version, review_status,
   CAST(NULL AS VARCHAR) AS reviewed_by, CAST(NULL AS TIMESTAMPTZ) AS reviewed_at,
-  substr(md5(deployment_id), 1, 16) AS deployment_id, sensor_type, sensor_model,
-  ST_AsWKB(ST_Point(round(longitude, CASE WHEN is_sensitive THEN 1 ELSE 2 END),
-                    round(latitude,  CASE WHEN is_sensitive THEN 1 ELSE 2 END))) AS geometry,
-  greatest(COALESCE(coord_uncertainty_m, 0), CASE WHEN is_sensitive THEN 11000 ELSE 1100 END) AS coordinate_uncertainty_m,
+  CASE WHEN is_sensitive THEN NULL ELSE substr(md5(deployment_id), 1, 16) END AS deployment_id,
+  CASE WHEN is_sensitive THEN NULL ELSE sensor_type END AS sensor_type,
+  CASE WHEN is_sensitive THEN NULL ELSE sensor_model END AS sensor_model,
+  ST_AsWKB(ST_Point(round(longitude, CASE WHEN is_sensitive THEN 0 ELSE 2 END),
+                    round(latitude,  CASE WHEN is_sensitive THEN 0 ELSE 2 END))) AS geometry,
+  greatest(COALESCE(coord_uncertainty_m, 0), CASE WHEN is_sensitive THEN 111000 ELSE 1100 END) AS coordinate_uncertainty_m,
+  CASE WHEN is_sensitive THEN 'coordinates generalised to 1 degree, station withheld (sensitive taxon)' END AS data_generalizations,
   source_system, source_record_id, {SPDX} AS license,
   year(event_start) AS year, month(event_start) AS month, day(event_start) AS day
 FROM base

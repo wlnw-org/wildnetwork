@@ -75,6 +75,26 @@ class ExportExclusion(unittest.TestCase):
             self.assertNotIn("birdweather", sources)
             self.assertIn("gbif", sources)
 
+    def test_sensitive_taxa_whole_degrees_and_no_station(self):
+        # Matched like the live map: the species name or its genus, case-insensitive (here genus "Orcinus").
+        aws_export.build_events(self.con, "src", ["orcinus"])
+        rows = self.con.execute("""SELECT deployment_id, sensor_type, ST_X(ST_GeomFromWKB(geometry)), ST_Y(ST_GeomFromWKB(geometry)),
+            coordinate_uncertainty_m, data_generalizations FROM ev""").fetchall()
+        self.assertTrue(rows)
+        for dep, sensor, x, y, unc, gen in rows:
+            self.assertIsNone(dep)
+            self.assertIsNone(sensor)
+            self.assertEqual((x, y), (-123.0, 48.0))
+            self.assertGreaterEqual(unc, 111000)
+            self.assertTrue(gen)
+
+    def test_other_species_keep_station_and_1km(self):
+        aws_export.build_events(self.con, "src", ["Dugong dugon"])
+        dep, x, y, gen = self.con.execute("SELECT deployment_id, ST_X(ST_GeomFromWKB(geometry)), ST_Y(ST_GeomFromWKB(geometry)), data_generalizations FROM ev LIMIT 1").fetchone()
+        self.assertIsNotNone(dep)
+        self.assertEqual((x, y), (-122.6, 48.1))
+        self.assertIsNone(gen)
+
 
 if __name__ == "__main__":
     unittest.main()
