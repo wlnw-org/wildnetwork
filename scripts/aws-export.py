@@ -26,9 +26,12 @@ Usage (on a machine with the production DATABASE_URL):
   aws s3 sync out/noncommercial/events/ s3://wildnetwork-open-data/noncommercial/events/ --profile wildnetwork-open-data
   aws s3 sync out/ s3://wildnetwork-open-data/ --delete --exclude 'events/*' --exclude 'noncommercial/events/*' --profile wildnetwork-open-data
 
-Events are append-only in the bucket: raw events leave the database after their live window (30 days for devices), so
-never sync events/ with --delete, or days that are no longer in the database would be removed from the archive.
-Run at least every three weeks so no device day is missed. Aggregates and the manifest are replaced each run.
+Events are append-only in the bucket: raw events leave the database after their live window (iNaturalist 7 days,
+devices 30 days), so never sync events/ with --delete, or days that are no longer in the database would be removed from
+the archive. For the same reason a weekly run must not rewrite older day partitions with fewer rows: set EVENT_DAYS=7
+(as .github/workflows/open-data-export.yml does) to export only the 7 full days before today, so each day is written
+once while every source still holds it. Without EVENT_DAYS everything in the database is exported (first snapshot).
+Aggregates and the manifest are replaced each run.
 """
 import datetime, hashlib, json, os, pathlib, sys
 
@@ -107,6 +110,10 @@ def main():
     sens_file = pathlib.Path(__file__).with_name("sensitive_species.txt")
     sensitive = [l.strip() for l in sens_file.read_text().splitlines() if l.strip() and not l.startswith("#")] if sens_file.exists() else []
     dropped = build_events(con, "pg.public", sensitive)
+    event_days = int(os.environ["EVENT_DAYS"]) if os.environ.get("EVENT_DAYS") else None
+    if event_days:
+        con.execute(f"DELETE FROM ev WHERE CAST(event_start AS DATE) < current_date - INTERVAL {event_days} DAY "
+                    "OR CAST(event_start AS DATE) >= current_date")
 
     def copy(query: str, path: pathlib.Path, partition: str):
         path.mkdir(parents=True, exist_ok=True)
@@ -127,6 +134,7 @@ def main():
         "events_dropped_no_open_licence": dropped,
     }
     manifest = {"snapshot": datetime.date.today().isoformat(), "wdx_version": "0.1", "excluded_sources": list(EXCLUDED_SOURCES),
+                "event_days": event_days,
                 "row_counts": counts, "files": files}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print(json.dumps(counts), len(files), "files")
