@@ -32,11 +32,10 @@ s3://wildnetwork-open-data/
 │   └── species_weekly/                one row per species, 5-degree cell, ISO week and source
 │       └── year=2026/part-000.parquet
 └── noncommercial/                     CC BY-NC records only, same layout and columns
-    ├── events/year=YYYY/month=MM/day=DD/
-    └── aggregates/species_daily/ and species_weekly/
+    └── events/year=YYYY/month=MM/day=DD/
 ```
 
-**Open and non-commercial data are kept apart.** Everything under `events/` and `aggregates/` is CC0 or CC BY and can be used for any purpose, including commercial use. Records whose observers chose CC BY-NC (mostly from iNaturalist) are published only under `noncommercial/`, with the same layout and columns, so you can include or exclude them with a single path.
+**Open and non-commercial data are kept apart.** Everything under `events/` and `aggregates/` is CC0 or CC BY and can be used for any purpose, including commercial use. Records whose observers chose CC BY-NC (mostly from iNaturalist) are published only under `noncommercial/events/`, with the same layout and columns, so you can include or exclude them with a single path.
 
 Partitions use Hive-style `key=value` folder names, so DuckDB, Polars, PyArrow, Spark and Amazon Athena can prune by date automatically.
 

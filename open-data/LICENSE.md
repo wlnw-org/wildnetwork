@@ -22,7 +22,7 @@ When you publish work that uses this data, please cite the dataset and credit th
 - **Format:** Wildlife Detection Exchange (WDX), doi:10.5281/zenodo.22200864
 - **Sources:** each row names its `source_system` and `source_record_id`. iNaturalist and GBIF records should be credited to their observers and publishers as their licences require. Contributed station records (`source_system = wdx`) are credited to Wildlife Network contributors.
 
-The aggregates under `aggregates/` and `noncommercial/aggregates/` are derived only from records in the same prefix, so they carry the licence of those records.
+The aggregates under `aggregates/` are built only from CC0 and CC BY sources.
 
 Locations are generalised before publication (private stations to about 1 km, sensitive taxa to whole degrees with the station withheld). Please do not attempt to recover exact locations.
 
