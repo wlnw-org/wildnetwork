@@ -28,6 +28,10 @@ jobs:
           DATABASE_URL: ${{ secrets.EXPORT_DATABASE_URL }}
           EVENT_DAYS: "7"
         run: python scripts/aws-export.py out
+      - name: Add README, LICENSE and the WDX schema
+        run: |
+          cp open-data/README.md open-data/LICENSE.md out/
+          mkdir -p out/schema && cp src/lib/wdx/detection-event.schema.json out/schema/
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::503567824258:role/wlnw-open-data-export
