@@ -1,4 +1,4 @@
-# Wildlife Network (formerly WildNetwork) open wildlife detections (WDX) on AWS
+# Wildlife Network open wildlife detections (WDX) on AWS
 
 Open snapshots of [Wildlife Network](https://wlnw.org), a free, open live map of wildlife detections from community acoustic stations, AI camera traps and citizen science. Every record is a [WDX](https://github.com/arunrajiah/wildlife-detection-exchange) (Wildlife Detection Exchange) event: one machine or community detection with the species, time, place, the AI model and version that made it, its confidence score, the station's listening effort, and a human review status.
 
@@ -59,7 +59,7 @@ Partitions use Hive-style `key=value` folder names, so DuckDB, Polars, PyArrow, 
 | `reviewed_by` / `reviewed_at` | string / timestamp | Who reviewed the record and when (institution or pseudonymous reviewer id) |
 | `deployment_id` | string | Station identifier (stable, not personally identifying) |
 | `sensor_type` | string | `acoustic-recorder`, `camera-trap` or `other` |
-| `sensor_model` | string | e.g. `BirdNET-Pi`, `WildNetwork Base Pi`, `AudioMoth` |
+| `sensor_model` | string | e.g. `BirdNET-Pi`, `Wildlife Network Base`, `AudioMoth` |
 | `geometry` | point (WKB, EPSG:4326) | Station location, **generalised**: private stations rounded to about 1 km; sensitive taxa (listed in `scripts/sensitive_species.txt`, matched by species and genus) rounded to whole degrees, with the station withheld |
 | `coordinate_uncertainty_m` | double | Radius covering the generalisation and GPS error |
 | `data_generalizations` | string | Set when a record was generalised beyond 1 km (sensitive taxa), following the Darwin Core term of the same name |
