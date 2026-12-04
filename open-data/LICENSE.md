@@ -1,4 +1,4 @@
-# Licence terms for s3://wildnetwork-open-data
+# Licence terms for s3://wildlife-network-open-data
 
 This bucket holds records from several sources, and **each row carries its own licence** in the `license` column (an SPDX identifier). There is no single licence for the whole bucket.
 
@@ -18,7 +18,7 @@ Licence texts:
 
 When you publish work that uses this data, please cite the dataset and credit the original sources:
 
-- **Dataset:** Rajiah, A. (2026). Wildlife Network open wildlife detections (WDX). https://registry.opendata.aws/wildnetwork-wdx
+- **Dataset:** Rajiah, A. (2026). Wildlife Network open wildlife detections (WDX). https://registry.opendata.aws/wildlife-network-wdx
 - **Format:** Wildlife Detection Exchange (WDX), doi:10.5281/zenodo.22200864
 - **Sources:** each row names its `source_system` and `source_record_id`. iNaturalist and GBIF records should be credited to their observers and publishers as their licences require. Contributed station records (`source_system = wdx`) are credited to Wildlife Network contributors.
 

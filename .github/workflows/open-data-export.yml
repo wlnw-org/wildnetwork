@@ -1,5 +1,5 @@
 name: Open data export
-# Weekly snapshot to s3://wildnetwork-open-data (AWS Open Data Sponsorship Program; registry entry awslabs/open-data-registry#3401).
+# Weekly snapshot to s3://wildlife-network-open-data (AWS Open Data Sponsorship Program; registry entry awslabs/open-data-registry#3401).
 # Exception to "no server credentials in GitHub" (agreed by Arun 2026-11-30): secret EXPORT_DATABASE_URL is the read-only
 # Postgres role wlnw_export (SELECT on events, deployments, species_group, species_daily, species_weekly only, read-only
 # transactions). AWS has no stored keys: GitHub OIDC assumes role wlnw-open-data-export, which can only write to this bucket,
@@ -38,8 +38,8 @@ jobs:
           aws-region: us-east-1
       - name: Upload (events append-only, aggregates and manifest replaced)
         run: |
-          aws s3 sync out/events/ s3://wildnetwork-open-data/events/ --only-show-errors
-          aws s3 sync out/noncommercial/events/ s3://wildnetwork-open-data/noncommercial/events/ --only-show-errors
-          aws s3 sync out/ s3://wildnetwork-open-data/ --delete --exclude 'events/*' --exclude 'noncommercial/events/*' --only-show-errors
+          aws s3 sync out/events/ s3://wildlife-network-open-data/events/ --only-show-errors
+          aws s3 sync out/noncommercial/events/ s3://wildlife-network-open-data/noncommercial/events/ --only-show-errors
+          aws s3 sync out/ s3://wildlife-network-open-data/ --delete --exclude 'events/*' --exclude 'noncommercial/events/*' --only-show-errors
       - name: Check the public copy
-        run: curl -fsS https://wildnetwork-open-data.s3.amazonaws.com/manifest.json | python -c "import sys, json; d = json.load(sys.stdin); print(d['snapshot'], d['row_counts'])"
+        run: curl -fsS https://wildlife-network-open-data.s3.amazonaws.com/manifest.json | python -c "import sys, json; d = json.load(sys.stdin); print(d['snapshot'], d['row_counts'])"

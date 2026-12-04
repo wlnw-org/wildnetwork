@@ -4,7 +4,7 @@ Open snapshots of [Wildlife Network](https://wlnw.org), a free, open live map of
 
 > **Status: live since 30 November 2026**, hosted through the AWS Open Data Sponsorship Program. A new weekly snapshot is added every Monday (UTC); `manifest.json` gives the latest snapshot date, row counts and file checksums.
 
-- **Location:** `s3://wildnetwork-open-data/` in `us-east-1` (public, no AWS account or credentials needed)
+- **Location:** `s3://wildlife-network-open-data/` in `us-east-1` (public, no AWS account or credentials needed)
 - **Format:** Apache Parquet (GeoParquet for point data), partitioned by date; the WDX JSON Schema alongside
 - **Update frequency:** weekly snapshot (every Monday, UTC), plus a full re-export when the WDX schema version changes
 - **Scale today:** more than 23,000 sensors, about 334 million detections and 52,000 species represented on Wildlife Network (live figures at `https://wlnw.org/api/v1/status`)
@@ -17,7 +17,7 @@ Tens of thousands of low-cost acoustic stations (BirdNET-Pi, BirdNET-Go, BirdWea
 ## Bucket layout
 
 ```
-s3://wildnetwork-open-data/
+s3://wildlife-network-open-data/
 ├── README.md                          this document
 ├── LICENSE.md                         licence terms per source (see below)
 ├── manifest.json                      latest snapshot date, row counts, file list, checksums
@@ -105,7 +105,7 @@ Please cite the dataset (see below) and credit the underlying sources when you p
 With no AWS account (anonymous):
 
 ```bash
-aws s3 ls --no-sign-request s3://wildnetwork-open-data/
+aws s3 ls --no-sign-request s3://wildlife-network-open-data/
 ```
 
 DuckDB, straight from S3:
@@ -114,7 +114,7 @@ DuckDB, straight from S3:
 INSTALL httpfs; LOAD httpfs;
 SET s3_region='us-east-1';
 SELECT scientific_name, sum(count) AS detections
-FROM read_parquet('s3://wildnetwork-open-data/aggregates/species_weekly/*/*.parquet', hive_partitioning=true)
+FROM read_parquet('s3://wildlife-network-open-data/aggregates/species_weekly/*/*.parquet', hive_partitioning=true)
 WHERE cell_lat = 10 AND cell_lon = 75          -- 10-15 N, 75-80 E: Kerala, central Tamil Nadu, southern Karnataka
 GROUP BY 1 ORDER BY 2 DESC LIMIT 20;
 ```
@@ -127,7 +127,7 @@ The same data is served by the Wildlife Network public API (no key): `https://wl
 
 ## Citation
 
-> Rajiah, A. (2026). Wildlife Network open wildlife detections (WDX). Accessed [date] from https://registry.opendata.aws/wildnetwork-wdx. WDX format: doi:10.5281/zenodo.22200864.
+> Rajiah, A. (2026). Wildlife Network open wildlife detections (WDX). Accessed [date] from https://registry.opendata.aws/wildlife-network-wdx. WDX format: doi:10.5281/zenodo.22200864.
 
 ## Related
 

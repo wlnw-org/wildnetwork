@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Weekly open-data snapshot for the AWS Open Data bucket (s3://wildnetwork-open-data/).
+"""Weekly open-data snapshot for the AWS Open Data bucket (s3://wildlife-network-open-data/).
 
 Reads the production database read-only and writes Parquet in the layout documented in
-arunrajiah/open-data-examples/wildnetwork-wdx/README.md:
+arunrajiah/open-data-examples/wildlife-network-wdx/README.md:
 
   out/events/year=YYYY/month=MM/day=DD/*.parquet          CC0 and CC BY records
   out/aggregates/species_daily/year=YYYY/*.parquet
@@ -22,9 +22,9 @@ model are left empty), matching src/lib/sensitiveTaxa.ts and src/lib/eventFeatur
 Usage (on a machine with the production DATABASE_URL):
   pip install duckdb
   DATABASE_URL=postgres://... python3 scripts/aws-export.py out
-  aws s3 sync out/events/ s3://wildnetwork-open-data/events/ --profile wildnetwork-open-data
-  aws s3 sync out/noncommercial/events/ s3://wildnetwork-open-data/noncommercial/events/ --profile wildnetwork-open-data
-  aws s3 sync out/ s3://wildnetwork-open-data/ --delete --exclude 'events/*' --exclude 'noncommercial/events/*' --profile wildnetwork-open-data
+  aws s3 sync out/events/ s3://wildlife-network-open-data/events/ --profile wildnetwork-open-data
+  aws s3 sync out/noncommercial/events/ s3://wildlife-network-open-data/noncommercial/events/ --profile wildnetwork-open-data
+  aws s3 sync out/ s3://wildlife-network-open-data/ --delete --exclude 'events/*' --exclude 'noncommercial/events/*' --profile wildnetwork-open-data
 
 Events are append-only in the bucket: raw events leave the database after their live window (iNaturalist 7 days,
 devices 30 days), so never sync events/ with --delete, or days that are no longer in the database would be removed from
