@@ -194,7 +194,7 @@
         }
       },
       "post": {
-        "summary": "Push WDX 0.1 or 0.2 detection events (single event, JSON array or NDJSON, up to 5,000 per request)",
+        "summary": "Push WDX 0.1 to 0.5 detection events (single event, JSON array or NDJSON, up to 5,000 per request). Events that share a group (0.5) count once per species per group",
         "security": [
           {
             "bearer": []

@@ -1,11 +1,11 @@
-// Mirrors wildlife-detection-exchange v0.4 (v0.1 to v0.3 events are also valid) (schema/detection-event.schema.json).
+// Mirrors wildlife-detection-exchange v0.5 (v0.1 to v0.4 events are also valid) (schema/detection-event.schema.json).
 export type SensorType = "acoustic-recorder" | "camera-trap" | "other";
 export type TaxonRank = "species" | "genus" | "family" | "order" | "class" | "unranked";
 export type ReviewStatus = "unreviewed" | "confirmed" | "rejected" | "uncertain";
 export type MediaType = "audio" | "image" | "video";
 
 export interface WdxEvent {
-  wdx: "0.1" | "0.2" | "0.3" | "0.4";
+  wdx: "0.1" | "0.2" | "0.3" | "0.4" | "0.5";
   eventId: string;
   eventStart: string;
   eventEnd?: string;
@@ -44,5 +44,7 @@ export interface WdxEvent {
   source: { system: string; systemVersion?: string; sourceRecordId?: string; provider?: string; trusted?: boolean; providerUrl?: string; occurrenceId?: string; institutionCode?: string };
   license?: string;
   /** v0.4: the dataset the event belongs to, for credit. */
+  /** v0.5: events of one burst, visit, track or bout. Scoped to source.system + deployment.deploymentId; counted once per taxon. */
+  group?: { groupId: string; type?: "sequence" | "visit" | "track" | "bout" | "other" };
   dataset?: { datasetId: string; title?: string; rightsHolder?: string; recordedBy?: string[]; citation?: string; doi?: string; url?: string };
 }
