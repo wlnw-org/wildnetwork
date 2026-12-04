@@ -33,6 +33,23 @@ export async function upsertDeployments(rows: { id: string; source_system: strin
 }
 
 /**
+ * One event per eventId within a batch. A single INSERT ... ON CONFLICT cannot touch the same row twice, so an
+ * eventId repeated in one batch (for example where a connector's passes overlap) would fail the whole pull.
+ * Same rule as across batches: the later review.reviewedAt wins, otherwise the later one in the batch.
+ */
+export function dedupeBatch(events: WdxEvent[]): WdxEvent[] {
+  const byId = new Map<string, WdxEvent>();
+  for (const e of events) {
+    const prev = byId.get(e.eventId);
+    const prevAt = prev?.review?.reviewedAt ? Date.parse(prev.review.reviewedAt) : NaN;
+    const curAt = e.review?.reviewedAt ? Date.parse(e.review.reviewedAt) : NaN;
+    if (prev && !Number.isNaN(prevAt) && (Number.isNaN(curAt) || prevAt > curAt)) continue;
+    byId.set(e.eventId, e);
+  }
+  return [...byId.values()];
+}
+
+/**
  * Upsert a batch of already-validated WDX events.
  * Dedupe rule (WDX 0.1): same eventId, later review.reviewedAt wins; otherwise later-received wins.
  */
@@ -77,7 +94,7 @@ export async function ingestEvents(events: WdxEvent[], opts: { keepRaw?: boolean
   if (events.length === 0) return { received: 0, inserted: 0, updated: 0 };
   // Lost species never reach the public tables: they go to the private review queue instead.
   const received = events.length;
-  events = await holdEvents(events);
+  events = await holdEvents(dedupeBatch(events));
   const held = received - events.length;
   if (events.length === 0) return { received, inserted: 0, updated: 0, held };
 

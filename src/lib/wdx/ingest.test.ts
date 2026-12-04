@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { eventRow } from "./ingest";
+import { dedupeBatch, eventRow } from "./ingest";
 import { validateWdx } from "./validate";
 import type { WdxEvent } from "./types";
 
@@ -35,4 +35,20 @@ test("no field from the detections layout is lost on the way into the events tab
   assert.equal(row.scientific_name, "Psittacula krameri");
   assert.equal(row.classifier_name, "BirdNET");
   assert.equal(row.deployment_id, "birdnet-go:wnb_test");
+});
+
+test("dedupeBatch keeps one event per eventId (a repeated id would fail ON CONFLICT)", () => {
+  const base = { wdx: "0.1", eventStart: "2026-12-04T05:00:00Z",
+    deployment: { deploymentId: "s1", latitude: 13, longitude: 80, sensorType: "acoustic-recorder" },
+    detection: { scientificName: "Pipistrellus pipistrellus", confidence: 0.9, classifier: { name: "x", version: "1" } },
+    source: { system: "birdweather", sourceRecordId: "1" } } as unknown as WdxEvent;
+  const a = { ...base, eventId: "birdweather:1" } as WdxEvent;
+  const b = { ...base, eventId: "birdweather:1", detection: { ...base.detection, confidence: 0.95 } } as WdxEvent;
+  const c = { ...base, eventId: "birdweather:2" } as WdxEvent;
+  const out = dedupeBatch([a, b, c]);
+  assert.equal(out.length, 2);
+  assert.equal(out.find((e) => e.eventId === "birdweather:1")!.detection.confidence, 0.95);
+  const reviewed = { ...a, review: { status: "confirmed", reviewedAt: "2026-12-04T06:00:00Z" } } as WdxEvent;
+  const unreviewedLater = { ...a, review: { status: "unreviewed" } } as WdxEvent;
+  assert.equal(dedupeBatch([reviewed, unreviewedLater])[0].review!.status, "confirmed");
 });
