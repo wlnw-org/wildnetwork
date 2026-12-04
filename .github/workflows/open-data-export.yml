@@ -36,10 +36,11 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::503567824258:role/wlnw-open-data-export
           aws-region: us-east-1
-      - name: Upload (events append-only, aggregates and manifest replaced)
+      - name: Upload (events and daily counts append-only, weekly counts and manifest replaced)
         run: |
           aws s3 sync out/events/ s3://wildlife-network-open-data/events/ --only-show-errors
           aws s3 sync out/noncommercial/events/ s3://wildlife-network-open-data/noncommercial/events/ --only-show-errors
-          aws s3 sync out/ s3://wildlife-network-open-data/ --delete --exclude 'events/*' --exclude 'noncommercial/events/*' --only-show-errors
+          aws s3 sync out/aggregates/species_daily/ s3://wildlife-network-open-data/aggregates/species_daily/ --only-show-errors
+          aws s3 sync out/ s3://wildlife-network-open-data/ --delete --exclude 'events/*' --exclude 'noncommercial/events/*' --exclude 'aggregates/species_daily/*' --only-show-errors
       - name: Check the public copy
         run: curl -fsS https://wildlife-network-open-data.s3.amazonaws.com/manifest.json | python -c "import sys, json; d = json.load(sys.stdin); print(d['snapshot'], d['row_counts'])"

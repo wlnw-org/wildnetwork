@@ -28,7 +28,7 @@ s3://wildlife-network-open-data/
 │       └── part-000.parquet
 ├── aggregates/                        CC0 and CC BY only
 │   ├── species_daily/                 one row per species, 5-degree cell, day and source
-│   │   └── year=2026/part-000.parquet
+│   │   └── year=2026/month=12/day_of_month=4/data_0.parquet
 │   └── species_weekly/                one row per species, 5-degree cell, ISO week and source
 │       └── year=2026/part-000.parquet
 └── noncommercial/                     CC BY-NC records only, same layout and columns
@@ -79,7 +79,7 @@ Partitions use Hive-style `key=value` folder names, so DuckDB, Polars, PyArrow, 
 | `high_conf_count` | int32 | Detections with confidence 0.85 or higher (or the source's equivalent "very likely" class) |
 | `sites` | int32 | Distinct stations contributing (daily only; null when unknown) |
 
-Aggregates are the right input for movement and timing analyses: Wildlife Network's published indices use a species' **share** of all detections in a cell, never raw counts, so that more stations do not look like more animals. Methods: <https://wlnw.org/methods>.
+Daily counts are stored one folder per day and build up into a history from December 2026; weekly counts cover the longer past. Aggregates are the right input for movement and timing analyses: Wildlife Network's published indices use a species' **share** of all detections in a cell, never raw counts, so that more stations do not look like more animals. Methods: <https://wlnw.org/methods>.
 
 ## Licensing and sources
 

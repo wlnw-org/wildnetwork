@@ -5,7 +5,7 @@ Reads the production database read-only and writes Parquet in the layout documen
 arunrajiah/open-data-examples/wildlife-network-wdx/README.md:
 
   out/events/year=YYYY/month=MM/day=DD/*.parquet          CC0 and CC BY records
-  out/aggregates/species_daily/year=YYYY/*.parquet
+  out/aggregates/species_daily/year=YYYY/month=M/day_of_month=D/*.parquet
   out/aggregates/species_weekly/year=YYYY/*.parquet
   out/noncommercial/...                                    CC BY-NC records only (same layout)
   out/manifest.json                                        snapshot date, row counts, file list, sha256
@@ -24,14 +24,16 @@ Usage (on a machine with the production DATABASE_URL):
   DATABASE_URL=postgres://... python3 scripts/aws-export.py out
   aws s3 sync out/events/ s3://wildlife-network-open-data/events/ --profile wildnetwork-open-data
   aws s3 sync out/noncommercial/events/ s3://wildlife-network-open-data/noncommercial/events/ --profile wildnetwork-open-data
-  aws s3 sync out/ s3://wildlife-network-open-data/ --delete --exclude 'events/*' --exclude 'noncommercial/events/*' --profile wildnetwork-open-data
+  aws s3 sync out/aggregates/species_daily/ s3://wildlife-network-open-data/aggregates/species_daily/ --profile wildnetwork-open-data
+  aws s3 sync out/ s3://wildlife-network-open-data/ --delete --exclude 'events/*' --exclude 'noncommercial/events/*' --exclude 'aggregates/species_daily/*' --profile wildnetwork-open-data
 
 Events are append-only in the bucket: raw events leave the database after their live window (iNaturalist 7 days,
 devices 30 days), so never sync events/ with --delete, or days that are no longer in the database would be removed from
 the archive. For the same reason a weekly run must not rewrite older day partitions with fewer rows: set EVENT_DAYS=7
 (as .github/workflows/open-data-export.yml does) to export only the 7 full days before today, so each day is written
 once while every source still holds it. Without EVENT_DAYS everything in the database is exported (first snapshot).
-Aggregates and the manifest are replaced each run.
+Daily aggregates are append-only per day as well (never --delete): days older than the database's 28-day window stay
+in the archive. Weekly aggregates and the manifest are replaced each run.
 """
 import datetime, hashlib, json, os, pathlib, sys
 
@@ -95,7 +97,10 @@ def aggregate_query(table: str, src: str = "pg.public") -> str:
     datecol = "day" if table == "species_daily" else "week"
     cols = "day, source_system, scientific_name, vernacular_name, cell_lat, cell_lon, count, high_conf_count, sites" if table == "species_daily" \
         else "week, source_system, scientific_name, vernacular_name, cell_lat, cell_lon, count, high_conf_count"
-    return f"SELECT {cols}, year({datecol}) AS year FROM {src}.{table} WHERE source_system NOT IN ({excluded})"
+    # Daily counts are kept per day (year/month/day folders) so they build up into a history: the database keeps only
+    # the last 28 days, and each run rewrites just the days it still holds. Weekly counts stay one file per year.
+    parts = "year(day) AS year, month(day) AS month, day(day) AS day_of_month" if table == "species_daily" else f"year({datecol}) AS year"
+    return f"SELECT {cols}, {parts} FROM {src}.{table} WHERE source_system NOT IN ({excluded})"
 
 
 def main():
@@ -121,8 +126,8 @@ def main():
 
     copy("SELECT * FROM ev WHERE license <> 'CC-BY-NC-4.0'", out / "events", "year, month, day")
     copy("SELECT * FROM ev WHERE license = 'CC-BY-NC-4.0'", out / "noncommercial" / "events", "year, month, day")
-    for table in ("species_daily", "species_weekly"):
-        copy(aggregate_query(table), out / "aggregates" / table, "year")
+    copy(aggregate_query("species_daily"), out / "aggregates" / "species_daily", "year, month, day_of_month")
+    copy(aggregate_query("species_weekly"), out / "aggregates" / "species_weekly", "year")
 
     files = []
     for f in sorted(out.rglob("*.parquet")):
