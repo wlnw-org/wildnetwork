@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import { decryptWith, deriveKey, encryptWith } from "@/lib/cryptoBox";
 import { sql } from "@/lib/db";
 import { holdCounts } from "@/lib/lost";
 
@@ -11,13 +11,11 @@ const REST = "https://app.birdweather.com/api/v1";
 const GQL = "https://app.birdweather.com/graphql";
 const UA = "WildlifeNetwork/0.1 (+https://wlnw.org; arunrajiah@gmail.com)";
 
-const key = () => createHash("sha256").update(process.env.OPTIN_KEY ?? `optin:${process.env.CRON_SECRET ?? ""}`).digest();
+/** The secret behind the current key. Keep in step with currentKeySecrets() in src/lib/reencrypt.ts. */
+const key = () => deriveKey(process.env.OPTIN_KEY ?? `optin:${process.env.CRON_SECRET ?? ""}`);
 
 export function encryptToken(token: string): string {
-  const iv = randomBytes(12);
-  const c = createCipheriv("aes-256-gcm", key(), iv);
-  const data = Buffer.concat([c.update(token, "utf8"), c.final()]);
-  return [iv, c.getAuthTag(), data].map((b) => b.toString("base64url")).join(".");
+  return encryptWith(key(), token);
 }
 
 /** decryptToken, or null when the value was encrypted with a key this server does not have (see OPTIN_KEY in CLAUDE notes). */
@@ -27,10 +25,7 @@ export function tryDecrypt(enc: string | null): string | null {
 }
 
 export function decryptToken(enc: string): string {
-  const [iv, tag, data] = enc.split(".").map((s) => Buffer.from(s, "base64url"));
-  const d = createDecipheriv("aes-256-gcm", key(), iv);
-  d.setAuthTag(tag);
-  return Buffer.concat([d.update(data), d.final()]).toString("utf8");
+  return decryptWith(key(), enc);
 }
 
 async function rest<T>(token: string, path: string, params: Record<string, string> = {}): Promise<T> {
