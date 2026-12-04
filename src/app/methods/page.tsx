@@ -94,6 +94,12 @@ export default function Methods() {
           are private to the device&apos;s owner.
         </p>
 
+        <p className="mt-3" id="protected">
+          <b>Protected species.</b> Species, genera and families on the sensitive list (<code>scripts/sensitive_species.txt</code>) are never shown or exported finer
+          than 1 degree (about 110 km), are never named against a station or in place, area, site, study or project lists (they still count in the totals), and every
+          page or download that held one back says so, with the number left unnamed but never the names. <Link href="/help/site/protected-species" className="text-cyan-400 hover:underline">Why</Link>. Display only: no measure changes.
+        </p>
+
         <H2 id="effort">2. Correcting for observation effort</H2>
         <p>
           Raw counts mostly reflect where and how much people are listening. A cell with two hundred stations produces far more detections than a cell with

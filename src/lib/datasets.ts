@@ -7,7 +7,7 @@ import { GROUPS, GRP, UPLOAD_CHECK, minAcousticWeek } from "@/lib/methods";
 import { MAINTAINER } from "@/lib/projects";
 import { sendMail } from "@/lib/alerts";
 import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
-import { SITE } from "@/lib/site";
+import { PROTECTED_HELP, SITE } from "@/lib/site";
 import { STORAGE, databaseMb } from "@/lib/storage";
 import type { UploadRow } from "@/lib/uploadParse";
 import { collapseGroups } from "@/lib/wdx/group";
@@ -324,7 +324,10 @@ export async function exportCsv(d: Dataset): Promise<string> {
   const head = ["occurrenceID", "datasetID", "datasetName", "institutionCode", "rightsHolder", "recordedBy", "license", "basisOfRecord", "eventDate",
     "scientificName", "decimalLatitude", "decimalLongitude", "coordinateUncertaintyInMeters", "individualCount", "identificationVerificationStatus", "locationID", "confidence"];
   const people = d.people.map((p) => p.name).join(" | ");
-  const lines = [`# ${citation(d)}. Licence ${LICENSES[d.license]} (${LICENSE_URL[d.license]}).`, head.join(",")];
+  const rounded = rows.filter((r) => isSensitiveTaxon([r.scientific_name])).length;
+  // Said on the existing comment line (no extra line), so the column layout stays the same for parsers.
+  const held = rounded ? ` ${rounded} records of protected species are rounded to 1 degree with no site name (${SITE}${PROTECTED_HELP}).` : "";
+  const lines = [`# ${citation(d)}. Licence ${LICENSES[d.license]} (${LICENSE_URL[d.license]}).${held}`, head.join(",")];
   for (const r of rows) {
     const sensitive = isSensitiveTaxon([r.scientific_name]);
     const step = sensitive ? 1 : d.precision_km / 111;

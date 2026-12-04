@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProtectedNote from "@/components/ProtectedNote";
 import type { ReactNode } from "react";
 import HeroImage from "@/components/HeroImage";
 import { TR } from "@/components/TR";
@@ -127,11 +128,7 @@ export default function ProjectReportView({ p, r, draft }: { p: Project; r: Proj
         </details>
       )}
 
-      {r.hidden > 0 && (
-        <p className="mt-4 rounded-lg border border-white/10 bg-white/5 p-3 text-sm text-slate-300">
-          <TR k="**Locations hidden for protected species.** Protected species counted but not named here: {n}." v={{ n: r.hidden }} />
-        </p>
-      )}
+      <ProtectedNote hidden={r.hidden} className="mt-4 rounded-lg border border-white/10 bg-white/5 p-3 text-sm text-slate-300" />
 
       {r.datasets.length > 0 && (
         <>

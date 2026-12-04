@@ -2,6 +2,7 @@ import { sql } from "@/lib/db";
 import { METHODS_VERSION, minEffortDay } from "@/lib/methods";
 import { getClimate, getYearSpan, speciesStory, type DayPoint } from "@/lib/story";
 import { BOOT, interval, resample, rng, seedOf } from "@/lib/uncertainty";
+import { isSensitiveName } from "@/lib/sensitiveTaxa";
 
 
 /**
@@ -122,6 +123,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ name: string }
     sources: info[0]?.sources ?? [],
     methods: METHODS_VERSION,
     group: grp,
+    sensitive: isSensitiveName(name),
     // Plain language summary; each sentence comes from a fixed template, see /methods.
     story: speciesStory(name, days, climate, span, grp === "avian" ? 50 : 10),
     arrivalTemperature: climate,

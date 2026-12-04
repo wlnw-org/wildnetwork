@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ProtectedNote from "@/components/ProtectedNote";
 import { useEffect, useState } from "react";
 import { track } from "./Analytics";
 import AlertForm from "./AlertForm";
@@ -15,6 +16,8 @@ export interface SpeciesDetail {
   methods?: string;
   group?: string;
   story?: string[];
+  /** Protected species: positions are rounded to 1 degree and stations not named. */
+  sensitive?: boolean;
   daily: { day: string; n: number; high: number | null; effort: number; index: number; lat: number | null; latLow?: number | null; latHigh?: number | null; lon: number | null; cells: number; weather: { tmax: number | null; tmin: number | null; precip: number | null; wind: number | null; windDir: number | null } | null }[];
   cells: { lat: number; lon: number; n: number; recent: number | null; earlier: number | null }[];
 }
@@ -141,6 +144,7 @@ export default function SpeciesPanel({ name, area = null, near = null, alerts = 
       </div>
       <p className="text-sm leading-relaxed text-slate-100">{lead}</p>
       {media?.extract && <p className="text-sm text-slate-300 leading-relaxed">{media.extract.split(". ").slice(0, 2).join(". ").replace(/\.$/, "")}.{media.pageUrl && <> <a href={media.pageUrl} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">Wikipedia</a></>}</p>}
+      {data.sensitive && <ProtectedNote className="rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300" />}
       <ListenBlock name={name} area={area} near={near} />
       {/* Statistical detail (intervals, range-centre numbers, charts) is folded away until asked for. */}
       <details className="group rounded-md border border-white/10" onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) track("species_details", { species: name }); }}>

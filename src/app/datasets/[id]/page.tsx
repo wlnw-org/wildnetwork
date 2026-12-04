@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ProtectedNote from "@/components/ProtectedNote";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import { getSession, orcidUrl } from "@/lib/orcid";
@@ -101,7 +102,7 @@ export default async function DatasetPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            {hidden > 0 && <p className="mt-1 text-xs text-slate-400">Plus {hidden} sensitive {hidden === 1 ? "species" : "species"}, not named to protect them.</p>}
+            <ProtectedNote hidden={hidden} />
           </>
         )}
 

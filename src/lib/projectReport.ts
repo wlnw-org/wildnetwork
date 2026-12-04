@@ -92,8 +92,8 @@ export async function projectReport(p: Project): Promise<ProjectReport> {
   const study = p.study_id ? await getStudy(p.study_id).catch(() => null) : null;
   if (study) {
     const dash = await studyDashboard(study);
-    const { shown, hidden: h } = withoutProtected(dash.top, isSensitiveName);
-    h.forEach((n) => hidden.add(n));
+    dash.hidden.top.forEach((n) => hidden.add(n));
+    const shown = dash.top;
     report.study = {
       id: study.id, title: study.title, cells: dash.coverage.length, watchedCells: dash.coverage.filter((c) => c.watched > 0).length,
       top: shown.slice(0, 12).map((s) => ({ scientific_name: s.scientific_name, vernacular: s.vernacular_name, n: s.n })),

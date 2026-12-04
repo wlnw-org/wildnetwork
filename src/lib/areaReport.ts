@@ -5,7 +5,7 @@ import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
 import { isLostName } from "@/lib/lost";
 import { HIDDEN_DEPLOYMENT_SOURCES, PENDING_SOURCES } from "@/lib/sources";
 import { PULLED_SOURCES } from "@/lib/siteReport";
-import { SITE } from "@/lib/site";
+import { PROTECTED_HELP, SITE } from "@/lib/site";
 import { areaLabel } from "@/lib/areaLabel";
 
 /**
@@ -292,7 +292,7 @@ const xml = (s: string) => s.replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&g
 export function areaReportCsv(r: AreaReport): string {
   return [
     `# Wildlife Network area report: ${r.area.name}, ${r.period.from} to ${r.period.to}. ${SITE}${areaReportHref(r.area.id, r.period, r.group)}`,
-    `# GBIF records under CC0 or CC BY 4.0 (cite the datasets listed in the report) and detections from stations that publish to Wildlife Network. Boundary: ${r.area.source === "osm" ? "OpenStreetMap contributors (ODbL)" : "supplied by the user"}.`,
+    `# GBIF records under CC0 or CC BY 4.0 (cite the datasets listed in the report) and detections from stations that publish to Wildlife Network. Boundary: ${r.area.source === "osm" ? "OpenStreetMap contributors (ODbL)" : "supplied by the user"}.${r.sensitiveHidden > 0 ? ` ${r.sensitiveHidden} protected species are counted but not listed (${SITE}${PROTECTED_HELP}).` : ""}`,
     "scientific_name,vernacular_name,class,gbif_records,station_detections,stations,regional_arrival_week,arrival_low,arrival_high",
     ...r.checklist.map((x) => [x.scientificName, x.vernacularName, x.group, x.gbif, x.acoustic, x.stations, x.arrival?.week, x.arrival?.low, x.arrival?.high].map(esc).join(",")),
   ].join("\n");

@@ -1,6 +1,7 @@
 import { sql } from "@/lib/db";
 import { INCLUDED } from "@/lib/datasets";
-import { SITE } from "@/lib/site";
+import { PROTECTED_HELP, SITE } from "@/lib/site";
+import { isSensitiveName } from "@/lib/sensitiveTaxa";
 
 /**
  * Weekly records that may be redistributed: GBIF records (CC0 / CC BY 4.0 only, see src/lib/gbif.ts) and records of live
@@ -58,12 +59,22 @@ export async function openRows(q: OpenQuery): Promise<OpenRow[]> {
     ORDER BY week, cell_lat, cell_lon, scientific_name, source LIMIT ${OPEN_LIMITS.MAX_ROWS}`;
 }
 
+/**
+ * What the response says about protected species. Rows are per 5 degree cell, coarser than the 1 degree limit used for
+ * protected species everywhere else, so none are rounded further or dropped; the count says how many are in the answer.
+ */
+export function protectedNote(rows: OpenRow[]): { species: number; note: string; help: string } | null {
+  const n = new Set(rows.filter((r) => isSensitiveName(r.scientific_name)).map((r) => r.scientific_name)).size;
+  return n ? { species: n, note: PROTECTED_NOTE, help: `${SITE}${PROTECTED_HELP}` } : null;
+}
+const PROTECTED_NOTE = "Protected species are given only per 5 degree cell, which is coarser than the 1 degree limit used for them elsewhere, so no row was rounded further or dropped.";
+
 export async function openRecordsCsv(q: OpenQuery): Promise<string> {
   const rows = await openRows(q);
   const esc = (v: unknown) => (v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
   const what = q.species ? `species ${q.species}` : `the 5 degree cell ${q.cell!.lat}, ${q.cell!.lon} (south-west corner)`;
   return [
-    `# Wildlife Network open weekly records for ${what}, weeks ${q.from} to ${q.to}. GBIF records under CC0 or CC BY 4.0 (cite the datasets listed at ${SITE}/data) and contributed datasets under CC0 or CC BY 4.0 (source dataset:<id>, cite ${SITE}/datasets/<id>). BirdWeather detections are not included. Counts are records, not animals. Weeks start on Monday.`,
+    `# Wildlife Network open weekly records for ${what}, weeks ${q.from} to ${q.to}. GBIF records under CC0 or CC BY 4.0 (cite the datasets listed at ${SITE}/data) and contributed datasets under CC0 or CC BY 4.0 (source dataset:<id>, cite ${SITE}/datasets/<id>). BirdWeather detections are not included. Counts are records, not animals. Weeks start on Monday. ${PROTECTED_NOTE} (${SITE}${PROTECTED_HELP})`,
     "week,cell_lat,cell_lon,scientific_name,vernacular_name,records,source",
     ...rows.map((r) => [r.week, r.cell_lat, r.cell_lon, r.scientific_name, r.vernacular_name, r.records, r.source].map(esc).join(",")),
   ].join("\n");

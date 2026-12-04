@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HelpLink from "@/components/HelpLink";
 import Link from "next/link";
+import ProtectedNote from "@/components/ProtectedNote";
 import { notFound } from "next/navigation";
 import { T } from "@/components/T";
 import PrintButton from "@/components/PrintButton";
@@ -94,10 +95,10 @@ export default async function AreaReportPage({ params, searchParams }: Props) {
           </div>
           <p className="mt-1 text-xs text-slate-400 print:text-slate-600">
             <T k="Usual arrival is the regional estimate for the 5 degree area around this place (90% interval), shown only when it is well supported. It is a guide to the season, not a record from inside the boundary." />
-            {r.sensitiveHidden > 0 && <> {r.sensitiveHidden} <T k="sensitive species are counted but not named." /></>}
             {r.gbif.truncated && <> <T k="GBIF lists at most 1,000 species per query, so the rarest may be missing." /></>}
             {r.unnamed > 0 && <> {r.unnamed} <T k="more species are still being named and will appear when the report is opened again." /></>}
           </p>
+          <ProtectedNote hidden={r.sensitiveHidden} />
           <table className="mt-3 w-full text-sm">
             <thead className="text-left text-xs uppercase tracking-wider text-slate-400 print:text-slate-700">
               <tr><th className="py-1 pr-2">#</th><th className="py-1 pr-2"><T k="Species" /></th><th className="py-1 pr-2"><T k="Class" /></th><th className="py-1 pr-2 text-right"><T k="GBIF records" /></th><th className="py-1 pr-2 text-right"><T k="Station detections" /></th><th className="py-1 text-right"><T k="Usual arrival" /></th></tr>
