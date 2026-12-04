@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ProtectedNote from "@/components/ProtectedNote";
 import { notFound } from "next/navigation";
 import { AskToJoin, JoinRequests } from "@/components/JoinPanel";
 import ReviewButtons, { type Counts } from "@/components/ReviewButtons";
@@ -93,6 +94,8 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
             </table>
           </div>
         )}
+
+        <ProtectedNote hidden={d.hidden.count} />
 
         <H2>Data</H2>
         <p>

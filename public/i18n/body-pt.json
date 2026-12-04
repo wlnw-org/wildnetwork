@@ -1250,7 +1250,6 @@
  "Stakeholders": "Partes interessadas",
  "Most recorded in the study area, last 8 weeks": "Mais registradas na área de estudo, últimas 8 semanas",
  "All species in the datasets": "Todas as espécies dos conjuntos de dados",
- "**Locations hidden for protected species.** Protected species counted but not named here: {n}.": "**Locais ocultos para espécies protegidas.** Espécies protegidas contadas, mas não nomeadas aqui: {n}.",
  "The data": "Os dados",
  "not counted yet": "ainda não contado",
  "Each dataset has its own page with a citation and a download of its records.": "Cada conjunto de dados tem sua própria página, com uma citação e o download dos registros.",
@@ -1265,5 +1264,15 @@
  "Choose a species for the spotlight: the page shows its picture and its records per week.": "Escolha uma espécie para o destaque: a página mostra a foto e os registros por semana dela.",
  "Tick **Show this report to everyone** and save. Until then only you and your collaborators see it.": "Marque **Show this report to everyone** e salve. Até lá, só você e seus colaboradores o veem.",
  "The page adds the number of species, records and recording sites, a chart of records per week for the most recorded species, and a sentence on how the records were checked.": "A página acrescenta o número de espécies, registros e locais de gravação, um gráfico de registros por semana das espécies mais registradas e uma frase sobre como os registros foram verificados.",
- "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "Espécies protegidas são contadas, mas nunca nomeadas, e seus locais nunca são mostrados. A página diz quantas foram ocultadas."
+ "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "Espécies protegidas são contadas, mas nunca nomeadas, e seus locais nunca são mostrados. A página diz quantas foram ocultadas.",
+ "Why some locations are hidden": "Por que alguns locais ficam ocultos",
+ "Protected species are shown only roughly and are not named in reports, to keep them safe.": "As espécies protegidas são mostradas só de forma aproximada e não são nomeadas nos relatórios, para mantê-las seguras.",
+ "Some animals are put at risk when people know exactly where they are: rare species that are poached or collected, and nesting birds that are easily disturbed. We keep a list of these protected species.": "Alguns animais correm risco quando se sabe exatamente onde estão: espécies raras caçadas ilegalmente ou capturadas, e aves em ninho que se perturbam com facilidade. Mantemos uma lista dessas espécies protegidas.",
+ "What we do for a protected species": "O que fazemos com uma espécie protegida",
+ "Its records are never shown or downloaded more precisely than 1 degree, about 100 km.": "Seus registros nunca são mostrados nem baixados com precisão maior que 1 grau, cerca de 100 km.",
+ "The stations that recorded it are not named.": "As estações que a registraram não são nomeadas.",
+ "Reports for a place, an area, a site, a study or a project count it but do not name it. They say how many species were left out, never which.": "Os relatórios de um lugar, uma área, um local, um estudo ou um projeto a contam, mas não a nomeiam. Dizem quantas espécies ficaram de fora, nunca quais.",
+ "Downloads that round or leave out records say so in the first line of the file.": "Os downloads que arredondam ou deixam registros de fora dizem isso na primeira linha do arquivo.",
+ "Its own species page still shows when and roughly where it is recorded, with a short note.": "A própria página da espécie continua mostrando quando e mais ou menos onde ela é registrada, com uma nota curta.",
+ "The exact rule is on the [methods page](/methods#protected). If you study one of these species and need more detail, ask through the [feedback form](/feedback).": "A regra exata está na [página de métodos](/methods#protected). Se você estuda uma dessas espécies e precisa de mais detalhes, pergunte pelo [formulário de comentários](/feedback)."
 }

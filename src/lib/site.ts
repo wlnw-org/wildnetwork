@@ -1,5 +1,7 @@
 export const SITE = "https://wlnw.org";
 export const SITE_NAME = "Wildlife Network";
+/** Help guide on why protected species are rounded to 1 degree or left unnamed (linked from every such note and export). */
+export const PROTECTED_HELP = "/help/site/protected-species";
 /** Wildlife Network Studio, the free desktop app: its page here, with one-click downloads. */
 export const STUDIO_URL = "/studio";
 export const STUDIO_RELEASES = "https://github.com/wlnw-org/wlnw-studio/releases";

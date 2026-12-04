@@ -1,7 +1,7 @@
 import { sql } from "@/lib/db";
 import { HIDDEN_DEPLOYMENT_SOURCES, PENDING_SOURCES, SOURCES } from "@/lib/sources";
 import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
-import { SITE } from "@/lib/site";
+import { PROTECTED_HELP, SITE } from "@/lib/site";
 import { minAcousticWeek, minObservedWeek } from "@/lib/methods";
 
 /**
@@ -232,8 +232,11 @@ export async function siteReportCsv(q: ReportQuery): Promise<string> {
       AND (${periods.map((p) => sql`(w.week >= date_trunc('week', ${p.from}::date)::date AND w.week <= ${p.to}::date)`).reduce((x, y) => sql`${x} OR ${y}`)})
     ORDER BY w.week, w.deployment_id, w.scientific_name LIMIT 200000` : [];
   const esc = (v: unknown) => (v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  // Said on the existing comment line (no extra line), so parsers that skip one header comment keep working.
+  const dropped = new Set(rows.filter((x) => !nameable(x.scientific_name)).map((x) => x.scientific_name)).size;
+  const held = dropped ? ` Rows of ${dropped} protected species are left out, so their stations cannot be found (${SITE}${PROTECTED_HELP}).` : "";
   return [
-    `# Wildlife Network site report ${SITE}/report${reportHref(q)}. Stations within ${q.km} km of ${q.lat}, ${q.lon} that publish to Wildlife Network. Weeks start on Monday. Cite: Wildlife Network (wlnw.org) and the station owners.`,
+    `# Wildlife Network site report ${SITE}/report${reportHref(q)}. Stations within ${q.km} km of ${q.lat}, ${q.lon} that publish to Wildlife Network. Weeks start on Monday. Cite: Wildlife Network (wlnw.org) and the station owners.${held}`,
     "week,station,scientific_name,vernacular_name,detections,high_confidence",
     ...rows.filter((x) => nameable(x.scientific_name)).map((x) => [x.week, x.deployment_id, x.scientific_name, x.vernacular_name, x.count, x.high_conf_count].map(esc).join(",")),
   ].join("\n");

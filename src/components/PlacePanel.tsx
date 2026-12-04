@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useLang, useLocalNames, useT } from "@/lib/i18n";
 import type { PlaceReport } from "@/lib/places";
+import ProtectedNote from "@/components/ProtectedNote";
 
 /** country: a country slug (src/lib/countries.ts), shown by CountryPanel with the map fitted to bbox [w, s, e, n]. */
 export interface PickedPlace { label: string; lat: number; lon: number; slug?: string; country?: string; bbox?: [number, number, number, number] }
@@ -59,6 +60,7 @@ export default function PlacePanel({ place, group, onPick, onClose }: { place: P
             {head(t("Most recorded, last eight weeks"))}
             {r.top.length ? r.top.slice(0, 10).map((x) => row(x.scientific_name, x.vernacular_name, t("{n} in every 1,000 records", { n: x.share.toFixed(1) })))
               : <p className="px-4 text-sm text-slate-400">{t("No records here in the last eight weeks.")}</p>}
+            <ProtectedNote hidden={r.hidden} className="mx-4 mt-4 text-xs text-slate-400" />
             <p className="px-4 pt-4 text-xs text-slate-400">
               {t("Watched in {w} of the last 12 weeks.", { w: r.watched })}{" "}
               {r.stations.length ? t("{n} active stations.", { n: r.stations.reduce((s, x) => s + x.n, 0) }) : t("No active stations here yet.")}

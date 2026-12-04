@@ -574,6 +574,23 @@ const site: Guide[] = [
     ],
   },
   {
+    slug: "protected-species",
+    title: "Why some locations are hidden",
+    summary: "Protected species are shown only roughly and are not named in reports, to keep them safe.",
+    body: [
+      { p: "Some animals are put at risk when people know exactly where they are: rare species that are poached or collected, and nesting birds that are easily disturbed. We keep a list of these protected species." },
+      { h: "What we do for a protected species" },
+      { list: [
+        "Its records are never shown or downloaded more precisely than 1 degree, about 100 km.",
+        "The stations that recorded it are not named.",
+        "Reports for a place, an area, a site, a study or a project count it but do not name it. They say how many species were left out, never which.",
+        "Downloads that round or leave out records say so in the first line of the file.",
+      ] },
+      { p: "Its own species page still shows when and roughly where it is recorded, with a short note." },
+      { tip: "The exact rule is on the [methods page](/methods#protected). If you study one of these species and need more detail, ask through the [feedback form](/feedback)." },
+    ],
+  },
+  {
     slug: "account-privacy",
     title: "Languages, privacy and feedback",
     summary: "Change the language, what we collect, and how to reach us.",

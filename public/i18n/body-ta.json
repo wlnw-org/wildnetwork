@@ -1250,7 +1250,6 @@
  "Stakeholders": "பங்குதாரர்கள்",
  "Most recorded in the study area, last 8 weeks": "ஆய்வுப் பகுதியில் அதிகம் பதிவானவை, கடந்த 8 வாரங்கள்",
  "All species in the datasets": "தரவுத்தொகுப்புகளில் உள்ள எல்லா இனங்களும்",
- "**Locations hidden for protected species.** Protected species counted but not named here: {n}.": "**பாதுகாக்கப்பட்ட இனங்களின் இடங்கள் மறைக்கப்பட்டுள்ளன.** எண்ணப்பட்டும் இங்கே பெயரிடப்படாத பாதுகாக்கப்பட்ட இனங்கள்: {n}.",
  "The data": "தரவு",
  "not counted yet": "இன்னும் எண்ணப்படவில்லை",
  "Each dataset has its own page with a citation and a download of its records.": "ஒவ்வொரு தரவுத்தொகுப்புக்கும் மேற்கோளும் பதிவுகளைப் பதிவிறக்கும் வசதியும் கொண்ட தனிப் பக்கம் உண்டு.",
@@ -1265,5 +1264,15 @@
  "Choose a species for the spotlight: the page shows its picture and its records per week.": "சிறப்புப் பார்வைக்கு ஓர் இனத்தைத் தேர்வு செய்யவும்: பக்கம் அதன் படத்தையும் வாரத்துக்கான பதிவுகளையும் காட்டும்.",
  "Tick **Show this report to everyone** and save. Until then only you and your collaborators see it.": "**Show this report to everyone** என்பதைத் தேர்வு செய்து சேமிக்கவும். அதுவரை நீங்களும் உங்கள் கூட்டாளிகளும் மட்டுமே அதைப் பார்க்க முடியும்.",
  "The page adds the number of species, records and recording sites, a chart of records per week for the most recorded species, and a sentence on how the records were checked.": "இனங்கள், பதிவுகள், பதிவு செய்யும் இடங்கள் ஆகியவற்றின் எண்ணிக்கை, அதிகம் பதிவான இனங்களின் வாரத்துக்கான பதிவுகள் வரைபடம், பதிவுகள் எப்படிச் சோதிக்கப்பட்டன என்ற ஒரு வாக்கியம் ஆகியவற்றைப் பக்கம் சேர்க்கிறது.",
- "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "பாதுகாக்கப்பட்ட இனங்கள் எண்ணப்படும், ஆனால் பெயரிடப்படாது; அவற்றின் இடங்களும் காட்டப்படாது. எத்தனை மறைக்கப்பட்டன என்று பக்கம் கூறும்."
+ "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "பாதுகாக்கப்பட்ட இனங்கள் எண்ணப்படும், ஆனால் பெயரிடப்படாது; அவற்றின் இடங்களும் காட்டப்படாது. எத்தனை மறைக்கப்பட்டன என்று பக்கம் கூறும்.",
+ "Why some locations are hidden": "சில இடங்கள் ஏன் மறைக்கப்படுகின்றன",
+ "Protected species are shown only roughly and are not named in reports, to keep them safe.": "பாதுகாக்கப்பட்ட இனங்கள் பாதுகாப்பாக இருக்க, அவை தோராயமாக மட்டுமே காட்டப்படுகின்றன, அறிக்கைகளில் பெயரிடப்படுவதில்லை.",
+ "Some animals are put at risk when people know exactly where they are: rare species that are poached or collected, and nesting birds that are easily disturbed. We keep a list of these protected species.": "சில விலங்குகள் எங்கே இருக்கின்றன என்று மக்களுக்குத் துல்லியமாகத் தெரிந்தால் அவை ஆபத்துக்கு உள்ளாகின்றன: வேட்டையாடப்படும் அல்லது பிடிக்கப்படும் அரிய இனங்கள், எளிதில் தொந்தரவுக்கு உள்ளாகும் கூடு கட்டும் பறவைகள். இந்தப் பாதுகாக்கப்பட்ட இனங்களின் பட்டியலை நாங்கள் வைத்திருக்கிறோம்.",
+ "What we do for a protected species": "பாதுகாக்கப்பட்ட இனத்துக்கு நாங்கள் செய்வது",
+ "Its records are never shown or downloaded more precisely than 1 degree, about 100 km.": "அதன் பதிவுகள் 1 டிகிரி, சுமார் 100 கி.மீ., அளவை விடத் துல்லியமாக ஒருபோதும் காட்டப்படுவதோ பதிவிறக்கப்படுவதோ இல்லை.",
+ "The stations that recorded it are not named.": "அதைப் பதிவு செய்த நிலையங்கள் பெயரிடப்படுவதில்லை.",
+ "Reports for a place, an area, a site, a study or a project count it but do not name it. They say how many species were left out, never which.": "ஓர் இடம், பகுதி, தளம், ஆய்வு அல்லது திட்டத்துக்கான அறிக்கைகள் அதை எண்ணுகின்றன, ஆனால் பெயரிடுவதில்லை. எத்தனை இனங்கள் விடப்பட்டன என்று சொல்கின்றன, எவை என்று ஒருபோதும் சொல்வதில்லை.",
+ "Downloads that round or leave out records say so in the first line of the file.": "பதிவுகளைத் தோராயமாக்கும் அல்லது விடும் பதிவிறக்கங்கள் கோப்பின் முதல் வரியில் அதைச் சொல்கின்றன.",
+ "Its own species page still shows when and roughly where it is recorded, with a short note.": "அதன் சொந்த இனப் பக்கம், ஒரு சிறு குறிப்புடன், அது எப்போது, தோராயமாக எங்கே பதிவாகிறது என்பதைத் தொடர்ந்து காட்டுகிறது.",
+ "The exact rule is on the [methods page](/methods#protected). If you study one of these species and need more detail, ask through the [feedback form](/feedback).": "துல்லியமான விதி [முறைகள் பக்கத்தில்](/methods#protected) உள்ளது. இவற்றில் ஓர் இனத்தை நீங்கள் ஆய்வு செய்து மேலும் விவரம் தேவைப்பட்டால், [கருத்துப் படிவம்](/feedback) மூலம் கேளுங்கள்."
 }

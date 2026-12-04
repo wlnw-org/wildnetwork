@@ -1250,7 +1250,6 @@
  "Stakeholders": "Parties prenantes",
  "Most recorded in the study area, last 8 weeks": "Les plus enregistrées dans la zone d'étude, 8 dernières semaines",
  "All species in the datasets": "Toutes les espèces des jeux de données",
- "**Locations hidden for protected species.** Protected species counted but not named here: {n}.": "**Localisations masquées pour les espèces protégées.** Espèces protégées comptées mais non nommées ici : {n}.",
  "The data": "Les données",
  "not counted yet": "pas encore compté",
  "Each dataset has its own page with a citation and a download of its records.": "Chaque jeu de données a sa propre page, avec une citation et un téléchargement de ses données.",
@@ -1265,5 +1264,15 @@
  "Choose a species for the spotlight: the page shows its picture and its records per week.": "Choisissez une espèce à l'honneur : la page montre sa photo et ses données par semaine.",
  "Tick **Show this report to everyone** and save. Until then only you and your collaborators see it.": "Cochez **Show this report to everyone** et enregistrez. D'ici là, seuls vous et vos collaborateurs le voyez.",
  "The page adds the number of species, records and recording sites, a chart of records per week for the most recorded species, and a sentence on how the records were checked.": "La page ajoute le nombre d'espèces, de données et de sites d'enregistrement, un graphique des données par semaine pour les espèces les plus enregistrées et une phrase sur la façon dont les données ont été vérifiées.",
- "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "Les espèces protégées sont comptées mais jamais nommées, et leurs localisations ne sont jamais montrées. La page indique combien ont été masquées."
+ "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "Les espèces protégées sont comptées mais jamais nommées, et leurs localisations ne sont jamais montrées. La page indique combien ont été masquées.",
+ "Why some locations are hidden": "Pourquoi certaines localisations sont masquées",
+ "Protected species are shown only roughly and are not named in reports, to keep them safe.": "Les espèces protégées ne sont montrées qu'approximativement et ne sont pas nommées dans les rapports, pour les protéger.",
+ "Some animals are put at risk when people know exactly where they are: rare species that are poached or collected, and nesting birds that are easily disturbed. We keep a list of these protected species.": "Certains animaux sont mis en danger quand on sait exactement où ils se trouvent : espèces rares braconnées ou prélevées, et oiseaux nicheurs faciles à déranger. Nous tenons une liste de ces espèces protégées.",
+ "What we do for a protected species": "Ce que nous faisons pour une espèce protégée",
+ "Its records are never shown or downloaded more precisely than 1 degree, about 100 km.": "Ses observations ne sont jamais montrées ni téléchargées plus précisément qu'à 1 degré, environ 100 km.",
+ "The stations that recorded it are not named.": "Les stations qui l'ont enregistrée ne sont pas nommées.",
+ "Reports for a place, an area, a site, a study or a project count it but do not name it. They say how many species were left out, never which.": "Les rapports pour un lieu, une zone, un site, une étude ou un projet la comptent mais ne la nomment pas. Ils indiquent combien d'espèces ont été laissées de côté, jamais lesquelles.",
+ "Downloads that round or leave out records say so in the first line of the file.": "Les téléchargements qui arrondissent ou omettent des observations l'indiquent à la première ligne du fichier.",
+ "Its own species page still shows when and roughly where it is recorded, with a short note.": "Sa propre page d'espèce montre toujours quand et à peu près où elle est enregistrée, avec une courte note.",
+ "The exact rule is on the [methods page](/methods#protected). If you study one of these species and need more detail, ask through the [feedback form](/feedback).": "La règle exacte se trouve sur la [page des méthodes](/methods#protected). Si vous étudiez l'une de ces espèces et avez besoin de plus de détails, demandez via le [formulaire de contact](/feedback)."
 }

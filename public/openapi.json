@@ -564,7 +564,7 @@
         ],
         "responses": {
           "200": {
-            "description": "records[]: week, cell_lat, cell_lon, scientific_name, vernacular_name, records, source (gbif or dataset:<id>); at most 200,000 rows"
+            "description": "records[]: week, cell_lat, cell_lon, scientific_name, vernacular_name, records, source (gbif or dataset:<id>); at most 200,000 rows. protectedSpecies: null, or { species, note, help } when protected species are in the answer (they are given per 5 degree cell only, so none are rounded further or dropped)"
           }
         }
       }

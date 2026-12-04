@@ -1250,7 +1250,6 @@
  "Stakeholders": "हितधारक",
  "Most recorded in the study area, last 8 weeks": "अध्ययन क्षेत्र में सबसे ज़्यादा दर्ज, पिछले 8 हफ़्ते",
  "All species in the datasets": "डेटासेट की सभी प्रजातियाँ",
- "**Locations hidden for protected species.** Protected species counted but not named here: {n}.": "**संरक्षित प्रजातियों के स्थान छिपाए गए हैं।** गिनी गईं पर यहाँ नाम नहीं दिए गए संरक्षित प्रजातियाँ: {n}।",
  "The data": "डेटा",
  "not counted yet": "अभी गिना नहीं गया",
  "Each dataset has its own page with a citation and a download of its records.": "हर डेटासेट का अपना पेज है, जिसमें उद्धरण और उसके रिकॉर्ड डाउनलोड करने की सुविधा है।",
@@ -1265,5 +1264,15 @@
  "Choose a species for the spotlight: the page shows its picture and its records per week.": "चुनी हुई प्रजाति चुनें: पेज उसकी तस्वीर और हर हफ़्ते के रिकॉर्ड दिखाता है।",
  "Tick **Show this report to everyone** and save. Until then only you and your collaborators see it.": "**Show this report to everyone** पर टिक करें और सहेजें। तब तक इसे केवल आप और आपके सहयोगी देखते हैं।",
  "The page adds the number of species, records and recording sites, a chart of records per week for the most recorded species, and a sentence on how the records were checked.": "पेज प्रजातियों, रिकॉर्ड और रिकॉर्डिंग स्थलों की संख्या, सबसे ज़्यादा दर्ज प्रजातियों के हर हफ़्ते के रिकॉर्ड का चार्ट, और रिकॉर्ड की जाँच कैसे हुई, इस पर एक वाक्य जोड़ता है।",
- "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "संरक्षित प्रजातियाँ गिनी जाती हैं, पर उनके नाम कभी नहीं दिखाए जाते और उनके स्थान भी नहीं। पेज बताता है कि कितनी छिपाई गईं।"
+ "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "संरक्षित प्रजातियाँ गिनी जाती हैं, पर उनके नाम कभी नहीं दिखाए जाते और उनके स्थान भी नहीं। पेज बताता है कि कितनी छिपाई गईं।",
+ "Why some locations are hidden": "कुछ स्थान क्यों छिपाए जाते हैं",
+ "Protected species are shown only roughly and are not named in reports, to keep them safe.": "संरक्षित प्रजातियाँ केवल मोटे तौर पर दिखाई जाती हैं और रिपोर्टों में उनके नाम नहीं दिए जाते, ताकि वे सुरक्षित रहें।",
+ "Some animals are put at risk when people know exactly where they are: rare species that are poached or collected, and nesting birds that are easily disturbed. We keep a list of these protected species.": "कुछ जानवर तब खतरे में पड़ जाते हैं जब लोगों को ठीक-ठीक पता हो कि वे कहाँ हैं: दुर्लभ प्रजातियाँ जिनका अवैध शिकार या संग्रह होता है, और घोंसला बनाते पक्षी जो आसानी से परेशान हो जाते हैं। हम इन संरक्षित प्रजातियों की एक सूची रखते हैं।",
+ "What we do for a protected species": "संरक्षित प्रजाति के लिए हम क्या करते हैं",
+ "Its records are never shown or downloaded more precisely than 1 degree, about 100 km.": "इसके रिकॉर्ड कभी भी 1 डिग्री, लगभग 100 किमी, से अधिक सटीकता से नहीं दिखाए या डाउनलोड किए जाते।",
+ "The stations that recorded it are not named.": "जिन स्टेशनों ने इसे रिकॉर्ड किया, उनके नाम नहीं दिए जाते।",
+ "Reports for a place, an area, a site, a study or a project count it but do not name it. They say how many species were left out, never which.": "किसी स्थान, क्षेत्र, साइट, अध्ययन या परियोजना की रिपोर्टें इसे गिनती हैं पर इसका नाम नहीं देतीं। वे बताती हैं कि कितनी प्रजातियाँ छोड़ी गईं, कभी नहीं कि कौन सी।",
+ "Downloads that round or leave out records say so in the first line of the file.": "जो डाउनलोड रिकॉर्ड को गोल करते हैं या छोड़ देते हैं, वे फ़ाइल की पहली पंक्ति में यह बताते हैं।",
+ "Its own species page still shows when and roughly where it is recorded, with a short note.": "इसका अपना प्रजाति पेज अब भी एक छोटे नोट के साथ दिखाता है कि यह कब और लगभग कहाँ रिकॉर्ड होती है।",
+ "The exact rule is on the [methods page](/methods#protected). If you study one of these species and need more detail, ask through the [feedback form](/feedback).": "सटीक नियम [पद्धति पेज](/methods#protected) पर है। अगर आप इनमें से किसी प्रजाति का अध्ययन करते हैं और अधिक जानकारी चाहिए, तो [फ़ीडबैक फ़ॉर्म](/feedback) से पूछें।"
 }

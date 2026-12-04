@@ -1,4 +1,4 @@
-import { openRecordsCsv, openRows, parseOpenQuery } from "@/lib/openRecords";
+import { openRecordsCsv, openRows, parseOpenQuery, protectedNote } from "@/lib/openRecords";
 
 /**
  * GET /api/v1/records?species=Hirundo rustica | lat=..&lon=.. [&from=YYYY-MM-DD&to=..][&group=avian][&format=csv]
@@ -16,5 +16,7 @@ export async function GET(req: Request) {
       headers: { ...cache, "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="wildlife-network-open-records-${name}.csv"` },
     });
   }
-  return Response.json({ query: q, licence: "GBIF records under CC0 or CC BY 4.0, contributed datasets under CC0 or CC BY 4.0", records: await openRows(q) }, { headers: cache });
+  const records = await openRows(q);
+  // protectedSpecies is null when the answer holds no protected species.
+  return Response.json({ query: q, licence: "GBIF records under CC0 or CC BY 4.0, contributed datasets under CC0 or CC BY 4.0", protectedSpecies: protectedNote(records), records }, { headers: cache });
 }

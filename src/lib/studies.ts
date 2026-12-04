@@ -3,6 +3,8 @@ import { sql } from "@/lib/db";
 import { ARRIVAL, sendMail } from "@/lib/alerts";
 import { tryDecrypt } from "@/lib/optin";
 import { SITE, speciesSlug } from "@/lib/site";
+import { isSensitiveName } from "@/lib/sensitiveTaxa";
+import { withoutProtected } from "@/lib/projectStats";
 
 /**
  * Study areas: a box of 5 degree cells, a class and an optional species list, owned by an ORCID-signed-in researcher.
@@ -36,9 +38,12 @@ export async function canEdit(studyId: string, orcid: string | undefined): Promi
 const inBox = (s: Study) => sql`cell_lat BETWEEN ${s.lat_min} AND ${s.lat_max} AND cell_lon BETWEEN ${s.lon_min} AND ${s.lon_max}`;
 const speciesFilter = (s: Study) => (s.species.length ? sql`AND scientific_name = ANY(${s.species})` : sql``);
 
-/** Everything the dashboard shows, in one round of queries. */
+/**
+ * Everything the dashboard shows, in one round of queries. Protected species (scripts/sensitive_species.txt) are taken out of
+ * the named lists; `hidden` holds their names for server-side counting only: never send them to a browser, show hidden.count.
+ */
 export async function studyDashboard(s: Study) {
-  const [coverage, top, arrivals, members, reviews] = await Promise.all([
+  const [coverage, allTop, allArrivals, members, reviews] = await Promise.all([
     // Cells in the box and how many of the last 12 complete weeks each was watched (class effort above the minimum).
     sql<{ cell_lat: number; cell_lon: number; watched: number }[]>`
       SELECT cell_lat, cell_lon, COUNT(*) FILTER (WHERE detections >= CASE WHEN ${s.grp} = 'avian' THEN 1000 ELSE 150 END)::int AS watched
@@ -67,7 +72,9 @@ export async function studyDashboard(s: Study) {
       SELECT scientific_name, cell_lat, cell_lon, verdict, COUNT(*)::int AS n FROM arrival_reviews
       WHERE ${inBox(s)} GROUP BY 1, 2, 3, 4`,
   ]);
-  return { coverage, top, arrivals, members, reviews };
+  const top = withoutProtected(allTop, isSensitiveName), arrivals = withoutProtected(allArrivals, isSensitiveName);
+  const hidden = { top: top.hidden, arrivals: arrivals.hidden, count: new Set([...top.hidden, ...arrivals.hidden]).size };
+  return { coverage, top: top.shown, arrivals: arrivals.shown, members, reviews, hidden };
 }
 
 /** GBIF-derived weekly rows in the box (CSV). BirdWeather-derived rows are never exported. */

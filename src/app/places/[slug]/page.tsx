@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TR } from "@/components/TR";
 import Link from "next/link";
+import ProtectedNote from "@/components/ProtectedNote";
 import { LocalName, T, TDate } from "@/components/T";
 import { getNames } from "@/lib/names";
 import { notFound } from "next/navigation";
@@ -159,6 +160,8 @@ export default async function PlacePage({ params }: Props) {
               </tr>))}</tbody>
           </table>
         )}
+
+        <ProtectedNote hidden={r.hidden} />
 
         <H2><T k="How well this area is covered" /></H2>
         <p>

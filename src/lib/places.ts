@@ -62,6 +62,7 @@ export async function placeReport(lat: number, lon: number, grp: string) {
   const recent = d.arrivals.filter((a) => ahead(a) > 365 - 28).sort((a, b) => ahead(b) - ahead(a));
   const coming = d.arrivals.filter((a) => ahead(a) <= 42).sort((a, b) => ahead(a) - ahead(b));
   const watched = d.coverage.reduce((m, c) => Math.max(m, c.watched), 0);
-  return { cell: { lat: cellLat, lon: cellLon }, grp, watched, top: d.top.slice(0, 15), recent, coming, arrivals: d.arrivals.length, stations };
+  // Only the number of protected species held back, never their names (this goes to the browser).
+  return { cell: { lat: cellLat, lon: cellLon }, grp, watched, top: d.top.slice(0, 15), recent, coming, arrivals: d.arrivals.length, stations, hidden: d.hidden.count };
 }
 export type PlaceReport = Awaited<ReturnType<typeof placeReport>>;

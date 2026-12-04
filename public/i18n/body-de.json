@@ -1250,7 +1250,6 @@
  "Stakeholders": "Beteiligte",
  "Most recorded in the study area, last 8 weeks": "Am häufigsten im Studiengebiet, letzte 8 Wochen",
  "All species in the datasets": "Alle Arten in den Datensätzen",
- "**Locations hidden for protected species.** Protected species counted but not named here: {n}.": "**Fundorte geschützter Arten verborgen.** Geschützte Arten, mitgezählt, aber hier nicht genannt: {n}.",
  "The data": "Die Daten",
  "not counted yet": "noch nicht mitgezählt",
  "Each dataset has its own page with a citation and a download of its records.": "Jeder Datensatz hat eine eigene Seite mit Zitierhinweis und Download seiner Nachweise.",
@@ -1265,5 +1264,15 @@
  "Choose a species for the spotlight: the page shows its picture and its records per week.": "Wähle eine Art für den Blickpunkt: Die Seite zeigt ihr Bild und ihre Nachweise pro Woche.",
  "Tick **Show this report to everyone** and save. Until then only you and your collaborators see it.": "Hake **Show this report to everyone** an und speichere. Bis dahin sehen ihn nur du und deine Mitwirkenden.",
  "The page adds the number of species, records and recording sites, a chart of records per week for the most recorded species, and a sentence on how the records were checked.": "Die Seite ergänzt die Zahl der Arten, Nachweise und Aufnahmeorte, ein Diagramm der Nachweise pro Woche für die häufigsten Arten und einen Satz dazu, wie die Nachweise geprüft wurden.",
- "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "Geschützte Arten werden mitgezählt, aber nie genannt, und ihre Fundorte werden nie gezeigt. Die Seite sagt, wie viele zurückgehalten wurden."
+ "Protected species are counted but never named, and their locations are never shown. The page says how many were held back.": "Geschützte Arten werden mitgezählt, aber nie genannt, und ihre Fundorte werden nie gezeigt. Die Seite sagt, wie viele zurückgehalten wurden.",
+ "Why some locations are hidden": "Warum manche Fundorte verborgen sind",
+ "Protected species are shown only roughly and are not named in reports, to keep them safe.": "Geschützte Arten werden nur grob gezeigt und in Berichten nicht genannt, um sie zu schützen.",
+ "Some animals are put at risk when people know exactly where they are: rare species that are poached or collected, and nesting birds that are easily disturbed. We keep a list of these protected species.": "Manche Tiere geraten in Gefahr, wenn man genau weiß, wo sie sind: seltene Arten, die gewildert oder gesammelt werden, und brütende Vögel, die leicht gestört werden. Wir führen eine Liste dieser geschützten Arten.",
+ "What we do for a protected species": "Was wir bei einer geschützten Art tun",
+ "Its records are never shown or downloaded more precisely than 1 degree, about 100 km.": "Ihre Nachweise werden nie genauer als auf 1 Grad, etwa 100 km, gezeigt oder heruntergeladen.",
+ "The stations that recorded it are not named.": "Die Stationen, die sie aufgenommen haben, werden nicht genannt.",
+ "Reports for a place, an area, a site, a study or a project count it but do not name it. They say how many species were left out, never which.": "Berichte für einen Ort, ein Gebiet, einen Standort, eine Studie oder ein Projekt zählen sie mit, nennen sie aber nicht. Sie sagen, wie viele Arten weggelassen wurden, nie welche.",
+ "Downloads that round or leave out records say so in the first line of the file.": "Downloads, die Nachweise runden oder weglassen, sagen das in der ersten Zeile der Datei.",
+ "Its own species page still shows when and roughly where it is recorded, with a short note.": "Ihre eigene Artseite zeigt weiterhin, wann und ungefähr wo sie nachgewiesen wird, mit einem kurzen Hinweis.",
+ "The exact rule is on the [methods page](/methods#protected). If you study one of these species and need more detail, ask through the [feedback form](/feedback).": "Die genaue Regel steht auf der [Methodenseite](/methods#protected). Wenn du eine dieser Arten erforschst und mehr Details brauchst, frag über das [Feedback-Formular](/feedback)."
 }
