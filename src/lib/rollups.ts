@@ -99,7 +99,8 @@ export async function rollupEventsDay(day: string): Promise<void> {
     INSERT INTO species_daily (day, source_system, scientific_name, vernacular_name, cell_lat, cell_lon, count, high_conf_count, sites)
     SELECT ${day}::date, source_system, scientific_name, MIN(vernacular_name),
            FLOOR(latitude / ${CELL}) * ${CELL}, FLOOR(longitude / ${CELL}) * ${CELL},
-           COUNT(*), COUNT(*) FILTER (WHERE confidence >= 0.85), COUNT(DISTINCT deployment_id)
+           -- WDX 0.5: events sharing a group (same deployment + groupId) count once per species.
+           COUNT(DISTINCT COALESCE('g|' || deployment_id || '|' || group_id, event_id)), COUNT(DISTINCT COALESCE('g|' || deployment_id || '|' || group_id, event_id)) FILTER (WHERE confidence >= 0.85), COUNT(DISTINCT deployment_id)
     FROM events
     WHERE event_start >= ${day}::date AND event_start < ${day}::date + 1
       AND scientific_name IS NOT NULL AND review_status <> 'rejected' AND source_system <> 'birdweather'

@@ -10,6 +10,7 @@ import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
 import { SITE } from "@/lib/site";
 import { STORAGE, databaseMb } from "@/lib/storage";
 import type { UploadRow } from "@/lib/uploadParse";
+import { collapseGroups } from "@/lib/wdx/group";
 
 /**
  * Contributed datasets (methods 0.21). A researcher signed in with ORCID describes a dataset, uploads its detection
@@ -379,7 +380,9 @@ export function keyMatches(d: Dataset, req: Request): boolean {
 /** WDX events (any 0.x) to upload rows, so a tool that already writes WDX can push its files as they are. */
 export function wdxToRows(events: unknown[]): UploadRow[] {
   const rows: UploadRow[] = [];
-  for (const e of events) {
+  // WDX 0.5: members of one group (same system + deployment + groupId) become one row per species.
+  const kept = collapseGroups((events as Parameters<typeof collapseGroups>[0]).filter((e) => (e as { review?: { status?: string } })?.review?.status !== "rejected"));
+  for (const e of kept) {
     const ev = e as { eventStart?: string; deployment?: { deploymentId?: string; name?: string; latitude?: number; longitude?: number }; detection?: { scientificName?: string; confidence?: number; individualCount?: number }; media?: { fileName?: string; url?: string }; review?: { status?: string } };
     if (!ev?.eventStart || !ev.detection?.scientificName || ev.review?.status === "rejected") continue;
     const lat = Number(ev.deployment?.latitude), lon = Number(ev.deployment?.longitude);

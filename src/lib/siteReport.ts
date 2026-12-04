@@ -34,7 +34,8 @@ export async function refreshStationWeekly(): Promise<void> {
   await sql`
     INSERT INTO station_weekly (week, deployment_id, scientific_name, vernacular_name, count, high_conf_count)
     SELECT date_trunc('week', event_start)::date, deployment_id, scientific_name, MIN(vernacular_name),
-           COUNT(*), COUNT(*) FILTER (WHERE confidence >= ${HIGH_CONF})
+           -- WDX 0.5: events sharing a group (same deployment + groupId) count once per species.
+           COUNT(DISTINCT COALESCE('g|' || deployment_id || '|' || group_id, event_id)), COUNT(DISTINCT COALESCE('g|' || deployment_id || '|' || group_id, event_id)) FILTER (WHERE confidence >= ${HIGH_CONF})
     FROM events
     WHERE event_start >= date_trunc('week', now()) - interval '7 days'
       AND scientific_name IS NOT NULL AND review_status <> 'rejected'

@@ -52,7 +52,12 @@ The installer:
 1. finds your BirdNET database,
 2. registers a device key for your station (no account needed),
 3. writes `/etc/wdx-agent.ini`,
-4. installs and starts a `wdx-agent` systemd service.
+4. checks that it can read the detections and that the server accepts the key, and says plainly what to fix if not,
+5. installs and starts a `wdx-agent` systemd service.
+
+The BirdEcho app gives you this command with your station's key and device id filled in (`WDX_KEY=... WDX_DEVICE_ID=...`). The device id turns on health reports, so BirdEcho can show whether the station is sending.
+
+**Updating or changing the key.** Run the same command again. It keeps your settings and your key, takes a new key when you pass `WDX_KEY`, and moves agents that still send to the old `wildnetwork.arunrajiah.com` address to wlnw.org. Once a day the agent checks `https://wlnw.org/agent/VERSION`; when a newer version exists, the log says so (`journalctl -u wdx-agent`), and health reports include it.
 
 Your detections appear on the map within a minute or two. Watch the agent work:
 
@@ -86,7 +91,9 @@ You need two things: something that detects animals, and this agent to share wha
 curl -fsSL https://wlnw.org/agent/install.sh | WDX_SOURCE=birdnet-go WDX_PATH=/path/to/birdnet.db bash
 ```
 
-The agent reads both BirdNET-Go datastores: the newer one (`detections` table) and the older one (`notes` table). After BirdNET-Go migrates an old database, detections that were already sent keep their ids, so nothing is counted twice. Detections BirdNET-Go marks as unlikely for your location, and non-species labels such as noise, are skipped.
+The agent reads both BirdNET-Go datastores: the newer one (`detections` table) and the older one (`notes` table). It checks which one it has at start; for a layout it does not know it logs one warning and sends nothing, so update the agent when BirdNET-Go changes its database. After BirdNET-Go migrates an old database, detections that were already sent keep their ids, so nothing is counted twice. Detections BirdNET-Go marks as unlikely for your location, and non-species labels such as noise, are skipped.
+
+Event times are sent as true UTC instants. The newer datastore stores each detection as a Unix timestamp, so the time zone of the computer or of BirdNET-Go makes no difference. The older `notes` datastore stores the local date and time of BirdNET-Go's container; the agent reads them in this computer's time zone, so keep both on the same zone (BirdNET-Go's installer sets the container's `TZ` from the host). If the zone changes while detections are still waiting to be sent, `notes_zone_before` tells the agent which zone the earlier rows were written in.
 
 ### Camera trap with SpeciesNet
 
@@ -125,6 +132,7 @@ How the agent treats these files:
 - Only animal boxes with a detection score of at least `min_detection` (default 0.2) count, and only their top classification. Each image gives one event per species, with the best score, if it reaches `min_confidence`.
 - Class names must name a taxon: a scientific name (`Vulpes vulpes`), `Common (Scientific)`, `Scientific (Common)`, or a SpeciesNet taxonomy string. For models that use common names only, add a `species_map` CSV (`red fox,Vulpes vulpes`, one per line).
 - The time comes from the image's `datetime` field, else from the file name, else the image file's modification time. The animal's box is sent with the event; the image itself is not.
+- Images taken at most `sequence_gap_seconds` (default 60) after the previous one are marked as one sequence (WDX 0.5 `group`), so a burst of ten photos of one deer counts once. The same applies to SpeciesNet, and each Frigate event is one sequence. Set `sequence_gap_seconds = 0` to turn this off.
 
 ### Home camera with Frigate
 
@@ -163,7 +171,7 @@ curl -fsSL https://wlnw.org/agent/install.sh | WDX_SOURCE=batdetect2 WDX_PATH=/d
 
 How the agent treats bat data:
 
-- BatDetect2 reports every single call. A bat flying past produces many, so the agent sends **one event per species per recording**, with the highest class probability, and only if at least `min_calls` calls (default 2) pass `min_confidence`.
+- BatDetect2 reports every single call. A bat flying past produces many, so the agent sends **one event per species per recording**, with the highest class probability, and only if at least `min_calls` calls (default 2) pass `min_confidence`. The species of one recording share a bout (WDX 0.5 `group`).
 - The recording's start time is read from its file name (`20260930_213000.WAV`). AudioMoth names files in UTC; if your recorder uses local time, set `filename_timezone = local`. Without a time in the name, the file's modification time is used.
 - BatDetect2's default model is trained on UK bat species. Elsewhere, use a model trained for your species, or expect wrong names.
 - Species level identification of bats from calls is uncertain, particularly within *Myotis*. Consider a higher `min_confidence` (0.8) for bats.
@@ -260,12 +268,15 @@ Then install [wdx-agent.service](wdx-agent.service) into `/etc/systemd/system/`,
 | `min_calls` | `2` | `batdetect2` only: calls needed in a recording before a species is reported. |
 | `species_map` | empty | `megadetector` and `frigate`: CSV of label to scientific name, for labels that are not scientific names. |
 | `min_detection` | `0.2` | `megadetector` only: lowest MegaDetector box score that counts. |
+| `sequence_gap_seconds` | `60` | `megadetector` and `speciesnet`: images this close together form one sequence. `0` turns it off. |
 | `api_token` | empty | `frigate` only: bearer token for Frigate's authenticated port. |
 | `filename_timezone` | `utc` | `batdetect2` only: `utc` or `local`, for the time in recording file names. |
+| `notes_zone_before` | empty | BirdNET-Go `notes` datastore only: `<id> <zone>` pairs, comma separated (for example `1520 Etc/UTC`). Rows up to that id were written in that time zone instead of the local one. The Wildlife Network Base sets it when it changes its own time zone. |
 | `interval_seconds` | `60` | How often to look for new detections. |
 | `media_base_url` | empty | If your clips are publicly reachable, the URL prefix to link them. |
 | `license` | CC BY 4.0 | License you grant on the detections you share. |
 | `state_file` | `~/.wdx-agent-state.json` | Where the agent remembers what it already sent. |
+| `test` | `no` | `yes` marks every event `"test": true`: Wildlife Network keeps them apart and off the public map. For trying a new station. |
 | `device_id` | empty | Id from the Wildlife Network device registry. When set, the agent also sends a health report (WDX device status). |
 | `status_interval_seconds` | `900` | How often the health report is sent. |
 | `status_endpoint` | the `endpoint` with `/events` replaced by `/devices/status` | Where health reports go. |
@@ -286,8 +297,11 @@ The health report holds free storage, CPU temperature, uptime, detections waitin
 - Sends new detections in batches of up to 500.
 - The cursor moves forward only after the server accepts a batch. A Pi that was offline for a week sends that week when it reconnects.
 - Event ids are stable (`source:station:row`), so sending twice never creates duplicates.
-- On errors it retries with a growing delay, up to one hour.
+- When the network is down it tries again within a minute, so it catches up soon after the network returns (status report included). When the server answers with an error it retries with a growing delay, up to one hour.
+- Once an hour, and right after it reconnects, the log has a summary line: events sent (new and rejected) and status reports sent. The service starts after the network is up (`network-online.target`).
 - The database is opened read-only. The agent never writes to BirdNET's files.
+- Once a day it asks the server for the current agent version and logs a notice when it is out of date. It never updates itself.
+- With `test = yes` every event carries `"test": true`; Wildlife Network keeps those detections apart and off the public map until test mode is switched off.
 
 ## Troubleshooting
 
