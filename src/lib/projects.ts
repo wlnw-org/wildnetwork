@@ -24,6 +24,8 @@ export const NEEDS: Record<string, string> = {
 export interface Project {
   id: string; owner: string; owner_name: string; title: string; question: string; needs: string[];
   species: string | null; region: string | null; study_id: string | null; study_title: string | null; open: boolean; created: string;
+  /** Report text (migration 0046): written by the owner, shown to visitors once report_published is set. */
+  about: string | null; methods: string | null; results: string | null; stakeholders: string | null; spotlight: string | null; report_published: boolean;
 }
 export interface JoinRequest { id: string; orcid: string; name: string; message: string | null; created: string }
 export type JoinTarget = { project: string } | { study: string };
@@ -43,7 +45,7 @@ export const newProjectId = () => randomBytes(6).toString("base64url").replace(/
 
 const projectRows = (where: ReturnType<typeof sql>) => sql<Project[]>`
   SELECT p.id, p.owner, r.name AS owner_name, p.title, p.question, p.needs, p.species, p.region, p.study_id, s.title AS study_title, p.open,
-         p.created_at::date::text AS created
+         p.created_at::date::text AS created, p.about, p.methods, p.results, p.stakeholders, p.spotlight, p.report_published
   FROM projects p JOIN researchers r ON r.orcid = p.owner LEFT JOIN studies s ON s.id = p.study_id
   ${where} ORDER BY p.open DESC, p.created_at DESC, p.id LIMIT 200`;
 
