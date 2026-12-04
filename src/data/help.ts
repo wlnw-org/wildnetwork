@@ -522,6 +522,8 @@ const site: Guide[] = [
         "The busiest hours of the day, in the station's local time when we can tell it.",
       ] },
       { p: "We keep a station's detections for 30 days (7 days for some partner hydrophones), so the page covers that time. Older history goes into the weekly totals used by [site reports](/report)." },
+      { h: "The stations map" },
+      { p: "The map at the top of the [stations list](/stations) shows stations with at least 1,000 records or 8 weeks of recording. Newer and smaller stations are counted under the map and still listed below it. BirdWeather stations that opted in are placed to the nearest whole degree, about 110 km, and are not named on the map." },
       { h: "Follow several stations at once" },
       { steps: ["Open the [stations list](/stations#direct).", "Tick the stations you want, up to 20.", "Choose Open the ticked stations as a group.", "Copy the link under Share this group and send it to anyone. The page shows one combined list of detections, labelled with each station's name."] },
       { h: "What is never shown" },
@@ -571,6 +573,8 @@ const site: Guide[] = [
       ] },
       { p: "The page adds the number of species, records and recording sites, a chart of records per week for the most recorded species, and a sentence on how the records were checked." },
       { tip: "Protected species are counted but never named, and their locations are never shown. The page says how many were held back." },
+      { h: "On the projects map" },
+      { p: "A project gets a dot on the [Projects](/projects) map once its page is shown to everyone and its live datasets hold at least 1,000 records. The dot is the middle of those records, rounded as coarsely as your datasets publish, with protected species left out. Other projects are listed by name with their totals." },
     ],
   },
   {

@@ -6,6 +6,8 @@ import { sql } from "@/lib/db";
 import { roundTo } from "@/lib/optin";
 import { stationSlug } from "@/lib/stationIds";
 import { KIND_LABEL as KIND } from "@/app/stations/labels";
+import DirectoryMap from "@/components/DirectoryMap";
+import { DIRECTORY_MIN, bigEnough, wholeDegree, type DirectoryPoint } from "@/lib/directory";
 
 export const revalidate = 600;
 
@@ -22,14 +24,17 @@ export default async function Stations() {
     sql<{ source_system: string; active: number; total: number }[]>`
       SELECT source_system, COUNT(*) FILTER (WHERE last_seen > now() - interval '7 days')::int AS active, COUNT(*)::int AS total
       FROM deployments GROUP BY 1 ORDER BY 2 DESC`,
-    sql<{ id: string; name: string | null; sensor_type: string | null; sensor_model: string | null; lat: number; lon: number; last_seen: string | null; n: number }[]>`
+    sql<{ id: string; name: string | null; sensor_type: string | null; sensor_model: string | null; lat: number; lon: number; last_seen: string | null; n: number; kept: number; weeks: number }[]>`
       SELECT d.id, d.name, d.sensor_type, d.sensor_model, ROUND(d.latitude::numeric, 1)::float AS lat, ROUND(d.longitude::numeric, 1)::float AS lon, d.last_seen::text,
-             (SELECT COUNT(*) FROM events e WHERE e.source_system = d.source_system AND e.deployment_id = d.id)::int AS n
-      FROM deployments d WHERE d.source_system NOT IN ('birdweather', 'inaturalist', 'gbif', 'acartia', 'obis', 'orcasound')
+             (SELECT COUNT(*) FROM events e WHERE e.source_system = d.source_system AND e.deployment_id = d.id)::int AS n,
+             COALESCE(w.kept, 0)::int AS kept, COALESCE(w.weeks, 0)::int AS weeks
+      FROM deployments d LEFT JOIN (SELECT deployment_id, SUM(count) AS kept, COUNT(DISTINCT week) AS weeks FROM station_weekly GROUP BY 1) w ON w.deployment_id = d.id
+      WHERE d.source_system NOT IN ('birdweather', 'inaturalist', 'gbif', 'acartia', 'obis', 'orcasound')
       ORDER BY d.last_seen DESC NULLS LAST LIMIT 200`,
-    sql<{ station_id: number; display_name: string | null; station_type: string | null; lat: number | null; lon: number | null; precision_km: number; license: string; species: number; days: number }[]>`
+    sql<{ station_id: number; display_name: string | null; station_type: string | null; lat: number | null; lon: number | null; precision_km: number; license: string; species: number; days: number; records: number; weeks: number }[]>`
       SELECT o.station_id, o.display_name, o.station_type, o.lat, o.lon, o.precision_km, o.license,
-             COUNT(DISTINCT d.scientific_name)::int AS species, COUNT(DISTINCT d.day)::int AS days
+             COUNT(DISTINCT d.scientific_name)::int AS species, COUNT(DISTINCT d.day)::int AS days,
+             COALESCE(SUM(d.count), 0)::int AS records, COUNT(DISTINCT date_trunc('week', d.day))::int AS weeks
       FROM bw_optin o LEFT JOIN bw_optin_daily d USING (station_id)
       WHERE o.status = 'active' GROUP BY 1 ORDER BY o.created_at`.catch(() => []),
     sql<{ id: string; name: string; model: string; last_status_at: string | null }[]>`
@@ -42,6 +47,15 @@ export default async function Stations() {
       FROM deployments d WHERE d.source_system = 'orcasound' AND d.last_seen > now() - interval '7 days'
       ORDER BY d.name`.catch(() => []),
   ]);
+  // Map: only stations above the directory threshold (src/lib/directory.ts); the rest are counted and stay in the lists.
+  // BirdWeather opt-ins go to whole degrees and are never named here.
+  const candidates: DirectoryPoint[] = [
+    ...direct.map((d): DirectoryPoint => ({ lat: d.lat, lon: d.lon, kind: "station", title: d.name ?? d.id.split(":").slice(1).join(":"), href: `/stations/${stationSlug(d.id)}`, records: Math.max(d.n, d.kept), weeks: d.weeks })),
+    ...optins.filter((o) => o.lat != null && o.lon != null).map((o): DirectoryPoint => ({ lat: wholeDegree(o.lat!), lon: wholeDegree(o.lon!), kind: "optin", title: null, href: null, records: o.records, weeks: o.weeks })),
+    ...hydrophones.map((h): DirectoryPoint => ({ lat: h.lat, lon: h.lon, kind: "hydrophone", title: h.name ?? h.id.split(":").slice(1).join(":"), href: `/stations/${stationSlug(h.id)}`, records: h.n })),
+  ];
+  const points = candidates.filter((p) => bigEnough(p.records, p.weeks));
+  const smaller = candidates.length - points.length;
   return (
     <main className="flex-1 bg-slate-950 text-slate-300">
       <div className="mx-auto max-w-3xl px-5 py-10 text-[15px] leading-relaxed">
@@ -65,6 +79,18 @@ export default async function Stations() {
           </div>
           )}
         </dl>
+
+        {points.length > 0 && (
+          <section aria-labelledby="stations-map">
+            <h2 id="stations-map" className="mt-10 text-xl font-semibold text-slate-100"><TR k="Stations on the map" /></h2>
+            <DirectoryMap points={points} />
+            <p className="mt-2 text-sm text-slate-400">
+              <TR k="The map shows stations with at least {records} records or {weeks} weeks of recording." v={{ records: DIRECTORY_MIN.RECORDS.toLocaleString("en-GB"), weeks: DIRECTORY_MIN.WEEKS }} />
+              {smaller > 0 && <> <TR k="And {n} smaller stations, listed below." v={{ n: smaller.toLocaleString("en-GB") }} /></>}
+              {" "}<TR k="BirdWeather stations are placed to the nearest whole degree, about 110 km." />
+            </p>
+          </section>
+        )}
 
         {optins.length > 0 && (
           <>
