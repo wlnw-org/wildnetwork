@@ -557,6 +557,23 @@ const site: Guide[] = [
     ],
   },
   {
+    slug: "project-page",
+    title: "Publish a project page",
+    summary: "Turn a project into a short public report with figures from your datasets.",
+    body: [
+      { p: "A project page works like a short report: what the project is, how the records were made, what you found and who takes part. The figures come from your own datasets, for example ones sent from Studio." },
+      { steps: [
+        "Sign in with ORCID and open your project from [Projects](/projects).",
+        "Open **Project page** at the bottom and write About, Methods, Key results and Stakeholders in plain words.",
+        "Tick the datasets behind the project. Only live datasets are counted; drafts and datasets waiting for review are listed but not counted yet.",
+        "Choose a species for the spotlight: the page shows its picture and its records per week.",
+        "Tick **Show this report to everyone** and save. Until then only you and your collaborators see it.",
+      ] },
+      { p: "The page adds the number of species, records and recording sites, a chart of records per week for the most recorded species, and a sentence on how the records were checked." },
+      { tip: "Protected species are counted but never named, and their locations are never shown. The page says how many were held back." },
+    ],
+  },
+  {
     slug: "account-privacy",
     title: "Languages, privacy and feedback",
     summary: "Change the language, what we collect, and how to reach us.",
