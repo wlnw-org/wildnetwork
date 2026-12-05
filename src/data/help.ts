@@ -449,9 +449,27 @@ const site: Guide[] = [
         "Run BirdNET-Pi, BirdNET-Go or another recorder? Install the small wdx-agent: see [Contribute](/contribute). With the BirdEcho Android app, open Share with Wildlife Network to get the install command; from BirdEcho 0.13 the same screen shows whether your Pi is sending and when it last reported.",
         "Run BirdNET-Go and do not want to install anything? From BirdEcho 0.19, open Share with Wildlife Network and choose Share from this phone. The app sends new detections whenever your phone is on the same Wi-Fi as the station and you open it (starting with the last 7 days). For sending around the clock, install wdx-agent later: the app's install command makes it carry on where the phone stopped, so nothing is counted twice.",
         "Have a folder of recordings or camera-trap photos? Process them with [Studio](/studio) and publish from there.",
-        "Have results in a spreadsheet? Upload them as a [dataset](/datasets/new).",
+        "Have results in a spreadsheet or an Arbimon project backup? Upload them as a [dataset](/help/site/upload-dataset).",
       ] },
       { p: "Your data is credited by name wherever it is used. [Contribute](/contribute) also shows where new stations are needed most." },
+    ],
+  },
+  {
+    slug: "upload-dataset",
+    title: "Upload a dataset from your browser",
+    summary: "BirdNET, Kaleidoscope and Arbimon results become a dataset with its own page, citation and Darwin Core download.",
+    body: [
+      { p: "Sign in with ORCID and [create a dataset](/datasets/new). Say whether it holds reviewed records or automatic detections, and the lowest confidence to keep. Then choose your files on the dataset page: they are read in your browser, names are matched to GBIF, and nothing is sent until you press Upload." },
+      { p: "Read as they are: BirdNET-Pi and BirdNET-Go exports, BirdNET-Analyzer tables, Kaleidoscope id.csv and Arbimon project backups. Any other table with a date, a species and a place works too: you pick the columns." },
+      { h: "Publishing an Arbimon project" },
+      { steps: [
+        "In Arbimon, open Project Settings and request a project backup. Arbimon emails a link to a ZIP file.",
+        "Extract the ZIP and choose all its CSV files at once on the dataset page. Sites, recordings, validations and pattern matching results are joined for you.",
+        "If a site has no position in the backup, type its latitude and longitude. Records from sites left blank are not uploaded.",
+        "Check the rows, then upload and submit the dataset for review.",
+      ] },
+      { p: "A reviewed dataset takes species marked present in a recording and pattern matching results reviewed as present. An automatic dataset takes pattern matching results, keeping the score as the confidence; put Arbimon pattern matching as the classifier. Absences and matches reviewed as not present never become records. There is one record per recording and species, and song types are pooled." },
+      { tip: "Once live, the dataset gets a Darwin Core download that a GBIF node or publisher can use, with your name and licence on every record." },
     ],
   },
   {

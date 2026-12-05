@@ -149,3 +149,143 @@ export function toRows(table: string[][], mapping: Mapping, o: ParseOptions): { 
   }
   return { rows, skipped };
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Arbimon project backup (arbimon.org, Rainforest Connection). Project Settings gives a backup ZIP of CSV files; the
+// uploader extracts it and picks the CSVs. Column names come from the backup export queries in Arbimon's own code
+// (apps/cli/src/backup/projects/export/queries.ts of the Arbimon monorepo, public copy at
+// https://github.com/abfleishman/arbimon/blob/develop/apps/cli/src/backup/projects/export/queries.ts), cross-checked
+// with RFCx's backup downloader tests (https://github.com/rfcx/arbimon-project-backup/blob/main/tests/test_scripts.py,
+// recordings header) and a user's script for an August 2025 backup
+// (https://github.com/kellyfaller/Coastal-Marsh-Acoustic-Monitoring-Analysis, files like recordings.0001.csv).
+// Files are recognised by their columns, not their names (older backups name parts recordings_001.csv).
+
+export interface NamedTable { name: string; table: string[][] }
+export type ArbimonKind = "sites" | "recordings" | "recording_validations" | "pattern_matching_rois";
+export interface ArbimonSite { id: string; name: string; lat: number | null; lon: number | null }
+export type ArbimonSkip = SkipReason | "absent or rejected" | "not reviewed" | "recording not in the files";
+
+/** Which Arbimon backup table a header row belongs to, or null. */
+export function arbimonKind(headers: string[]): ArbimonKind | null {
+  const n = new Set(headers.map(norm));
+  if (n.has("pattern matching roi id") || (n.has("recording id") && n.has("score") && n.has("validated") && n.has("scientific name"))) return "pattern_matching_rois";
+  if (n.has("recording validation id") || (n.has("recording id") && n.has("scientific name") && (n.has("present visualizer") || n.has("present")))) return "recording_validations";
+  if (n.has("recording id") && n.has("site id") && (n.has("datetime") || n.has("datetime utc")) && !n.has("scientific name")) return "recordings";
+  if (n.has("site id") && n.has("name") && !n.has("recording id")) return "sites";
+  return null;
+}
+
+/** True when the files look like an Arbimon backup (a recordings, validations or pattern matching table). */
+export function isArbimonBackup(files: NamedTable[]): boolean {
+  const kinds = files.map((f) => arbimonKind(f.table[0] ?? []));
+  return kinds.includes("recordings") || kinds.includes("recording_validations") || kinds.includes("pattern_matching_rois");
+}
+
+function arbTables(files: NamedTable[], kind: ArbimonKind): { col: (name: string) => number | undefined; rows: string[][] }[] {
+  return files.filter((f) => arbimonKind(f.table[0] ?? []) === kind).map((f) => {
+    const h = (f.table[0] ?? []).map(norm);
+    return { col: (name: string) => { const i = h.indexOf(name); return i >= 0 ? i : undefined; }, rows: f.table.slice(1) };
+  });
+}
+const at = (r: string[], i?: number) => (i === undefined ? "" : (r[i] ?? "").trim());
+const num = (s: string) => (s === "" || s.toLowerCase() === "null" || !Number.isFinite(Number(s)) ? null : Number(s));
+
+/** Sites in the backup: from sites.csv, plus any site a recording points to that sites.csv lacks. */
+export function arbimonSites(files: NamedTable[]): ArbimonSite[] {
+  const out = new Map<string, ArbimonSite>();
+  for (const t of arbTables(files, "sites")) {
+    const [id, name, lat, lon] = [t.col("site id"), t.col("name"), t.col("latitude") ?? t.col("lat"), t.col("longitude") ?? t.col("lon")];
+    for (const r of t.rows) {
+      const sid = at(r, id);
+      if (!sid) continue;
+      let la = num(at(r, lat)), lo = num(at(r, lon));
+      if (la === 0 && lo === 0) la = lo = null;
+      out.set(sid, { id: sid, name: at(r, name) || `Site ${sid}`, lat: la, lon: lo });
+    }
+  }
+  for (const t of arbTables(files, "recordings")) {
+    const id = t.col("site id");
+    for (const r of t.rows) { const sid = at(r, id); if (sid && !out.has(sid)) out.set(sid, { id: sid, name: `Site ${sid}`, lat: null, lon: null }); }
+  }
+  return [...out.values()];
+}
+
+/** The download-name in a backup's signed recording link is the original file name. */
+function arbFileName(url: string, recordingId: string): string {
+  const m = url.match(/[?&]download-name=([^&]+)/);
+  if (m) { try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch { /* fall through */ } }
+  return `arbimon-recording-${recordingId}`;
+}
+
+/**
+ * Rows from an Arbimon backup, one per recording and species.
+ * Human datasets: species marked present in recording_validations (in the Visualizer, or confirmed through pattern
+ * matching or AED review) and pattern matching results reviewed as present. Machine datasets: pattern matching results
+ * with their score as confidence, except those reviewed as not present. Absences and rejected matches never become
+ * records; songtypes are pooled into the species.
+ */
+export function arbimonRows(files: NamedTable[], o: { method: "machine" | "human"; minConf: number; utcOffsetHours: number; coords?: Record<string, { lat: number; lon: number }> }): { rows: UploadRow[]; skipped: Partial<Record<ArbimonSkip, number>> } {
+  const skipped: Partial<Record<ArbimonSkip, number>> = {};
+  const skip = (r: ArbimonSkip) => { skipped[r] = (skipped[r] ?? 0) + 1; };
+  const sites = new Map(arbimonSites(files).map((s) => [s.id, s]));
+  const recs = new Map<string, { site: string; ts: string | null; file: string }>();
+  for (const t of arbTables(files, "recordings")) {
+    const [id, site, utc, local, url] = [t.col("recording id"), t.col("site id"), t.col("datetime utc"), t.col("datetime"), t.col("url") ?? t.col("path")];
+    for (const r of t.rows) {
+      const rid = at(r, id);
+      if (!rid) continue;
+      // datetime_utc is UTC; datetime is the site's local time, so it needs the offset the uploader gives.
+      const ts = at(r, utc) ? toUtc(at(r, utc), undefined, 0) : at(r, local) ? toUtc(at(r, local), undefined, o.utcOffsetHours) : null;
+      recs.set(rid, { site: at(r, site), ts, file: arbFileName(at(r, url), rid) });
+    }
+  }
+  const best = new Map<string, { rid: string; name: string; confidence: number | null }>();
+  const keep = (rid: string, name: string, confidence: number | null) => {
+    const k = `${rid}|${name}`, prev = best.get(k);
+    if (!prev || (confidence ?? -1) > (prev.confidence ?? -1)) best.set(k, { rid, name, confidence });
+  };
+  const yes = (s: string) => /^(true|yes|present)$/i.test(s) || Number(s) > 0;
+  const no = (s: string) => /^(false|no|not present)$/i.test(s) || (s !== "" && Number(s) <= 0);
+  if (o.method === "human") {
+    for (const t of arbTables(files, "recording_validations")) {
+      const [rid, name, vis, pm, aed] = [t.col("recording id"), t.col("scientific name"), t.col("present visualizer") ?? t.col("present"), t.col("present pm") ?? t.col("present review"), t.col("present aed")];
+      for (const r of t.rows) {
+        const v = at(r, vis);
+        // An explicit "absent" in the Visualizer wins over a count of confirmed matches.
+        if (!(yes(v) || (!no(v) && (yes(at(r, pm)) || yes(at(r, aed)))))) { skip("absent or rejected"); continue; }
+        keep(at(r, rid), cleanName(at(r, name)), null);
+      }
+    }
+  }
+  for (const t of arbTables(files, "pattern_matching_rois")) {
+    const [rid, name, score, validated] = [t.col("recording id"), t.col("scientific name"), t.col("score"), t.col("validated")];
+    for (const r of t.rows) {
+      const v = at(r, validated);
+      if (no(v)) { skip("absent or rejected"); continue; }
+      if (o.method === "human") {
+        if (!yes(v)) { skip("not reviewed"); continue; }
+        keep(at(r, rid), cleanName(at(r, name)), null);
+      } else {
+        const c = num(at(r, score));
+        if (c === null) { skip("no confidence"); continue; }
+        if (c < o.minConf) { skip("below confidence"); continue; }
+        keep(at(r, rid), cleanName(at(r, name)), Math.min(1, c));
+      }
+    }
+  }
+  const rows: UploadRow[] = [];
+  const now = Date.now() + 86_400_000;
+  for (const b of best.values()) {
+    if (!b.name) { skip("no species"); continue; }
+    const rec = recs.get(b.rid);
+    if (!rec) { skip("recording not in the files"); continue; }
+    if (!rec.ts) { skip("date not understood"); continue; }
+    if (Date.parse(rec.ts) > now) { skip("in the future"); continue; }
+    const s = sites.get(rec.site);
+    const lat = s?.lat ?? o.coords?.[rec.site]?.lat, lon = s?.lon ?? o.coords?.[rec.site]?.lon;
+    if (lat == null || lon == null || !Number.isFinite(lat) || !Number.isFinite(lon)) { skip("no location"); continue; }
+    if (Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) { skip("location out of range"); continue; }
+    rows.push({ site: (s?.name ?? `Site ${rec.site}`).slice(0, 80), lat, lon, ts: rec.ts, name: b.name.slice(0, 120), confidence: b.confidence, count: 1, file: rec.file.split(/[\\/]/).pop()!.slice(0, 160) });
+  }
+  return { rows, skipped };
+}

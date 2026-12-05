@@ -35,7 +35,7 @@ export default function Institutions() {
         <p>Pick the route that matches how your data is produced. All three use the open <A href="https://github.com/arunrajiah/wildlife-detection-exchange">WDX</A> format or a plain table.</p>
         <h3 className="mt-5 font-semibold text-slate-100">1. Past surveys and field seasons: a contributed dataset</h3>
         <p>
-          Upload a table of detections or observations (BirdNET, Kaleidoscope or any CSV) at <A href="/datasets/new">/datasets/new</A>. Names are matched to
+          Upload a table of detections or observations (BirdNET, Kaleidoscope, an Arbimon project backup or any CSV) at <A href="/datasets/new">/datasets/new</A>. Names are matched to
           the GBIF backbone, records are checked for range, season and bursts, and the dataset gets its own page, citation and Darwin Core download. Signing in
           needs an ORCID iD, so each dataset is credited to a real person. For large or repeated loads, create an <b>upload key</b> on the dataset page and send
           rows from a script (up to 2,000 per request):

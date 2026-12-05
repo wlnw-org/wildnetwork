@@ -55,7 +55,7 @@ function EmptyState({ signedIn }: { signedIn: boolean }) {
           <h3 className="font-semibold text-slate-100">What a dataset is</h3>
           <p className="mt-1 text-sm">
             A table of detections from your own recorders or surveys: a date, a species and a place on each row. Exports from BirdNET-Pi, BirdNET-Go,
-            BirdNET-Analyzer and Kaleidoscope are read as they are.
+            BirdNET-Analyzer, Kaleidoscope and Arbimon project backups are read as they are.
           </p>
         </div>
         <div>

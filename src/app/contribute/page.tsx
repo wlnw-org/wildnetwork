@@ -116,7 +116,7 @@ export default async function Contribute() {
           <TR k="Have a memory card or a drive full of recordings from an AudioMoth, a Song Meter or a phone, or photos from a camera trap? Download [Wildlife Network Studio](/studio), a free app for Mac, Windows and Linux. Point it at the folder: it finds the species on your own computer, helps you check them in minutes, and adds them here as a dataset with your name on it. Nothing is uploaded until you choose to share. [Step by step guides and videos](/help/studio)." />
         </p>
         <p className="mt-3">
-          <TR k="Already have a results table from BirdNET or Kaleidoscope? [Upload it as a dataset](/datasets/new) straight from your browser." />
+          <TR k="Already have a results table from BirdNET or Kaleidoscope, or an Arbimon project backup? [Upload it as a dataset](/datasets/new) straight from your browser." />
         </p>
 
         <H2 id="birdweather"><TR k="Already on BirdWeather? You are done" /></H2>
@@ -185,7 +185,7 @@ export default async function Contribute() {
           <TR k="If your software can export a table of detections, the agent can read it. You tell it which columns hold the species, the time and the score. The [CSV guide]({agent}#any-detections-table-csv) has a worked example." v={{ agent: AGENT }} />
         </p>
         <p className="mt-2">
-          <TR k="Already have results sitting on a drive, from Song Meters, AudioMoths or past field seasons? [Upload them as a dataset](/datasets/new): BirdNET and Kaleidoscope tables are recognised, the records are checked, and the dataset gets its own page, citation and credit wherever it is used." />
+          <TR k="Already have results sitting on a drive, from Song Meters, AudioMoths or past field seasons? [Upload them as a dataset](/datasets/new): BirdNET and Kaleidoscope tables and Arbimon project backups are recognised, the records are checked, and the dataset gets its own page, citation and credit wherever it is used." />
         </p>
         <p className="mt-2">
           <TR k="Recordings that were never processed? [Wildlife Network Studio]({studio}) is a free desktop app for Mac, Windows and Linux: point it at a drive, it finds the species on your own computer (BirdNET or Perch), helps you check them in minutes, and publishes them here as a dataset or exports them for GBIF." v={{ studio: STUDIO_URL }} />

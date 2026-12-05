@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanName, guessMapping, parseCsv, timeFromFileName, toRows, toUtc } from "./uploadParse";
+import { arbimonKind, arbimonRows, arbimonSites, cleanName, guessMapping, isArbimonBackup, parseCsv, timeFromFileName, toRows, toUtc } from "./uploadParse";
 
 const opts = { utcOffsetHours: 0, minConf: 0.8, method: "machine" as const };
 
@@ -53,4 +53,63 @@ test("dates, names and locations", () => {
   const { rows, skipped } = toRows([["2025-01-01", "Turdus merula", "0.9"]], { date: 0, species: [1], confidence: 2 }, opts);
   assert.equal(rows.length, 0);
   assert.equal(skipped["no location"], 1);
+});
+
+// Header rows as Arbimon's project backup writes them (column aliases of the export queries in Arbimon's
+// apps/cli/src/backup/projects/export/queries.ts; recordings header as in rfcx/arbimon-project-backup tests).
+const ARB_SITES = "site_id,name,latitude,longitude,elevation,timezone,country_code,hidden,created_at";
+const ARB_RECS = "recording_id,site_id,datetime,datetime_utc,sample_rate,duration,samples,bit_rate,sample_encoding,upload_time,meta,url";
+const ARB_VAL = "recording_validation_id,recording_id,species_id,scientific_name,songtype_id,songtype,user_id,present_visualizer,present_pm,present_aed,created_at,updated_at";
+const ARB_PM = "pattern_matching_roi_id,pattern_matching_id,pattern_matching_name,recording_id,species_id,scientific_name,songtype_id,songtype,x1,y1,x2,y2,score,validated";
+const arbBackup = () => [
+  { name: "sites.0001.csv", table: parseCsv(`${ARB_SITES}\n11,"North, ridge",18.32,-65.81,300,America/Puerto_Rico,PR,0,2025-01-01 00:00:00\n12,South,,,,,,0,2025-01-01 00:00:00`) },
+  { name: "recordings.0001.csv", table: parseCsv(`${ARB_RECS}
+1,11,2025-03-27 04:04:00,2025-03-27 08:04:00,24000,60,1440000,384000,pcm_s16le,2025-04-01 00:00:00,"{""note"":""a,b""}",https://x.test/r/1?stream-token=t&download-name=2MM09808_20250327_040400.flac
+2,11,2025-03-27 05:00:00,2025-03-27 09:00:00,24000,60,1440000,384000,pcm_s16le,2025-04-01 00:00:00,{},
+3,12,2025-03-28 05:00:00,2025-03-28 09:00:00,24000,60,1440000,384000,pcm_s16le,2025-04-01 00:00:00,{},`) },
+  { name: "recording_validations.0001.csv", table: parseCsv(`${ARB_VAL}
+1,1,100,Eleutherodactylus coqui,1,Common Song,7,1,0,0,2025-04-02,2025-04-02
+2,1,100,Eleutherodactylus coqui,2,Call,7,1,0,0,2025-04-02,2025-04-02
+3,2,100,Eleutherodactylus coqui,1,Common Song,7,0,2,0,2025-04-02,2025-04-02
+4,2,101,Coereba flaveola,1,Common Song,7,,1,0,2025-04-02,2025-04-02
+5,3,101,Coereba flaveola,1,Common Song,7,1,0,0,2025-04-02,2025-04-02`) },
+  { name: "pattern_matching_rois.0001.csv", table: parseCsv(`${ARB_PM}
+9,4,coqui pm,2,100,Eleutherodactylus coqui,1,Common Song,1.2,1000,2.1,3000,0.91,0
+10,4,coqui pm,1,100,Eleutherodactylus coqui,1,Common Song,5.2,1000,6.1,3000,0.42,
+11,4,coqui pm,1,100,Eleutherodactylus coqui,1,Common Song,8.2,1000,9.1,3000,0.88,1
+12,5,bananaquit pm,2,101,Coereba flaveola,1,Common Song,8.2,1000,9.1,3000,0.85,`) },
+];
+
+test("Arbimon backup tables are recognised by their columns", () => {
+  assert.deepEqual([ARB_SITES, ARB_RECS, ARB_VAL, ARB_PM, "Date;Time;Sci_Name;Com_Name;Confidence"].map((h) => arbimonKind(h.split(/[,;]/))),
+    ["sites", "recordings", "recording_validations", "pattern_matching_rois", null]);
+  assert.equal(isArbimonBackup(arbBackup()), true);
+  assert.equal(isArbimonBackup([{ name: "x.csv", table: parseCsv("Date;Time;Sci_Name;Com_Name\n2025-01-01;05:00;A b;C") }]), false);
+  assert.deepEqual(arbimonSites(arbBackup()).map((s) => [s.id, s.name, s.lat]), [["11", "North, ridge", 18.32], ["12", "South", null]]);
+});
+
+test("Arbimon validations: presences become human records, absences never do", () => {
+  const { rows, skipped } = arbimonRows(arbBackup(), { method: "human", minConf: 0.8, utcOffsetHours: 0 });
+  // Recording 1: coqui present (two songtypes pooled, plus a reviewed match). Recording 2: coqui marked absent in the
+  // Visualizer despite a confirmed match count; bananaquit confirmed through pattern matching. Recording 3: site with no position.
+  assert.deepEqual(rows.map((r) => [r.name, r.ts, r.site, r.confidence, r.file]), [
+    ["Eleutherodactylus coqui", "2025-03-27T08:04:00.000Z", "North, ridge", null, "2MM09808_20250327_040400.flac"],
+    ["Coereba flaveola", "2025-03-27T09:00:00.000Z", "North, ridge", null, "arbimon-recording-2"],
+  ]);
+  assert.equal(skipped["absent or rejected"], 2);
+  assert.equal(skipped["not reviewed"], 2);
+  assert.equal(skipped["no location"], 1);
+  const placed = arbimonRows(arbBackup(), { method: "human", minConf: 0.8, utcOffsetHours: 0, coords: { "12": { lat: 18.1, lon: -66.2 } } });
+  assert.equal(placed.rows.length, 3);
+  assert.deepEqual([placed.rows[2].site, placed.rows[2].lat], ["South", 18.1]);
+});
+
+test("Arbimon pattern matching: scores are confidences, rejected matches are left out", () => {
+  const { rows, skipped } = arbimonRows(arbBackup(), { method: "machine", minConf: 0.8, utcOffsetHours: 0 });
+  assert.deepEqual(rows.map((r) => [r.name, r.ts, r.confidence]), [
+    ["Eleutherodactylus coqui", "2025-03-27T08:04:00.000Z", 0.88],
+    ["Coereba flaveola", "2025-03-27T09:00:00.000Z", 0.85],
+  ]);
+  assert.equal(skipped["absent or rejected"], 1);
+  assert.equal(skipped["below confidence"], 1);
 });
