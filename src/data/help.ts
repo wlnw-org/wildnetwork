@@ -3,7 +3,7 @@
 
 /** Studio version the Studio guides were last checked against. .github/workflows/help-check.yml opens an issue when a newer
  * Studio release is out; update the guides, then raise this. */
-export const HELP_CHECKED_STUDIO = "0.1.25";
+export const HELP_CHECKED_STUDIO = "0.1.26";
 
 export type Block =
   | { p: string }
@@ -232,11 +232,13 @@ const studio: Guide[] = [
         "Darwin Core Archive: upload to your IPT or send to your GBIF node.",
         "Camtrap DP: camera-trap deployments, photos and observations, as CSV files (deployments.csv, media.csv, observations.csv) that open in R with read.csv or the camtraptor package.",
         "CSV: one row per detection, for R, Python or a spreadsheet. From Studio 0.1.12 it also lists camera-trap photos, one row per animal box; the media column says audio or image and the bbox columns give the box position (0 to 1).",
-        "Raven and Audacity: selection tables and labels next to each recording.",
+        "Raven: one selection table per recorder (from Studio 0.1.26). Each row names its recording and the time inside it, so Raven opens a whole deployment as one table.",
+        "Audacity: a separate export (from Studio 0.1.26), one label file next to each recording.",
         "Kaleidoscope id.csv, and WDX (one event per line, the format Wildlife Network uses).",
         "From Studio 0.1.13 every export names the model and the paper to cite. The CSV has a model_reference column, Darwin Core fills in identificationReferences, and Raven, Audacity and Kaleidoscope files get a CITATION.txt beside them.",
         "From Studio 0.1.23, sightings from camera-trap videos are in every camera-trap export with the video's file name and the seconds the animal was in view (see [camera-trap photos and videos](/help/studio/camera-traps)).",
         "Occupancy by day or by week (from Studio 0.1.11): one row per species and site, one column per day or week. 1 = detected, 0 = recorded and analysed but not detected, NA = nothing recorded. A second file, ending in -effort.csv, gives the minutes recorded per site in the same columns.",
+        "From Studio 0.1.26 you can set a first and last day for the occupancy and effort tables, by day or by week, to leave out incomplete days at the start or end. Leave the dates empty to use every recording.",
       ] },
       { h: "Occupancy tables in R" },
       { p: "Days are the recorder's local calendar days and weeks run Monday to Sunday. A recording that runs past midnight counts for both days. Recordings without a start time are left out. Read the table, keep one species and drop the first five columns to get the detection matrix, for example for unmarked::unmarkedFrameOccu(y = ...). Use the effort file as an observation covariate." },
