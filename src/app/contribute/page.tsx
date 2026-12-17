@@ -16,7 +16,6 @@ const SITE = "https://wlnw.org";
 /** Deployments that are people's observations rather than recorders. */
 const OBSERVER_SOURCES = ["inaturalist", "gbif", "obis", "acartia"];
 const AGENT = "https://github.com/arunrajiah/wdx-agent";
-const BIRDECHO = "https://play.google.com/store/apps/details?id=dev.arunrajiah.birdecho";
 export const revalidate = 86400;
 
 interface Gap { region: string; stations: number; watched: number }
@@ -77,7 +76,7 @@ export default async function Contribute() {
         </div>
 
         <p className="mt-4 rounded-lg border border-white/10 bg-white/5 p-3 text-sm">
-          <TR k="**On Android?** [BirdEcho]({birdecho}) is a free app for your BirdNET-Pi, BirdNET-Go or BirdWeather station: follow its detections from your phone, get notified when a species you care about shows up, and see Wildlife Network arrivals near it." v={{ birdecho: BIRDECHO }} />
+          <TR k="**Have a phone?** [BirdEcho](/birdecho) is a free app for your BirdNET-Pi, BirdNET-Go or BirdWeather station and the app that sets up a Wildlife Network Base: follow its detections from your phone, get notified when a species you care about shows up, and see Wildlife Network arrivals near it. Android now, iPhone soon." />
         </p>
 
         {g.length > 0 && (

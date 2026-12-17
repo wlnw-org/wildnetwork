@@ -438,7 +438,7 @@ const site: Guide[] = [
     summary: "Species alerts for your area, and update emails.",
     body: [
       { steps: ["Open a species page and choose Get an email when it arrives near you.", "Enter your town and email, and confirm from the email we send.", "You get one email when the species is recorded in your area after weeks without records, at most once every 8 weeks."] },
-      { p: "Every email has a link to stop it. You can also set an alert from a species page in the BirdEcho Android app (from version 0.13). For news about the site itself, sign up on [Updates](/updates)." },
+      { p: "Every email has a link to stop it. You can also set an alert from a species page in the [BirdEcho](/birdecho) app (from version 0.13). For news about the site itself, sign up on [Updates](/updates)." },
     ],
   },
   {
@@ -448,7 +448,7 @@ const site: Guide[] = [
     body: [
       { list: [
         "Have a BirdWeather station? [Join here](/stations/join) with its token: no extra software needed.",
-        "Run BirdNET-Pi, BirdNET-Go or another recorder? Install the small wdx-agent: see [Contribute](/contribute). With the BirdEcho Android app, open Share with Wildlife Network to get the install command; from BirdEcho 0.13 the same screen shows whether your Pi is sending and when it last reported.",
+        "Run BirdNET-Pi, BirdNET-Go or another recorder? Install the small wdx-agent: see [Contribute](/contribute). With the [BirdEcho](/birdecho) app, open Share with Wildlife Network to get the install command; from BirdEcho 0.13 the same screen shows whether your Pi is sending and when it last reported.",
         "Run BirdNET-Go and do not want to install anything? From BirdEcho 0.19, open Share with Wildlife Network and choose Share from this phone. The app sends new detections whenever your phone is on the same Wi-Fi as the station and you open it (starting with the last 7 days). For sending around the clock, install wdx-agent later: the app's install command makes it carry on where the phone stopped, so nothing is counted twice.",
         "Have a folder of recordings or camera-trap photos? Process them with [Studio](/studio) and publish from there.",
         "Have results in a spreadsheet or an Arbimon project backup? Upload them as a [dataset](/help/site/upload-dataset).",
@@ -472,6 +472,23 @@ const site: Guide[] = [
       ] },
       { p: "A reviewed dataset takes species marked present in a recording and pattern matching results reviewed as present. An automatic dataset takes pattern matching results, keeping the score as the confidence; put Arbimon pattern matching as the classifier. Absences and matches reviewed as not present never become records. There is one record per recording and species, and song types are pooled." },
       { tip: "Once live, the dataset gets a Darwin Core download that a GBIF node or publisher can use, with your name and licence on every record." },
+    ],
+  },
+  {
+    slug: "birdecho",
+    title: "Follow your station on your phone with BirdEcho",
+    summary: "The free BirdEcho app shows what your BirdNET-Pi, BirdNET-Go, BirdWeather station or Base hears, and connects it to Wildlife Network.",
+    body: [
+      { p: "[BirdEcho](/birdecho) is a free, open source phone app. It does not listen or identify birds itself: your station does that. BirdEcho reads what the station has already detected and shows it on your phone. It runs on Android phones and Wear OS watches; the iPhone version is coming to the App Store soon." },
+      { tip: "Video guide: [how to use BirdEcho](https://youtu.be/DkeRI1e-wbE) (6 minutes)." },
+      { h: "How it gets your detections" },
+      { list: ["BirdNET-Pi and BirdNET-Go: straight from the station over your home Wi-Fi (or a VPN). No cloud account.", "BirdWeather: from the BirdWeather website, with your station id and API token. The token stays on the phone.", "Wildlife Network Base: from the Base on the same Wi-Fi, or from Wildlife Network when the phone cannot reach it. Recordings play only on the same Wi-Fi as the Base."] },
+      { h: "Get started" },
+      { steps: ["Install BirdEcho from [Google Play](https://play.google.com/store/apps/details?id=dev.arunrajiah.birdecho) or download the APK from [GitHub](https://github.com/arunrajiah/birdecho/releases/latest).", "Open it. The first screen asks what you have: a Wildlife Network Base, a BirdWeather station, BirdNET-Pi, BirdNET-Go, your own device, or nothing yet (try the demo station).", "Follow the steps for your station. For BirdNET-Pi or BirdNET-Go, type its address (for example http://birdnetpi.local or http://192.168.1.100:8080); BirdEcho checks it before saving.", "The Feed shows each detection with its recording. Star a species to be told the first time it is heard each day."] },
+      { h: "With Wildlife Network" },
+      { list: ["Near you shows which birds are arriving or leaving around your station, and species pages can email you when a species arrives.", "Share with Wildlife Network gives a one-line install command for a BirdNET-Pi or BirdNET-Go and then shows whether the station is reaching us. From version 0.19 a BirdNET-Go station can be shared from the phone instead, with nothing to install: the app sends new detections whenever you open it on the same Wi-Fi as the station.", "For a Base, see [Set up a Wildlife Network Base](/help/site/base) and [Manage your station from anywhere](/help/site/manage-station).", "On BirdWeather already? Do not also share the station from BirdEcho: it would be counted twice."] },
+      { h: "Privacy" },
+      { p: "BirdEcho has no accounts, ads or analytics. Your settings and BirdWeather token stay on the phone. It contacts Wildlife Network only when you open its screens (your rough area, about 100 km, is used for Near you), share a station or set up a Base. See the [app privacy policy](https://github.com/arunrajiah/birdecho/blob/main/PRIVACY.md)." },
     ],
   },
   {

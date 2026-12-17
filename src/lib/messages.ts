@@ -1866,7 +1866,7 @@ const AREA: Record<string, Dict> = {
 const PAGEUX: Record<string, Dict> = {
   es: {
     "All species": "Todas las especies", "Arrivals by region": "Llegadas por región", "Migration last night": "Migración anoche", "Reports": "Informes", "Species alerts": "Alertas de especies",
-    "Contribute": "Contribuir", "How to contribute": "Cómo contribuir", "Studio app": "App Studio", "Upload a dataset": "Subir un conjunto de datos",
+    "Contribute": "Contribuir", "How to contribute": "Cómo contribuir", "Studio app": "App Studio", "BirdEcho phone app": "App BirdEcho para el móvil", "Upload a dataset": "Subir un conjunto de datos",
     "Join with a BirdWeather station": "Unirse con una estación BirdWeather", "Stations": "Estaciones", "Research and data": "Investigación y datos",
     "Open data": "Datos abiertos", "Developers and API": "Desarrolladores y API", "Study areas": "Áreas de estudio", "Projects": "Proyectos",
     "Feedback": "Comentarios", "Datasets": "Conjuntos de datos", "For institutions": "Para instituciones", "Updates": "Novedades", "Skip to content": "Ir al contenido",
@@ -1893,7 +1893,7 @@ const PAGEUX: Record<string, Dict> = {
   },
   fr: {
     "All species": "Toutes les espèces", "Arrivals by region": "Arrivées par région", "Migration last night": "Migration la nuit dernière", "Reports": "Rapports", "Species alerts": "Alertes espèces",
-    "Contribute": "Contribuer", "How to contribute": "Comment contribuer", "Studio app": "Application Studio", "Upload a dataset": "Déposer un jeu de données",
+    "Contribute": "Contribuer", "How to contribute": "Comment contribuer", "Studio app": "Application Studio", "BirdEcho phone app": "Application mobile BirdEcho", "Upload a dataset": "Déposer un jeu de données",
     "Join with a BirdWeather station": "Rejoindre avec une station BirdWeather", "Stations": "Stations", "Research and data": "Recherche et données",
     "Open data": "Données ouvertes", "Developers and API": "Développeurs et API", "Study areas": "Zones d'étude", "Projects": "Projets",
     "Feedback": "Votre avis", "Datasets": "Jeux de données", "For institutions": "Pour les institutions", "Updates": "Nouveautés", "Skip to content": "Aller au contenu",
@@ -1920,7 +1920,7 @@ const PAGEUX: Record<string, Dict> = {
   },
   de: {
     "All species": "Alle Arten", "Arrivals by region": "Ankunft nach Region", "Migration last night": "Vogelzug letzte Nacht", "Reports": "Berichte", "Species alerts": "Artenbenachrichtigungen",
-    "Contribute": "Mitmachen", "How to contribute": "So machen Sie mit", "Studio app": "Studio-App", "Upload a dataset": "Datensatz hochladen",
+    "Contribute": "Mitmachen", "How to contribute": "So machen Sie mit", "Studio app": "Studio-App", "BirdEcho phone app": "BirdEcho-Handy-App", "Upload a dataset": "Datensatz hochladen",
     "Join with a BirdWeather station": "Mit einer BirdWeather-Station teilnehmen", "Stations": "Stationen", "Research and data": "Forschung und Daten",
     "Open data": "Offene Daten", "Developers and API": "Entwickler und API", "Study areas": "Untersuchungsgebiete", "Projects": "Projekte",
     "Feedback": "Rückmeldung", "Datasets": "Datensätze", "For institutions": "Für Institutionen", "Updates": "Neuigkeiten", "Skip to content": "Zum Inhalt springen",
@@ -1947,7 +1947,7 @@ const PAGEUX: Record<string, Dict> = {
   },
   pt: {
     "All species": "Todas as espécies", "Arrivals by region": "Chegadas por região", "Migration last night": "Migração ontem à noite", "Reports": "Relatórios", "Species alerts": "Alertas de espécies",
-    "Contribute": "Contribuir", "How to contribute": "Como contribuir", "Studio app": "App Studio", "Upload a dataset": "Enviar um conjunto de dados",
+    "Contribute": "Contribuir", "How to contribute": "Como contribuir", "Studio app": "App Studio", "BirdEcho phone app": "App BirdEcho para celular", "Upload a dataset": "Enviar um conjunto de dados",
     "Join with a BirdWeather station": "Participar com uma estação BirdWeather", "Stations": "Estações", "Research and data": "Pesquisa e dados",
     "Open data": "Dados abertos", "Developers and API": "Desenvolvedores e API", "Study areas": "Áreas de estudo", "Projects": "Projetos",
     "Feedback": "Comentários", "Datasets": "Conjuntos de dados", "For institutions": "Para instituições", "Updates": "Novidades", "Skip to content": "Ir para o conteúdo",
@@ -1974,7 +1974,7 @@ const PAGEUX: Record<string, Dict> = {
   },
   hi: {
     "All species": "सभी प्रजातियाँ", "Arrivals by region": "क्षेत्र के अनुसार आगमन", "Migration last night": "कल रात का प्रवास", "Reports": "रिपोर्ट", "Species alerts": "प्रजाति अलर्ट",
-    "Contribute": "योगदान दें", "How to contribute": "योगदान कैसे दें", "Studio app": "Studio ऐप", "Upload a dataset": "डेटासेट अपलोड करें",
+    "Contribute": "योगदान दें", "How to contribute": "योगदान कैसे दें", "Studio app": "Studio ऐप", "BirdEcho phone app": "BirdEcho फ़ोन ऐप", "Upload a dataset": "डेटासेट अपलोड करें",
     "Join with a BirdWeather station": "BirdWeather स्टेशन के साथ जुड़ें", "Stations": "स्टेशन", "Research and data": "शोध और डेटा",
     "Open data": "खुला डेटा", "Developers and API": "डेवलपर और API", "Study areas": "अध्ययन क्षेत्र", "Projects": "परियोजनाएँ",
     "Feedback": "प्रतिक्रिया", "Datasets": "डेटासेट", "For institutions": "संस्थानों के लिए", "Updates": "नया क्या है", "Skip to content": "सामग्री पर जाएँ",
@@ -2001,7 +2001,7 @@ const PAGEUX: Record<string, Dict> = {
   },
   ta: {
     "All species": "அனைத்து இனங்கள்", "Arrivals by region": "பகுதி வாரியான வருகை", "Migration last night": "நேற்றிரவு வலசை", "Reports": "அறிக்கைகள்", "Species alerts": "இன எச்சரிக்கைகள்",
-    "Contribute": "பங்களிக்க", "How to contribute": "எப்படி பங்களிப்பது", "Studio app": "Studio செயலி", "Upload a dataset": "தரவுத்தொகுப்பைப் பதிவேற்று",
+    "Contribute": "பங்களிக்க", "How to contribute": "எப்படி பங்களிப்பது", "Studio app": "Studio செயலி", "BirdEcho phone app": "BirdEcho கைபேசி செயலி", "Upload a dataset": "தரவுத்தொகுப்பைப் பதிவேற்று",
     "Join with a BirdWeather station": "BirdWeather நிலையத்துடன் இணைக", "Stations": "நிலையங்கள்", "Research and data": "ஆய்வும் தரவும்",
     "Open data": "திறந்த தரவு", "Developers and API": "டெவலப்பர்களும் API-யும்", "Study areas": "ஆய்வுப் பகுதிகள்", "Projects": "திட்டங்கள்",
     "Feedback": "கருத்து", "Datasets": "தரவுத்தொகுப்புகள்", "For institutions": "நிறுவனங்களுக்கு", "Updates": "புதியவை", "Skip to content": "உள்ளடக்கத்துக்குச் செல்",

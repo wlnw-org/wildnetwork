@@ -30,7 +30,7 @@ export default function AboutPanel() {
         <p>
           <a href="https://www.arunrajiah.com" target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">Arun Rajiah</a>, as part of an open
           set of wildlife tools: <Link href="https://github.com/arunrajiah/wildlife-detection-exchange">WDX</Link> (the detection exchange format this site speaks),{" "}
-          <Link href="https://github.com/arunrajiah/birdecho">BirdEcho</Link> (Android app: <Link href="https://play.google.com/store/apps/details?id=dev.arunrajiah.birdecho">get it on Google Play</Link>), <Link href="https://github.com/arunrajiah/wildecho">WildEcho</Link>, <Link href="/studio">Wildlife Network Studio</Link> (desktop app for Mac, Windows and Linux) and{" "}
+          <Link href="/birdecho">BirdEcho</Link> (phone app for Android, iPhone soon), <Link href="https://github.com/arunrajiah/wildecho">WildEcho</Link>, <Link href="/studio">Wildlife Network Studio</Link> (desktop app for Mac, Windows and Linux) and{" "}
           <Link href="https://github.com/arunrajiah/speciesnet-studio">SpeciesNet Studio</Link>. Source code:{" "}
           <Link href="https://github.com/wlnw-org/wildnetwork">github.com/wlnw-org/wildnetwork</Link>.
         </p>
@@ -99,7 +99,7 @@ export default function AboutPanel() {
           Coordinates are rounded to about 1 km before they leave your device.
         </p>
         <p className="mt-2">
-          On Android, the free <Link href="https://play.google.com/store/apps/details?id=dev.arunrajiah.birdecho">BirdEcho app</Link> follows your BirdNET-Pi, BirdNET-Go or
+          The free <Link href="/birdecho">BirdEcho app</Link> (Android, iPhone soon) follows your BirdNET-Pi, BirdNET-Go or
           BirdWeather station from your phone and shows Wildlife Network arrivals near it.
         </p>
         <pre className="mt-2 text-[11px] bg-black/50 border border-white/10 rounded p-2 overflow-x-auto text-slate-200"><code>curl -fsSL https://wlnw.org/agent/install.sh | bash</code></pre>

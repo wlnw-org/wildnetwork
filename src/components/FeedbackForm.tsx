@@ -7,7 +7,7 @@ export default function FeedbackForm({ product, context }: { product: string; co
   const [state, setState] = useState<{ busy?: boolean; ok?: boolean; msg?: string }>({});
   const tb = useBodyT();
   const KINDS = [["problem", tb("Something is wrong")], ["idea", tb("An idea or request")], ["data", tb("A wrong record or species")], ["other", tb("Something else")]] as const;
-  const PRODUCTS = [["website", tb("This website or the map")], ["studio", tb("Wildlife Network Studio (desktop app)")], ["birdecho", tb("BirdEcho (Android app)")], ["agent", tb("A station or the wdx-agent")], ["other", tb("Other")]] as const;
+  const PRODUCTS = [["website", tb("This website or the map")], ["studio", tb("Wildlife Network Studio (desktop app)")], ["birdecho", tb("BirdEcho (phone app)")], ["agent", tb("A station or the wdx-agent")], ["other", tb("Other")]] as const;
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget));
