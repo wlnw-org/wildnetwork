@@ -6,9 +6,13 @@
 
 Live site: **https://wlnw.org**
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/wlnw-org/wildnetwork/badge)](https://scorecard.dev/viewer/?uri=github.com/wlnw-org/wildnetwork)
+
 Wildlife Network gathers wildlife detections from acoustic stations, camera traps and community observations into one open event stream, then looks for movement: species whose range centre is shifting, whose numbers are surging or fading, and who has turned up somewhere new. Weather is matched to each species day by day.
 
 It is free, open source, and built so that anyone with a Raspberry Pi can contribute data.
+
+**Who it is for:** people who want to know which birds and animals are around them and when they arrive, owners of recording stations and camera traps who want their data to count, and researchers and institutions who need open, documented wildlife data.
 
 > Part of an open wildlife toolkit. Not sure this is the project you need? See [which project to use](#part-of-an-open-wildlife-toolkit).
 
@@ -267,6 +271,12 @@ Contributions are welcome: new connectors, better movement analysis, design, doc
 - [GOVERNANCE.md](GOVERNANCE.md): who decides what, and the commitments that do not change
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - [SECURITY.md](SECURITY.md): reporting vulnerabilities and sensitive species concerns
+- [MAINTAINERS.md](MAINTAINERS.md), [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md)
+- [Getting help](https://github.com/wlnw-org/.github/blob/main/SUPPORT.md)
+
+**How to cite.** For the software, use [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button). For the data, cite the Zenodo DOI of the release you used: [doi.org/10.5281/zenodo.23193453](https://doi.org/10.5281/zenodo.23193453) is always the newest.
+
+**Support the project.** Sponsor it on [Open Collective](https://opencollective.com/wildlife-network), where every expense is public, or through [GitHub Sponsors](https://github.com/sponsors/arunrajiah).
 
 ## Credits
 
