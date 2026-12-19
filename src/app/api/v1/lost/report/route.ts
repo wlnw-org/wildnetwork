@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   let b: { species?: string; date?: string; place?: string; lat?: unknown; lon?: unknown; link?: string; note?: string; email?: string; website?: string };
   try { b = await req.json(); } catch { return Response.json({ error: "Body must be JSON." }, { status: 400 }); }
   if (b.website) return Response.json({ ok: true }); // honeypot
-  const species = (b.species ?? "").trim().replace(/\s*\(.*$/, "").slice(0, 120);
+  const species = String(b.species ?? "").slice(0, 200).trim().replace(/\s*\(.*$/, "").slice(0, 120);
   const lostId = matchLost(species, await watchNames());
   if (lostId === null) return Response.json({ error: "Please choose a species from the lost species list." }, { status: 400 });
   const date = (b.date ?? "").trim();
