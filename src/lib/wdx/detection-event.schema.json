@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/arunrajiah/wildlife-detection-exchange/v0.4.0/schema/detection-event.schema.json",
-  "title": "WDX Detection Event v0.4",
-  "description": "A single wildlife detection event, machine-generated or (since v0.3) a human observation. Wildlife Detection Exchange (WDX) v0.4 draft; v0.1, v0.2 and v0.3 events remain valid.",
+  "$id": "https://raw.githubusercontent.com/arunrajiah/wildlife-detection-exchange/v0.5.0/schema/detection-event.schema.json",
+  "title": "WDX Detection Event v0.5",
+  "description": "A single wildlife detection event, machine-generated or (since v0.3) a human observation. Wildlife Detection Exchange (WDX) v0.5 draft; v0.1 to v0.4 events remain valid.",
   "type": "object",
   "required": ["wdx", "eventId", "eventStart", "deployment", "detection", "source"],
   "properties": {
@@ -45,6 +45,13 @@
       "if": { "required": ["observationMethod"], "properties": { "observationMethod": { "const": "human" } } },
       "then": {},
       "else": { "required": ["classifier"] },
+      "allOf": [
+        {
+          "$comment": "SPEC section 5: scientificName may be omitted only when the classifier emits no taxon, and then taxonRank MUST be \"unranked\".",
+          "if": { "not": { "required": ["scientificName"] } },
+          "then": { "required": ["taxonRank"], "properties": { "taxonRank": { "const": "unranked" } } }
+        }
+      ],
       "properties": {
         "observationMethod": {
           "type": "string",
