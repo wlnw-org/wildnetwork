@@ -53,7 +53,3 @@ wildnetwork.arunrajiah.com {
 	}
 	import app
 }
-# Plain HTTP on the bare IP, for checks before DNS moves.
-:80 {
-	import app
-}
