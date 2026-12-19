@@ -43,7 +43,7 @@ export default function BirdEcho() {
           <li><TR k="**Notifications**: favourite species and species rarely heard at your station, plus a home screen widget and a Wear OS tile." /></li>
           <li><TR k="**Near you**: which birds are arriving or leaving around your station, from Wildlife Network, and an email alert when a species arrives." /></li>
           <li><TR k="**Share with Wildlife Network**: a one-line install for a BirdNET-Pi or BirdNET-Go, or share a BirdNET-Go straight from the phone with nothing to install. The app shows whether the station is reaching us." /></li>
-          <li><TR k="**Your Base**: add it on home Wi-Fi or its own Wi-Fi, check its health, change its place or Wi-Fi after a move, collect detections where it has no internet, pause alerts, and [manage it from anywhere](/stations/mine)." /></li>
+          <li><TR k="**Your Base**: add it on home Wi-Fi or its own Wi-Fi, check its health, change its place or Wi-Fi after a move, collect detections where it has no internet (over its Wi-Fi or Bluetooth), pause alerts, and [manage it from anywhere](/stations/mine)." /></li>
         </ul>
 
         <div className="mt-8 grid grid-cols-3 gap-3">
