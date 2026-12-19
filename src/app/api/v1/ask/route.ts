@@ -1,6 +1,7 @@
 import { BIRDWEATHER_PAUSED } from "@/lib/sources";
 import { hashIp } from "@/lib/auth";
 import { answerQuestion } from "@/lib/ask";
+import { SITE } from "@/lib/site";
 import { sql } from "@/lib/db";
 
 export const maxDuration = 300;
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
   // The row is written before the model is called, so parallel requests count against the limits straight away.
   const [{ id }] = await sql<{ id: string }[]>`INSERT INTO ask_log (ip_hash, question, q_norm) VALUES (${ipHash}, ${question}, ${qNorm}) RETURNING id`;
   try {
-    const r = await answerQuestion(question, new URL(req.url).origin);
+    const r = await answerQuestion(question, selfOrigin(req));
     await sql`
       UPDATE ask_log SET answer = ${r.answer}, species = ${sql.json(r.species)}, tools = ${sql.json(r.tools)}, model = ${r.model}, tokens = ${r.tokens}, ms = ${Date.now() - t0}
       WHERE id = ${id}`;
@@ -67,4 +68,10 @@ export async function POST(req: Request) {
     }
     return Response.json({ error: "The question could not be answered just now. Please try again." }, { status: 502 });
   }
+}
+
+/** Where Ask's lookups go. In production always the public site: the request's Host header can be anything
+ *  on the bare-IP listener, and Ask must never fetch from a host a visitor chose. */
+function selfOrigin(req: Request) {
+  return process.env.NODE_ENV === "production" ? SITE : new URL(req.url).origin;
 }
