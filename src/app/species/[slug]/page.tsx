@@ -248,7 +248,7 @@ export default async function SpeciesPage({ params }: { params: Promise<{ slug: 
           <h2 className="mt-8 text-xl font-semibold text-slate-100"><T k="About the {name}" v={{ name: title }} names={nm} /></h2>
           <p className="mt-2">
             {d.media.extract}{" "}
-            {d.media.pageUrl && <a href={d.media.pageUrl} className="text-cyan-400 hover:underline" rel="noopener"><T k={d.media.pageUrl.includes("wikipedia.org") ? "Read more on Wikipedia" : "Source"} /></a>}
+            {d.media.pageUrl && <a href={d.media.pageUrl} className="text-cyan-400 hover:underline" rel="noopener"><T k={isWikipedia(d.media.pageUrl) ? "Read more on Wikipedia" : "Source"} /></a>}
           </p>
           </>
         )}
@@ -306,4 +306,8 @@ function RelatedList({ items, names }: { items: Related[]; names: Record<string,
       ))}
     </ul>
   );
+}
+
+function isWikipedia(url: string) {
+  try { return /(^|\.)wikipedia\.org$/.test(new URL(url).hostname); } catch { return false; }
 }

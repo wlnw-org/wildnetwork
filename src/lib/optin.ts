@@ -11,7 +11,7 @@ const REST = "https://app.birdweather.com/api/v1";
 const GQL = "https://app.birdweather.com/graphql";
 const UA = "WildlifeNetwork/0.1 (+https://wlnw.org; arunrajiah@gmail.com)";
 
-/** The secret behind the current key. Keep in step with currentKeySecrets() in src/lib/reencrypt.ts. */
+/** The secret behind the current key. */
 const key = () => deriveKey(process.env.OPTIN_KEY ?? `optin:${process.env.CRON_SECRET ?? ""}`);
 
 export function encryptToken(token: string): string {
