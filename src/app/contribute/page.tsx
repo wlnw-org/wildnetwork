@@ -76,7 +76,7 @@ export default async function Contribute() {
         </div>
 
         <p className="mt-4 rounded-lg border border-white/10 bg-white/5 p-3 text-sm">
-          <TR k="**Have a phone?** [BirdEcho](/birdecho) is a free app for your BirdNET-Pi, BirdNET-Go or BirdWeather station and the app that sets up a Wildlife Network Base: follow its detections from your phone, get notified when a species you care about shows up, and see Wildlife Network arrivals near it. Android now, iPhone soon." />
+          <TR k="**Have a phone?** [BirdEcho](/birdecho) is a free app for your BirdNET-Pi, BirdNET-Go or BirdWeather station and the app that sets up a Wildlife Network Base: follow its detections from your phone, get notified when a species you care about shows up, and see Wildlife Network arrivals near it. For Android and iPhone." />
         </p>
 
         {g.length > 0 && (

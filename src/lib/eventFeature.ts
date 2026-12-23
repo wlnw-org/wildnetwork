@@ -34,6 +34,8 @@ export function toFeature(r: Record<string, any>) {
       // BirdWeather station identity stays with BirdWeather; hidden-position sources (Acartia) are named in `credit` instead.
       deployment: hide || r.source_system === "birdweather" || HIDDEN_DEPLOYMENT_SOURCES.includes(r.source_system) ? null : r.deployment_id,
       media: r.media_url,
+      // Species picture (Wikipedia/iNaturalist thumbnail from species_media), only on the per-station list, not the map.
+      img: r.thumb_url,
       mediaType: r.media_type,
       review: r.review_status === "unreviewed" ? null : r.review_status,
       group: r.grp,
