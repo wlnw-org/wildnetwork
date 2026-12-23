@@ -21,11 +21,12 @@ export default function BirdEcho() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
+          <a href={BIRDECHO.appStore} className="rounded-lg bg-cyan-500 px-4 py-2 font-medium text-slate-950 hover:bg-cyan-400"><TR k="Download on the App Store" /></a>
           <a href={BIRDECHO.play} className="rounded-lg bg-cyan-500 px-4 py-2 font-medium text-slate-950 hover:bg-cyan-400"><TR k="Get it on Google Play" /></a>
           <a href={BIRDECHO.releases} className="rounded-lg border border-white/15 px-4 py-2 text-slate-100 hover:bg-white/5"><TR k="Download the APK" /></a>
         </div>
         <p className="mt-3 text-sm text-slate-400">
-          <TR k="**Android** phones and **Wear OS** watches. **iPhone**: approved by Apple and coming to the App Store soon. **F-Droid**: in review. Free and open source (MIT), no account needed. [Watch the 6 minute video guide]({video})." v={{ video: BIRDECHO.video }} />
+          <TR k="**Android** phones and **Wear OS** watches. **iPhone** from the App Store. **F-Droid**: in review. Free and open source (MIT), no account needed. [Watch the 6 minute video guide]({video})." v={{ video: BIRDECHO.video }} />
         </p>
 
         <h2 className="mt-10 mb-2 text-xl font-semibold text-slate-100"><TR k="Which stations it works with" /></h2>
@@ -70,8 +71,8 @@ export default function BirdEcho() {
 
 const LD = {
   "@context": "https://schema.org", "@type": "MobileApplication", name: "BirdEcho", url: `${SITE}/birdecho`,
-  applicationCategory: "LifestyleApplication", operatingSystem: "Android, Wear OS", isAccessibleForFree: true,
+  applicationCategory: "LifestyleApplication", operatingSystem: "Android, Wear OS, iOS", isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description: "Free phone app for BirdNET-Pi, BirdNET-Go and BirdWeather stations and the Wildlife Network Base.",
-  downloadUrl: BIRDECHO.play, softwareHelp: `${SITE}/help/site/birdecho`, publisher: { "@type": "Organization", name: "Wildlife Network", url: SITE },
+  downloadUrl: [BIRDECHO.play, BIRDECHO.appStore], softwareHelp: `${SITE}/help/site/birdecho`, publisher: { "@type": "Organization", name: "Wildlife Network", url: SITE },
 };

@@ -99,7 +99,7 @@ export default function AboutPanel() {
           Coordinates are rounded to about 1 km before they leave your device.
         </p>
         <p className="mt-2">
-          The free <Link href="/birdecho">BirdEcho app</Link> (Android, iPhone soon) follows your BirdNET-Pi, BirdNET-Go or
+          The free <Link href="/birdecho">BirdEcho app</Link> (Android and iPhone) follows your BirdNET-Pi, BirdNET-Go or
           BirdWeather station from your phone and shows Wildlife Network arrivals near it.
         </p>
         <pre className="mt-2 text-[11px] bg-black/50 border border-white/10 rounded p-2 overflow-x-auto text-slate-200"><code>curl -fsSL https://wlnw.org/agent/install.sh | bash</code></pre>

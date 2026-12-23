@@ -94,9 +94,10 @@ export const SOCIAL: { name: string; href: string; label: string }[] = [
   { name: "X", href: "https://x.com/wlnw_org", label: "Wildlife Network on X" },
 ];
 
-/** BirdEcho phone app (repo arunrajiah/birdecho). Add the App Store link here once the iPhone version is released. */
+/** BirdEcho phone app (repo arunrajiah/birdecho). */
 export const BIRDECHO = {
   play: "https://play.google.com/store/apps/details?id=dev.arunrajiah.birdecho",
+  appStore: "https://apps.apple.com/app/birdecho/id6831905164",
   releases: "https://github.com/arunrajiah/birdecho/releases/latest",
   source: "https://github.com/arunrajiah/birdecho",
   video: "https://youtu.be/DkeRI1e-wbE",
