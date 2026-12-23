@@ -73,7 +73,7 @@ export default function DawnView({ day, results, upcoming }: { day: DawnDay; res
               <ul className="mt-3 divide-y divide-white/5 rounded-lg border border-white/10 bg-white/[0.03]">
                 {results.feed.map((r, i) => (
                   <li key={`${r.t}-${i}`} className="flex flex-wrap items-baseline gap-x-3 px-3 py-2 text-sm">
-                    <span className="min-w-0 flex-1 text-slate-100 [overflow-wrap:anywhere]">{r.sci ? r.common ?? r.sci : <span className="text-slate-400">A protected species (not named)</span>}</span>
+                    <span className="min-w-0 flex-1 text-slate-100 [overflow-wrap:anywhere]">{r.sci ? r.common ?? <i>{r.sci}</i> : <span className="text-slate-400">A protected species (not named)</span>}</span>
                     <Link href={`/campus/${r.slug}`} className="text-xs text-slate-400 hover:text-cyan-300">{r.campus}</Link>
                     <span className="text-xs text-slate-500">{hhmm(r.t, results.campuses.find((c) => c.slug === r.slug)?.tz ?? DAWN.defaultTz)}</span>
                   </li>

@@ -45,6 +45,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:
 .n{font-size:34px;font-weight:700;line-height:1.1;margin-top:4px}
 .s{font-size:16px;font-style:italic;color:#94a3b8;margin-top:2px}
 .c{font-size:12px;color:#64748b;margin-top:6px}
+.i{font-style:italic}
 </style></head><body><div id="stage"></div>
 <script>
 (function(){
@@ -52,7 +53,7 @@ var C=${cfg};var seen=null,queue=[],busy=false,stage=document.getElementById("st
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function show(r){busy=true;var card=el("div","card");
  if(r.photo){var i=el("img");i.src=r.photo;i.alt="";card.appendChild(i)}else card.appendChild(el("div","ph"));
- var b=el("div");b.appendChild(el("div","k",C.heard));b.appendChild(el("div","n",r.common||r.sci));
+ var b=el("div");b.appendChild(el("div","k",C.heard));b.appendChild(el("div",r.common?"n":"n i",r.common||r.sci));
  if(r.common)b.appendChild(el("div","s",r.sci));b.appendChild(el("div","c","wlnw.org"));card.appendChild(b);stage.appendChild(card);
  requestAnimationFrame(function(){requestAnimationFrame(function(){card.classList.add("in")})});
  if(C.sound)fetch("/api/v1/campus/clip?"+C.kind+"="+encodeURIComponent(C.slug)+"&species="+encodeURIComponent(r.sci)).then(function(x){return x.json()}).then(function(j){
@@ -96,10 +97,10 @@ a{color:#22d3ee;text-decoration:none}a:hover{text-decoration:underline}.f{margin
 (function(){var C=${cfg};var ul=document.getElementById("rows");
 var rtf=new Intl.RelativeTimeFormat(C.lang==="en"?"en-GB":C.lang,{numeric:"auto"});
 function ago(t){var s=Math.max(0,(Date.now()-Date.parse(t))/1000);if(s<3600)return rtf.format(-Math.round(s/60),"minute");if(s<172800)return rtf.format(-Math.round(s/3600),"hour");return rtf.format(-Math.round(s/86400),"day")}
-function li(a,b){var e=document.createElement("li"),x=document.createElement("span"),y=document.createElement("span");x.textContent=a;y.textContent=b;e.appendChild(x);e.appendChild(y);return e}
+function li(a,b,it){var e=document.createElement("li"),x=document.createElement("span"),y=document.createElement("span");x.textContent=a;if(it)x.style.fontStyle="italic";y.textContent=b;e.appendChild(x);e.appendChild(y);return e}
 function load(){fetch("/api/v1/campus/live?"+C.kind+"="+encodeURIComponent(C.slug)+"&overlay=1&limit=5&lang="+C.lang,{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){
  if(!j)return;ul.textContent="";if(!j.rows.length){ul.appendChild(li(C.none,""));return}
- j.rows.forEach(function(r){ul.appendChild(li(r.common||r.sci,ago(r.t)))})}).catch(function(){})}
+ j.rows.forEach(function(r){ul.appendChild(li(r.common||r.sci,ago(r.t),!r.common))})}).catch(function(){})}
 load();setInterval(load,60000);})();
 </script></body></html>`;
 }

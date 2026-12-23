@@ -1,5 +1,6 @@
 import { memo } from "@/lib/memo";
 import { authenticate } from "@/lib/auth";
+import { commonNames } from "@/lib/commonName";
 import { sql } from "@/lib/db";
 import { delayFilter } from "@/lib/delay";
 import { HIDDEN_DEPLOYMENT_SOURCES } from "@/lib/sources";
@@ -106,7 +107,7 @@ export async function GET(req: Request) {
     ORDER BY event_start DESC
     LIMIT ${limit}
   ` : await sql`
-    SELECT e.event_id, 1 AS n, e.event_start, e.scientific_name, COALESCE(e.vernacular_name, m.title) AS vernacular_name, m.thumb_url, e.confidence,
+    SELECT e.event_id, 1 AS n, e.event_start, e.scientific_name, COALESCE(e.vernacular_name, m.title) AS vernacular_name, e.vernacular_name AS sent_name, m.thumb_url, e.confidence,
            e.latitude, e.longitude, e.source_system, e.deployment_id, e.media_url, e.media_type, e.review_status,
            e.observation_method, e.individual_count, e.source_provider, e.source_trusted, e.source_provider_url, e.also_credit, e.license, e.taxon_rank, e.classifier_name,
            CASE WHEN e.media_type IN ('image', 'video') AND e.source_system NOT IN ('inaturalist') THEN 'camera'
@@ -128,7 +129,15 @@ export async function GET(req: Request) {
   `;
 
   // One station's list would place a protected species at that station, so those records are left out of it.
-  return rows.map(toFeature).filter((f) => !deployment || !isSensitiveName(f.properties.sci as string));
+  const out = rows.map((r) => ({ f: toFeature(r), sent: r.sent_name as string | null | undefined }))
+    .filter(({ f }) => !deployment || !isSensitiveName(f.properties.sci as string));
+  // Station lists (BirdEcho, station pages): the shared name lookup, which also finds names stored under a synonym.
+  // A name the station sent still comes first.
+  if (deployment && !merge) {
+    const names = await commonNames(out.map(({ f }) => f.properties.sci as string | null)).catch(() => ({} as Record<string, string>));
+    for (const { f, sent } of out) { const sci = f.properties.sci as string | null; if (sci && !sent && names[sci]) f.properties.common = names[sci]; }
+  }
+  return out.map(({ f }) => f);
   };
   // Public answers (no owner key) are shared for a minute: the map asks this every time it loads. Without from/to the
   // window ends now, so a cached answer is at most a minute (plus a short stale refresh) behind.
