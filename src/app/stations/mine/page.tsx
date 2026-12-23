@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CopyBlock from "@/components/CopyBlock";
 import HelpLink from "@/components/HelpLink";
-import { ClaimForm, DeviceCard } from "@/components/MyStations";
+import { AccountBox, ClaimForm, DeviceCard } from "@/components/MyStations";
 import { TR } from "@/components/TR";
 import { getClaims, loadMyDevices } from "@/lib/myStations";
 
@@ -39,6 +39,8 @@ export default async function MyStationsPage({ searchParams }: { searchParams: P
           </p>
         )}
 
+        <AccountBox count={devices.length} />
+
         {devices.some((d) => d.state !== "never") && (
           <p className="mt-6 text-sm text-slate-300">
             {devices.every((d) => d.state !== "off")
@@ -68,7 +70,7 @@ export default async function MyStationsPage({ searchParams }: { searchParams: P
         </ul>
 
         <p className="mt-8 text-sm text-slate-400">
-          <TR k="This page uses one cookie that lists the stations you added on this browser, signed so it cannot be changed. It holds no key and no personal details. See the [privacy page](/privacy#stations)." />
+          <TR k="This page uses one cookie that lists the stations you added on this browser, signed so it cannot be changed. It holds no key and no personal details. If you sign in with ORCID, we also keep your ORCID iD with the list of your stations, and nothing else. See the [privacy page](/privacy#stations)." />
         </p>
       </div>
     </main>

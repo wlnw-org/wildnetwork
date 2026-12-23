@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   if (!validDeviceId(device) || !claims.includes(device)) return no("not-claimed", 403);
   switch (b.action) {
     case "forget":
-      await setClaims(removeClaim(claims, device));
+      await setClaims(removeClaim(claims, device), device);
       return ok();
     case "test":
       if (typeof b.on !== "boolean") return no("json");

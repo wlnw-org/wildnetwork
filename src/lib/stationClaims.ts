@@ -10,7 +10,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
  */
 export const CLAIM_COOKIE = "wn_stations";
 export const CLAIM_DAYS = 180;
-export const MAX_CLAIMS = 10;
+export const MAX_CLAIMS = 25;
 export const CLAIMS_PER_HOUR = 10;
 const DEVICE_ID = /^wn[a-z]_[A-Za-z0-9_-]{1,40}$/;
 
