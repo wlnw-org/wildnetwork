@@ -106,7 +106,7 @@ export async function GET(req: Request) {
     ORDER BY event_start DESC
     LIMIT ${limit}
   ` : await sql`
-    SELECT e.event_id, 1 AS n, e.event_start, e.scientific_name, e.vernacular_name, e.confidence,
+    SELECT e.event_id, 1 AS n, e.event_start, e.scientific_name, COALESCE(e.vernacular_name, m.title) AS vernacular_name, m.thumb_url, e.confidence,
            e.latitude, e.longitude, e.source_system, e.deployment_id, e.media_url, e.media_type, e.review_status,
            e.observation_method, e.individual_count, e.source_provider, e.source_trusted, e.source_provider_url, e.also_credit, e.license, e.taxon_rank, e.classifier_name,
            CASE WHEN e.media_type IN ('image', 'video') AND e.source_system NOT IN ('inaturalist') THEN 'camera'
