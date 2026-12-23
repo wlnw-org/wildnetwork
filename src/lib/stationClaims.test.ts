@@ -22,9 +22,9 @@ test("claims cookie round trip, tamper and expiry", () => {
 
 test("claims list: newest first, unique, capped, bad ids dropped", () => {
   let ids: string[] = [];
-  for (let i = 0; i < 12; i++) ids = addClaim(ids, `wnd_${i}`);
+  for (let i = 0; i < MAX_CLAIMS + 2; i++) ids = addClaim(ids, `wnd_${i}`);
   assert.equal(ids.length, MAX_CLAIMS);
-  assert.equal(ids[0], "wnd_11");
+  assert.equal(ids[0], `wnd_${MAX_CLAIMS + 1}`);
   assert.deepEqual(addClaim(["wnd_a", "wnd_b"], "wnd_b"), ["wnd_b", "wnd_a"]);
   assert.deepEqual(removeClaim(["wnd_a", "wnd_b"], "wnd_a"), ["wnd_b"]);
   assert.deepEqual(decodeClaims(encodeClaims(["wnd_ok", "../x", "wnd_ok"], sec, now), sec, now), ["wnd_ok"]);

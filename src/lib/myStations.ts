@@ -5,13 +5,34 @@ import { milestones, type Milestones, type WeekRow } from "@/lib/milestones";
 import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
 import { hashIp } from "@/lib/auth";
 import { clientIp } from "@/lib/devices";
-import { CLAIM_COOKIE, CLAIM_DAYS, CLAIMS_PER_HOUR, claimSecret, decodeClaims, encodeClaims, onlineState, pausedForever, type OnlineState } from "@/lib/stationClaims";
+import { getSession } from "@/lib/orcid";
+import { CLAIM_COOKIE, CLAIM_DAYS, CLAIMS_PER_HOUR, claimSecret, cleanIds, decodeClaims, encodeClaims, onlineState, pausedForever, type OnlineState } from "@/lib/stationClaims";
 
 /** Server side of /stations/mine: the claimed device ids from the signed cookie, and what the owner sees for each. */
 
+const cookieClaims = async () => decodeClaims((await cookies()).get(CLAIM_COOKIE)?.value, claimSecret());
+
+/**
+ * This browser's stations, plus (when signed in with ORCID) the ones saved to that iD. Stations added on this browser
+ * are saved to the iD as soon as the person is signed in, so the list follows them to any device.
+ */
 export async function getClaims(): Promise<string[]> {
-  return decodeClaims((await cookies()).get(CLAIM_COOKIE)?.value, claimSecret());
+  const local = await cookieClaims();
+  const s = await getSession().catch(() => null);
+  if (!s) return local;
+  const saved = (await sql<{ device_id: string }[]>`
+    SELECT device_id FROM orcid_stations WHERE orcid = ${s.orcid} ORDER BY added_at DESC`).map((r) => r.device_id);
+  const missing = local.filter((id) => !saved.includes(id));
+  if (missing.length) await saveToAccount(s.orcid, missing);
+  return cleanIds([...local, ...saved]);
 }
+
+async function saveToAccount(orcid: string, ids: string[]) {
+  await sql`INSERT INTO orcid_stations (orcid, device_id)
+            SELECT ${orcid}, id FROM devices WHERE id = ANY(${ids}) ON CONFLICT DO NOTHING`;
+}
+
+/** Remembers the list on this browser, and keeps the signed-in ORCID iD's saved list the same (added and forgotten). */
 
 /**
  * Counts one key check from this address (wrong keys included, so key checks cannot be used to guess keys).
@@ -28,7 +49,12 @@ export async function countClaimAttempt(req: Request): Promise<boolean> {
 
 export const claimCookieOptions = { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: CLAIM_DAYS * 86_400 } as const;
 
-export async function setClaims(ids: string[]) {
+export async function setClaims(ids: string[], forgotten?: string) {
+  const s = await getSession().catch(() => null);
+  if (s) {
+    if (forgotten) await sql`DELETE FROM orcid_stations WHERE orcid = ${s.orcid} AND device_id = ${forgotten}`;
+    if (ids.length) await saveToAccount(s.orcid, ids);
+  }
   const c = await cookies();
   if (!ids.length) { c.delete(CLAIM_COOKIE); return; }
   c.set(CLAIM_COOKIE, encodeClaims(ids, claimSecret()), claimCookieOptions);

@@ -9,6 +9,7 @@ import { useLang } from "@/lib/i18n";
 import type { MyDevice } from "@/lib/myStations";
 import type { Badge, Milestones as MS } from "@/lib/milestones";
 import { speciesSlug } from "@/lib/site";
+import SignIn, { useMe } from "@/components/SignIn";
 
 const field = "w-full rounded-md bg-slate-900 border border-white/15 px-3 py-2 text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-cyan-500";
 const btn = "rounded-md border border-white/15 px-3 py-1.5 text-sm text-slate-100 hover:border-cyan-500 disabled:opacity-50";
@@ -225,5 +226,25 @@ export function DeviceCard({ d }: { d: MyDevice }) {
         {tb("Forget this station on this browser")}
       </button>
     </li>
+  );
+}
+
+/** Save the list to an ORCID sign-in so it shows on any browser; signing in is optional. */
+export function AccountBox({ count }: { count: number }) {
+  const me = useMe();
+  if (!me?.enabled) return null;
+  return (
+    <div className="mt-6 rounded-lg border border-slate-800 bg-slate-900/60 p-4 text-sm">
+      {me.user ? (
+        <p><TR k="Your stations are saved to your ORCID iD. Sign in on any other browser or phone to see them there too." /></p>
+      ) : (
+        <p className="mb-3">
+          {count
+            ? <TR k="These stations are remembered on this browser only. Sign in with ORCID to see them on any browser or phone." />
+            : <TR k="Added your stations on another browser? Sign in with ORCID there and here, and the same list shows on both." />}
+        </p>
+      )}
+      <div className="mt-2"><SignIn me={me} next="/stations/mine" /></div>
+    </div>
   );
 }
