@@ -28,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/alerts`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/report/area`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/studio`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE}/campus`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE}/birdecho`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/studio/benchmark`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/institutions`, changeFrequency: "monthly", priority: 0.6 },
@@ -76,8 +77,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seen = new Map<string, Date | null>();
   for (const r of rows) if (!seen.get(r.scientific_name)) seen.set(r.scientific_name, r.lm);
   const datasets = await sql<{ id: string }[]>`SELECT id FROM datasets WHERE status = 'live'`.catch(() => []);
+  const campuses = await sql<{ slug: string }[]>`SELECT slug FROM campuses WHERE status = 'live'`.catch(() => []);
   // Lost species by country (src/app/lost-species/in/[country]).
   const lost = countryCounts(await lostSpeciesPublic().catch(() => [])).filter(([, n]) => n >= MIN_COUNTRY_PAGE)
     .map(([c]) => ({ url: `${SITE}/lost-species/in/${countrySlug(c)}`, changeFrequency: "monthly" as const, priority: 0.6 }));
-  return [...pages, ...lost, ...datasets.map((d) => ({ url: `${SITE}/datasets/${d.id}`, changeFrequency: "weekly" as const, priority: 0.5 })), ...[...seen].map(([name, lm]) => ({ url: `${SITE}/species/${speciesSlug(name)}`, ...(lm ? { lastModified: lm } : {}), changeFrequency: "weekly" as const, priority: 0.6 }))];
+  return [...pages, ...lost, ...campuses.map((c) => ({ url: `${SITE}/campus/${c.slug}`, changeFrequency: "weekly" as const, priority: 0.6 })), ...datasets.map((d) => ({ url: `${SITE}/datasets/${d.id}`, changeFrequency: "weekly" as const, priority: 0.5 })), ...[...seen].map(([name, lm]) => ({ url: `${SITE}/species/${speciesSlug(name)}`, ...(lm ? { lastModified: lm } : {}), changeFrequency: "weekly" as const, priority: 0.6 }))];
 }

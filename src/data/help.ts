@@ -492,6 +492,20 @@ const site: Guide[] = [
     ],
   },
   {
+    slug: "campus-chorus",
+    title: "Campus Chorus: a listening station for your school or college",
+    summary: "Register your campus, build a Base, and get a public page of every species your campus hears, with levels and a weekly card to share.",
+    body: [
+      { p: "[Campus Chorus](/campus) helps schools, colleges and institutes put a Wildlife Network Base on their grounds. Each campus gets its own page with every species its stations heard with confidence, when each was first heard, and a weekly card to share. See the [sample campus page](/campus/sample)." },
+      { h: "How to join" },
+      { steps: ["Fill in the form at [wlnw.org/campus](/campus#register). We write back within a few days.", "Build a Base: see [Set up a Wildlife Network Base](/help/site/base) and the build guide linked from the campus page.", "Send us the station's page address once it is running. We connect it to your campus page and make the page public."] },
+      { h: "Levels" },
+      { list: ["Sparrow Campus: 25 species heard.", "Kingfisher Campus: 50 species.", "Hornbill Campus: 100 species.", "A species counts once a station is confident about it at least once. Protected species are counted but never named."] },
+      { h: "Privacy" },
+      { p: "Human speech is filtered on the station: voices are never stored, uploaded or published. A campus page never shows people or contact details, and station positions are rounded to about 1 km. The teacher's email and phone from the form are stored encrypted and used only to help set up the station ([privacy](/privacy#campus))." },
+    ],
+  },
+  {
     slug: "base",
     title: "Set up a Wildlife Network Base",
     summary: "An open listening station on a Raspberry Pi: flash the card, power on, set it up from your phone.",
