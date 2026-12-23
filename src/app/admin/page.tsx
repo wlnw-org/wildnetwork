@@ -104,6 +104,7 @@ export default async function Admin() {
         <h2 className="mt-10 text-xl font-semibold text-slate-100">Elsewhere</h2>
         <ul className="mt-3 list-disc space-y-1 pl-6 text-sm">
           <li><Link href="/admin/apps" className="text-cyan-400 hover:underline">Studio usage in detail</Link></li>
+          <li><Link href="/admin/campus" className="text-cyan-400 hover:underline">Campus Chorus registrations and pages</Link></li>
           <li><a href="https://analytics.google.com/analytics/web/#/p557061796/reports/intelligenthome" className="text-cyan-400 hover:underline">Website visitors (Google Analytics)</a></li>
           <li><a href="https://search.google.com/search-console?resource_id=sc-domain%3Awlnw.org" className="text-cyan-400 hover:underline">Search Console</a></li>
           <li><a href="https://github.com/wlnw-org/wildnetwork/issues" className="text-cyan-400 hover:underline">Issues (including help-guide and storage warnings)</a></li>

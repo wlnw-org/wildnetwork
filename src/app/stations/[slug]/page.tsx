@@ -9,6 +9,7 @@ import { TR } from "@/components/TR";
 import { SITE } from "@/lib/site";
 import { creditFor } from "@/lib/sources";
 import { KIND_LABEL, SOURCE_LABEL } from "@/app/stations/labels";
+import { campusForStation } from "@/lib/campusData";
 import { loadStations, stationFeed, stationHours, stationIdFromSlug, stationSpecies, stationTimeZone } from "@/lib/stations";
 
 // Five minutes: the live list refreshes itself in the browser, so the page only needs the summary to be roughly current.
@@ -23,9 +24,9 @@ const load = cache(async (slug: string) => {
   if (!id) return null;
   const [st] = await loadStations([id]);
   if (!st) return null;
-  const [feed, species, tz] = await Promise.all([stationFeed([st]), stationSpecies([st]), stationTimeZone(st)]);
+  const [feed, species, tz, campus] = await Promise.all([stationFeed([st]), stationSpecies([st]), stationTimeZone(st), campusForStation(st.id).catch(() => null)]);
   const hours = await stationHours(st, tz ?? "UTC").catch(() => stationHours(st, "UTC"));
-  return { st, feed, species, tz, hours };
+  return { st, feed, species, tz, hours, campus };
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -46,7 +47,7 @@ export default async function StationPage({ params }: Props) {
   const { slug } = await params;
   const d = await load(slug);
   if (!d) notFound();
-  const { st, feed, species, tz, hours } = d;
+  const { st, feed, species, tz, hours, campus } = d;
   const credit = creditFor(st.source);
   const max = Math.max(1, ...hours);
   const top = hours.map((n, h) => ({ n, h })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 3).map((x) => `${String(x.h).padStart(2, "0")}:00`);
@@ -61,6 +62,13 @@ export default async function StationPage({ params }: Props) {
           {st.sensorModel ? <> · {st.sensorModel}</> : null}
         </p>
         <p className="mt-3 font-medium text-slate-100"><LastHeard iso={st.lastHeard} /></p>
+        {campus && (
+          <p className="mt-2 text-sm">
+            <Link href={`/campus/${campus.slug}`} className="text-cyan-400 hover:underline">
+              Part of {campus.name}{campus.level.level ? `, a ${campus.level.level.name} on Campus Chorus` : ", on Campus Chorus"}
+            </Link>
+          </p>
+        )}
         {credit && <p className="mt-1 text-sm"><a href={credit.url} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">{credit.text}</a></p>}
 
         <p className="mt-4">

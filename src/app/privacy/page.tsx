@@ -74,6 +74,11 @@ export default function Privacy() {
           <TR k="A message sent through [/feedback](/feedback) is stored with its topic, the part of Wildlife Network it is about, the app version and system when it comes from Studio, an email address if you give one (encrypted), and a keyed hash of your IP address to limit messages to five a day. It is emailed to the maintainer through Resend and read by no one else. Messages are deleted after a year, or sooner if you ask." />
         </p>
 
+        <h2 id="campus" className="mt-8 mb-2 text-xl font-semibold text-slate-100"><TR k="Campus Chorus" /></h2>
+        <p>
+          <TR k="Registering a school or college on [/campus](/campus#register) stores the institution's name, kind, city and state, the teacher's name and subject, their email address and optional phone number (both encrypted), the number of students, the kind of station and whether help with funding is needed, any notes, and a keyed hash of your IP address to limit sign-ups to three a day. The details are emailed to the maintainer through Resend, and the teacher gets one thank-you email. They are used only to help set up the station, are never shown on any page and are never shared, and are deleted when you ask. A campus page shows the institution's name, place and what its stations heard: never teachers, students or contact details." />
+        </p>
+
         <h2 id="apps" className="mt-8 mb-2 text-xl font-semibold text-slate-100"><TR k="Studio and app downloads" /></h2>
         <p>
           <TR k="Wildlife Network Studio checks wlnw.org for a new version each time it starts. That check sends the app version and the system (for example macOS on Apple Silicon), nothing about your recordings, projects or results. We count it per day and version, and keep a keyed hash of the IP address for 35 days to count distinct installs; the address itself is not stored. Download links on [/studio](/studio) are counted the same way. If wlnw.org cannot be reached, Studio checks GitHub instead, which has its own privacy policy." />
