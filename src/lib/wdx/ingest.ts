@@ -81,6 +81,9 @@ export function eventRow(e: WdxEvent) {
     media_type: e.media?.mediaType ?? null,
     media_url: e.media?.url ?? null,
     media_file: e.media?.fileName ? String(e.media.fileName).slice(0, 200) : null,
+    // The station marks a clip as wildlife that may be played in public ("share": true, or "clipShared": true from some
+    // agents): only those clips play on campus pages and overlays. Never for protected species, never for non-audio.
+    media_shared: !hide && e.media?.mediaType === "audio" && (e.media.share === true || e.media.clipShared === true),
     review_status: e.review?.status ?? "unreviewed",
     license: e.license ?? null,
     latitude: hide ? Math.round(e.deployment.latitude) : e.deployment.latitude,
@@ -152,6 +155,7 @@ export async function ingestEvents(events: WdxEvent[], opts: { keepRaw?: boolean
         source_trusted = EXCLUDED.source_trusted,
         media_url = COALESCE(EXCLUDED.media_url, events.media_url),
         media_file = COALESCE(EXCLUDED.media_file, events.media_file),
+        media_shared = EXCLUDED.media_shared OR (EXCLUDED.media_url IS NULL AND events.media_shared),
         raw = EXCLUDED.raw,
         received_at = now()
       WHERE events.source_system = EXCLUDED.source_system

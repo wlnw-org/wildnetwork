@@ -1,7 +1,9 @@
 import Link from "next/link";
 import CopyBlock from "@/components/CopyBlock";
+import { AudioProvider, LiveStrip, PlayButton } from "@/components/CampusAudio";
+import StreamTools from "@/components/StreamTools";
 import { LastHeard } from "@/components/StationFeed";
-import { GROUP_LABEL, KIND_LABEL, LEVELS } from "@/lib/campus";
+import { GROUP_LABEL, KIND_LABEL, LEVELS, MONTH_REASON } from "@/lib/campus";
 import { currentWeek, type CampusData, type CampusSpecies } from "@/lib/campusData";
 import { SITE, speciesSlug } from "@/lib/site";
 
@@ -17,7 +19,18 @@ function Big({ n, label }: { n: number; label: string }) {
   );
 }
 
-function SpeciesCard({ s, photo, isNew }: { s: CampusSpecies; photo?: { url: string; credit: string | null; license: string | null; page: string | null }; isNew: boolean }) {
+type Photo = { url: string; credit: string | null; license: string | null; page: string | null };
+
+function PhotoCredit({ photo }: { photo?: Photo }) {
+  if (!photo?.credit) return null;
+  return (
+    <p className="text-[10px] text-slate-500 [overflow-wrap:anywhere]">
+      Photo: {photo.page ? <a href={photo.page} className="hover:underline">{photo.credit}</a> : photo.credit}{photo.license ? ` (${photo.license})` : ""}
+    </p>
+  );
+}
+
+function SpeciesCard({ s, photo, isNew, slug }: { s: CampusSpecies; photo?: Photo; isNew: boolean; slug: string }) {
   return (
     <li className="overflow-hidden rounded-xl border border-white/10 bg-white/5">
       <Link href={`/species/${speciesSlug(s.sci)}`} className="block hover:bg-white/5">
@@ -35,17 +48,37 @@ function SpeciesCard({ s, photo, isNew }: { s: CampusSpecies; photo?: { url: str
           <p className="text-xs text-slate-400">Heard in {s.weeks} {s.weeks === 1 ? "week" : "weeks"}</p>
         </div>
       </Link>
-      {photo?.credit && (
-        <p className="px-3 pb-2 text-[10px] text-slate-500 [overflow-wrap:anywhere]">
-          Photo: {photo.page ? <a href={photo.page} className="hover:underline">{photo.credit}</a> : photo.credit}{photo.license ? ` (${photo.license})` : ""}
-        </p>
-      )}
+      <div className="space-y-1.5 px-3 pb-3">
+        <PlayButton target={{ kind: "campus", slug }} sci={s.sci} label={s.name ?? s.sci} />
+        <PhotoCredit photo={photo} />
+      </div>
     </li>
   );
 }
 
+/** A highlighted species (mascot, bird of the month): photo, title lines, play button. */
+function Feature({ kicker, title, sub, sci, photo, slug, children }: { kicker: string; title: string; sub: string; sci: string; photo?: Photo; slug: string; children?: React.ReactNode }) {
+  return (
+    <div className="flex gap-4 rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-4">
+      <Link href={`/species/${speciesSlug(sci)}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-900 sm:h-28 sm:w-28">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {photo ? <img src={photo.url} alt={title} className="h-full w-full object-cover" /> : null}
+      </Link>
+      <div className="min-w-0 flex-1 space-y-1">
+        <p className="text-xs uppercase tracking-widest text-cyan-300">{kicker}</p>
+        <p className="text-lg font-semibold leading-tight text-slate-100 [overflow-wrap:anywhere]">{title}</p>
+        <p className="text-sm text-slate-400 [overflow-wrap:anywhere]">{sub}</p>
+        {children}
+        <PlayButton target={{ kind: "campus", slug }} sci={sci} label={title} />
+        <PhotoCredit photo={photo} />
+      </div>
+    </div>
+  );
+}
+
 export default function CampusView({ d }: { d: CampusData }) {
-  const { campus, stations, list, summary, photos } = d;
+  const { campus, stations, list, summary, photos, feed, newest, month, mascotFacts } = d;
+  const nameOf = (sci: string) => list.species.find((s) => s.sci === sci)?.name ?? null;
   const week = currentWeek();
   const where = [campus.city, campus.state].filter(Boolean).join(", ");
   const { level, next, needed } = summary.level;
@@ -56,6 +89,7 @@ export default function CampusView({ d }: { d: CampusData }) {
   const levelIndex = level ? LEVELS.findIndex((l) => l.key === level.key) : -1;
   return (
     <main className="flex-1 bg-slate-950 text-slate-300">
+      <AudioProvider>
       <div className="mx-auto max-w-3xl px-5 py-10 text-[15px] leading-relaxed">
         <p className="text-sm"><Link href="/campus" className="text-cyan-400 hover:underline">Campus Chorus</Link></p>
         {campus.status === "sample" && (
@@ -90,6 +124,26 @@ export default function CampusView({ d }: { d: CampusData }) {
           </div>
         </div>
 
+        <LiveStrip target={{ kind: "campus", slug: campus.slug }} initial={feed} initialNewest={newest} />
+
+        {(campus.mascot || month) && (
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {campus.mascot && (
+              <Feature kicker="Our campus mascot" title={campus.mascot.name ?? nameOf(campus.mascot.sci) ?? campus.mascot.sci}
+                sub={[campus.mascot.name ? nameOf(campus.mascot.sci) ?? campus.mascot.sci : null,
+                  mascotFacts ? `heard in ${mascotFacts.weeksThisYear} ${mascotFacts.weeksThisYear === 1 ? "week" : "weeks"} this year` : null,
+                  mascotFacts?.lastWeek ? `last heard the week of ${day(mascotFacts.lastWeek)}` : null].filter(Boolean).join(" · ")}
+                sci={campus.mascot.sci} photo={photos[campus.mascot.sci]} slug={campus.slug}>
+                {campus.mascot.note && <p className="text-sm italic text-slate-300">&ldquo;{campus.mascot.note}&rdquo;</p>}
+              </Feature>
+            )}
+            {month && (
+              <Feature kicker={`Bird of the month · ${new Date().toLocaleString("en-GB", { month: "long", timeZone: "UTC" })}`}
+                title={nameOf(month.sci) ?? month.sci} sub={MONTH_REASON[month.reason]} sci={month.sci} photo={photos[month.sci]} slug={campus.slug} />
+            )}
+          </div>
+        )}
+
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Big n={summary.total} label="species heard since the station started" />
           <Big n={summary.thisWeek} label="species this week" />
@@ -105,7 +159,7 @@ export default function CampusView({ d }: { d: CampusData }) {
             <h2 className="mt-10 text-xl font-semibold text-slate-100">New this week</h2>
             <p className="mt-1 text-sm text-slate-400">Heard on campus for the first time this week.</p>
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {fresh.map((s) => <SpeciesCard key={s.sci} s={s} photo={photos[s.sci]} isNew />)}
+              {fresh.map((s) => <SpeciesCard key={s.sci} s={s} photo={photos[s.sci]} isNew slug={campus.slug} />)}
             </ul>
           </>
         )}
@@ -122,7 +176,7 @@ export default function CampusView({ d }: { d: CampusData }) {
             <section key={g} className="mt-6">
               <h3 className="font-semibold text-slate-100">{GROUP_LABEL[g] ?? "Others"} <span className="font-normal text-slate-500">({rows.length})</span></h3>
               <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {rows.map((s) => <SpeciesCard key={s.sci} s={s} photo={photos[s.sci]} isNew={s.first === week} />)}
+                {rows.map((s) => <SpeciesCard key={s.sci} s={s} photo={photos[s.sci]} isNew={s.first === week} slug={campus.slug} />)}
               </ul>
             </section>
           );
@@ -154,11 +208,14 @@ export default function CampusView({ d }: { d: CampusData }) {
           <a href={`/campus/${campus.slug}/card`} download={`${campus.slug}-campus-chorus.png`} className="inline-block rounded-lg bg-cyan-500 px-4 py-2 font-medium text-slate-950 hover:bg-cyan-400">Download this week&apos;s card</a>
         </p>
 
+        <StreamTools base={`/campus/${campus.slug}`} />
+
         <p className="mt-10 text-sm text-slate-500">
           Campus pages show the species the stations heard, never people. Human speech is filtered on the station itself and is never stored, uploaded or published.
           Station positions are rounded to about 1 km, and teacher and student details are never shown. <Link href="/campus" className="text-cyan-400 hover:underline">About Campus Chorus</Link>
         </p>
       </div>
+      </AudioProvider>
     </main>
   );
 }

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import CopyBlock from "@/components/CopyBlock";
 import HelpLink from "@/components/HelpLink";
+import { AudioProvider, LiveStrip } from "@/components/CampusAudio";
+import StreamTools from "@/components/StreamTools";
 import StationFeed, { LastHeard, StationSpecies } from "@/components/StationFeed";
 import { TR } from "@/components/TR";
 import { SITE } from "@/lib/site";
@@ -78,6 +80,10 @@ export default async function StationPage({ params }: Props) {
           <Link href={`/report?lat=${st.lat}&lon=${st.lon}&km=10`} className="text-cyan-400 hover:underline"><TR k="Report for this area" /></Link>
         </p>
 
+        <AudioProvider>
+          <LiveStrip target={{ kind: "station", slug: st.slug }} initial={feed.slice(0, 5)} initialNewest={feed[0]?.t ?? st.lastHeard} />
+        </AudioProvider>
+
         <h2 className="mt-8 text-xl font-semibold text-slate-100"><TR k="Latest detections" /></h2>
         <p className="mt-1 text-sm text-slate-400"><TR k="Updates every minute while this page is open. Times are in your own time zone." /></p>
         <StationFeed ids={[st.id]} initial={feed} />
@@ -110,6 +116,7 @@ export default async function StationPage({ params }: Props) {
         <h2 className="mt-10 text-xl font-semibold text-slate-100"><TR k="Share this station" /></h2>
         <CopyBlock wrap>{`${SITE}/stations/${st.slug}`}</CopyBlock>
         <p className="text-sm text-slate-400"><TR k="Want one page for several stations? Pick them on the [stations list](/stations#direct) and copy the group link." /></p>
+        <StreamTools base={`/stations/${st.slug}`} />
         <p className="mt-6 text-sm text-slate-400"><TR k="Is this your station? Check its health, test mode and alerts on [My stations](/stations/mine)." /></p>
         <p className="mt-2 text-sm text-slate-500"><TR k="Station pages show the name the owner gave, a position rounded to about 1 km and what the station detected. Test stations and device health are never shown, and sensitive species are not named." /></p>
       </div>

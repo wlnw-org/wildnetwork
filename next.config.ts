@@ -15,6 +15,11 @@ const csp = [
   "form-action 'self'",
 ].join("; ");
 
+// Stream overlays and embed widgets (/campus/<slug>/overlay|embed, /stations/<slug>/overlay|embed) may be framed by
+// any site (school pages, OBS browser sources). Everything else keeps frame-ancestors 'none' and X-Frame-Options DENY.
+const EMBEDDABLE = "(?:campus|stations)/[^/]+/(?:overlay|embed)";
+const cspEmbed = csp.replace("frame-ancestors 'none'", "frame-ancestors *");
+
 const CANONICAL = "https://wlnw.org";
 
 const nextConfig: NextConfig = {
@@ -34,16 +39,15 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{
-      source: "/:path*",
-      headers: [
-        { key: "Content-Security-Policy", value: csp },
-        { key: "X-Frame-Options", value: "DENY" },
-        { key: "X-Content-Type-Options", value: "nosniff" },
-        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-      ],
-    }];
+    const common = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+    ];
+    return [
+      { source: `/:path((?!${EMBEDDABLE}$).*)`, headers: [{ key: "Content-Security-Policy", value: csp }, { key: "X-Frame-Options", value: "DENY" }, ...common] },
+      { source: `/:path(${EMBEDDABLE})`, headers: [{ key: "Content-Security-Policy", value: cspEmbed }, ...common] },
+    ];
   },
 };
 

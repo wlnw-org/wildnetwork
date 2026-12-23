@@ -38,6 +38,10 @@ export interface WdxEvent {
     startOffsetSeconds?: number;
     durationSeconds?: number;
     sha256?: string;
+    /** Campus Chorus: the station checked this clip holds wildlife only (no voices) and lets it be played publicly. */
+    share?: boolean;
+    /** Same as share, as some agents send it. */
+    clipShared?: boolean;
     region?: { type: "box" | "polygon" | "point"; coordinates: number[] | number[][]; units?: "normalized" | "pixels"; imageWidth?: number; imageHeight?: number; frame?: number };
   };
   review?: { status: ReviewStatus; reviewedBy?: string; reviewedAt?: string };

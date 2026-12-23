@@ -5,7 +5,11 @@ import { loadCampus } from "@/lib/campusData";
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const d = await loadCampus((await params).slug);
   if (!d) return new Response("Not found", { status: 404 });
-  const { campus, list, summary } = d;
+  const { campus, list, summary, month } = d;
+  const nameOf = (sci: string) => list.species.find((s) => s.sci === sci)?.name ?? sci;
+  const extras: [string, string][] = [];
+  if (campus.mascot) extras.push(["Our mascot", campus.mascot.name ? `${campus.mascot.name}` : nameOf(campus.mascot.sci)]);
+  if (month) extras.push(["Bird of the month", nameOf(month.sci)]);
   const top = list.species.filter((s) => s.grp === "avian" && s.thisWeek > 0).sort((a, b) => b.thisWeek - a.thisWeek).slice(0, 3);
   const { level, next, needed } = summary.level;
   const name = campus.name;
@@ -29,6 +33,16 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
             </div>
           )) : <div style={{ display: "flex", fontSize: 36, color: "#94a3b8" }}>Listening for the first species of the week.</div>}
         </div>
+        {extras.length > 0 && (
+          <div style={{ display: "flex", gap: 20, marginTop: 34 }}>
+            {extras.map(([k, v]) => (
+              <div key={k} style={{ display: "flex", flexDirection: "column", flex: 1, padding: "14px 20px", borderRadius: 18, background: "rgba(255,255,255,0.06)" }}>
+                <div style={{ display: "flex", fontSize: 24, color: "#22d3ee" }}>{k}</div>
+                <div style={{ display: "flex", fontSize: 32, marginTop: 4 }}>{v.length > 28 ? `${v.slice(0, 27)}…` : v}</div>
+              </div>
+            ))}
+          </div>
+        )}
         <div style={{ flex: 1 }} />
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>

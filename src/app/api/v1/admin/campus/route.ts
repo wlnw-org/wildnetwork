@@ -1,8 +1,8 @@
 import { sql } from "@/lib/db";
 import { sameOrigin } from "@/lib/orcid";
-import { CAMPUS_STATUSES, KINDS, REG_STATUSES, cleanSlug, stationRefs } from "@/lib/campus";
-import { isCampusAdmin } from "@/lib/campusData";
-import { loadStations } from "@/lib/stations";
+import { CAMPUS_STATUSES, KINDS, REG_STATUSES, cleanSlug, mascotError, stationRefs } from "@/lib/campus";
+import { campusSpecies, isCampusAdmin } from "@/lib/campusData";
+import { loadStations, nameable } from "@/lib/stations";
 
 const no = (error: string, status = 400) => Response.json({ error }, { status, headers: { "cache-control": "private, no-store" } });
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -10,7 +10,9 @@ const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slic
 /**
  * /admin/campus actions (maintainer only, fresh ORCID sign-in, same origin). Body:
  * { action: "status", id, status } sets a registration's status;
- * { action: "save", id?, registrationId?, name, slug, kind, city, state, website, about, stations, status } creates or edits a campus.
+ * { action: "save", id?, registrationId?, name, slug, kind, city, state, website, about, stations, status } creates or edits a campus;
+ * { action: "mascot", id, sci (empty clears), name, note } sets the mascot (one of the campus's own named species);
+ * { action: "dawn", day, title } creates or renames a Dawn Chorus Day; { action: "dawnPublish", day, published } shows or hides it.
  */
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return no("Wrong origin.", 403);
@@ -30,6 +32,7 @@ export async function POST(req: Request) {
     const status = CAMPUS_STATUSES.includes(b.status as never) ? (b.status as string) : null;
     const about = text(b.about, 600) || null, website = text(b.website, 200) || null;
     if (!name || !slug || !kind || !status) return no("Name, slug, kind and status are needed.");
+    if (["dawn-chorus"].includes(slug)) return no(`The slug "${slug}" is reserved.`);
     if (website && !/^https?:\/\/[^\s]+\.[^\s]+$/.test(website)) return no("The website should start with https://");
     const asked = stationRefs(text(b.stations, 2000));
     const found = await loadStations(asked);
@@ -49,5 +52,34 @@ export async function POST(req: Request) {
       return no(/unique/i.test(String(e)) ? `The slug "${slug}" is taken.` : "Could not save.");
     }
   }
+  if (b.action === "mascot") {
+    if (!Number.isInteger(b.id)) return no("Bad campus.");
+    const sci = text(b.sci, 120);
+    if (!sci) {
+      await sql`UPDATE campuses SET mascot_sci = NULL, mascot_name = NULL, mascot_note = NULL WHERE id = ${b.id as number}`;
+      return Response.json({ ok: true });
+    }
+    const [c] = await sql<{ station_ids: string[] }[]>`SELECT station_ids FROM campuses WHERE id = ${b.id as number}`;
+    if (!c) return no("No such campus.", 404);
+    const stations = await loadStations(c.station_ids);
+    const own = (await campusSpecies(stations.map((s) => s.id))).species.map((s) => s.sci);
+    const err = mascotError(sci, own, (n) => !nameable(n));
+    if (err) return no(err);
+    await sql`UPDATE campuses SET mascot_sci = ${sci}, mascot_name = ${text(b.name, 60) || null}, mascot_note = ${text(b.note, 280) || null} WHERE id = ${b.id as number}`;
+    return Response.json({ ok: true });
+  }
+
+  if (b.action === "dawn" || b.action === "dawnPublish") {
+    const day = text(b.day, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day))) return no("Pick a date.");
+    if (b.action === "dawn") {
+      const title = text(b.title, 120) || "Dawn Chorus Day";
+      await sql`INSERT INTO dawn_chorus_days (day, title) VALUES (${day}, ${title}) ON CONFLICT (day) DO UPDATE SET title = EXCLUDED.title`;
+    } else {
+      await sql`UPDATE dawn_chorus_days SET published = ${b.published === true} WHERE day = ${day}`;
+    }
+    return Response.json({ ok: true });
+  }
+
   return no("Unknown action.");
 }
