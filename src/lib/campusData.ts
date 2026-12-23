@@ -4,7 +4,7 @@ import { getSpeciesMedia } from "@/lib/media";
 import { getAdminSession } from "@/lib/orcid";
 import { MAINTAINER } from "@/lib/projects";
 import { loadStations, nameable, type Station } from "@/lib/stations";
-import { campusLevel, groupRank, type Kind } from "@/lib/campus";
+import { campusLevel, groupRank, type Kind, type LiveRow, type MonthReason } from "@/lib/campus";
 
 /**
  * Campus Chorus, database side. Everything "since the station started" comes from station_weekly (raw events are kept only
@@ -16,6 +16,7 @@ import { campusLevel, groupRank, type Kind } from "@/lib/campus";
 export interface Campus {
   id: number; slug: string; name: string; kind: Kind; city: string | null; state: string | null; country: string | null;
   website: string | null; about: string | null; stationIds: string[]; status: "draft" | "live" | "sample";
+  mascot: { sci: string; name: string | null; note: string | null } | null;
 }
 
 export interface CampusSpecies {
@@ -44,10 +45,12 @@ export async function isCampusAdmin(): Promise<boolean> {
   return a?.session.orcid === MAINTAINER.orcid && !!a.fresh;
 }
 
-type Row = { id: number; slug: string; name: string; kind: Kind; city: string | null; state: string | null; country: string | null; website: string | null; about: string | null; station_ids: string[]; status: Campus["status"] };
+type Row = { id: number; slug: string; name: string; kind: Kind; city: string | null; state: string | null; country: string | null; website: string | null; about: string | null; station_ids: string[]; status: Campus["status"]; mascot_sci?: string | null; mascot_name?: string | null; mascot_note?: string | null };
 const toCampus = (r: Row): Campus => ({
   id: r.id, slug: r.slug, name: r.name, kind: r.kind, city: r.city, state: r.state, country: r.country, website: r.website, about: r.about,
   stationIds: r.station_ids ?? [], status: r.status,
+  // A protected species is never shown as a mascot, even if one was saved before it joined the protected list.
+  mascot: r.mascot_sci && nameable(r.mascot_sci) ? { sci: r.mascot_sci, name: r.mascot_name ?? null, note: r.mascot_note ?? null } : null,
 });
 
 /** A live or sample campus; drafts only when `draft` is allowed (admins). */
@@ -160,6 +163,10 @@ export async function campusForStation(stationId: string): Promise<{ slug: strin
 export interface CampusData {
   campus: Campus; stations: Station[]; list: CampusSpeciesList; summary: CampusSummary;
   photos: Awaited<ReturnType<typeof speciesPhotos>>;
+  /** Live now strip: newest public detections (stationFeed rules) and when the stations were last heard. */
+  feed: LiveRow[]; newest: string | null;
+  month: { sci: string; reason: MonthReason } | null;
+  mascotFacts: { weeksThisYear: number; lastWeek: string | null } | null;
 }
 
 /** Everything a campus page and its cards need. Drafts only with `draft` (the admin preview). */
@@ -184,5 +191,18 @@ export const loadCampus = cache(async (slug: string, draft = false): Promise<Cam
     const t = Object.fromEntries(rows.map((r) => [r.scientific_name, r.title]));
     list.species = list.species.map((s) => (s.name || !t[s.sci] ? s : { ...s, name: t[s.sci] }));
   }
-  return { campus, stations, list, summary, photos };
+  const { liveFeed, campusBirdOfMonth, mascotFacts } = await import("@/lib/campusLive");
+  const [feed, month, facts] = await Promise.all([
+    liveFeed(stations, 5).catch(() => []),
+    campusBirdOfMonth(stations).catch(() => null),
+    campus.mascot ? mascotFacts(stations, campus.mascot.sci).catch(() => null) : Promise.resolve(null),
+  ]);
+  // Mascot and bird of the month need a photo too, even when the list has no card for them.
+  const extra = [campus.mascot?.sci, month?.sci].filter((n): n is string => !!n && !photos[n]);
+  if (extra.length) {
+    await Promise.all(extra.map((n) => getSpeciesMedia(n).catch(() => null)));
+    photos = { ...photos, ...(await speciesPhotos(extra)) };
+  }
+  const newest = feed[0]?.t ?? stations.map((s) => s.lastHeard).filter((x): x is string => !!x).sort().at(-1) ?? null;
+  return { campus, stations, list, summary, photos, feed, newest, month, mascotFacts: facts };
 });

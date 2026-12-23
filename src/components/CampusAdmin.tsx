@@ -13,8 +13,12 @@ export interface AdminRegistration {
 export interface AdminCampus {
   id: number; slug: string; name: string; kind: string; city: string | null; state: string | null; website: string | null;
   about: string | null; stations: string; status: string;
+  mascot: { sci: string; name: string; note: string };
+  /** The campus's own named species, the only possible mascots. */
+  options: { sci: string; name: string | null }[];
 }
-type Draft = Omit<AdminCampus, "id"> & { id?: number; registrationId?: number };
+export interface AdminDawn { day: string; title: string; published: boolean; hasResults: boolean }
+type Draft = Omit<AdminCampus, "id" | "mascot" | "options"> & { id?: number; registrationId?: number };
 
 const input = "mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100";
 const empty: Draft = { slug: "", name: "", kind: "school", city: "", state: "", website: "", about: "", stations: "", status: "draft" };
@@ -56,7 +60,64 @@ function CampusForm({ draft, onDone }: { draft: Draft; onDone: () => void }) {
   );
 }
 
-export default function CampusAdmin({ registrations, campuses }: { registrations: AdminRegistration[]; campuses: AdminCampus[] }) {
+function MascotForm({ c, onDone }: { c: AdminCampus; onDone: () => void }) {
+  const [m, setM] = useState(c.mascot);
+  const [msg, setMsg] = useState<string | null>(null);
+  async function save(e: React.FormEvent) {
+    e.preventDefault(); setMsg(null);
+    try { await post({ action: "mascot", id: c.id, ...m }); setMsg(m.sci ? "Mascot saved." : "Mascot cleared."); onDone(); }
+    catch (err) { setMsg((err as Error).message); }
+  }
+  return (
+    <form onSubmit={save} className="mt-3 grid gap-2 rounded-lg border border-white/10 p-3 sm:grid-cols-2">
+      <label className="text-sm">Mascot species
+        <select className={input} value={m.sci} onChange={(e) => setM({ ...m, sci: e.target.value })}>
+          <option value="">No mascot</option>
+          {c.options.map((o) => <option key={o.sci} value={o.sci}>{o.name ? `${o.name} (${o.sci})` : o.sci}</option>)}
+        </select>
+      </label>
+      <label className="text-sm">Nickname chosen by the students<input className={input} maxLength={60} value={m.name} onChange={(e) => setM({ ...m, name: e.target.value })} placeholder="Kuyil the Koel" /></label>
+      <label className="text-sm sm:col-span-2">Students&apos; note (280 characters at most)<textarea className={input} rows={2} maxLength={280} value={m.note} onChange={(e) => setM({ ...m, note: e.target.value })} /></label>
+      <div className="flex items-center gap-3 sm:col-span-2">
+        <button className="rounded bg-cyan-500 px-3 py-1 text-sm font-medium text-slate-950 hover:bg-cyan-400">Save mascot</button>
+        {msg && <span className="text-sm text-slate-300">{msg}</span>}
+      </div>
+    </form>
+  );
+}
+
+function DawnAdmin({ days, onDone }: { days: AdminDawn[]; onDone: () => void }) {
+  const [d, setD] = useState({ day: "", title: "Dawn Chorus Day" });
+  const [msg, setMsg] = useState<string | null>(null);
+  const run = async (body: Record<string, unknown>, ok: string) => {
+    setMsg(null);
+    try { await post(body); setMsg(ok); onDone(); } catch (e) { setMsg((e as Error).message); }
+  };
+  return (
+    <>
+      <h2 className="mt-10 text-xl font-semibold text-slate-100">Dawn Chorus Days</h2>
+      <form onSubmit={(e) => { e.preventDefault(); run({ action: "dawn", ...d }, "Saved. Publish it to show it on /campus/dawn-chorus."); }} className="mt-3 flex flex-wrap items-end gap-3">
+        <label className="text-sm">Date<input type="date" className={input} value={d.day} onChange={(e) => setD({ ...d, day: e.target.value })} required /></label>
+        <label className="min-w-0 flex-1 text-sm">Title<input className={input} maxLength={120} value={d.title} onChange={(e) => setD({ ...d, title: e.target.value })} /></label>
+        <button className="rounded bg-cyan-500 px-3 py-1.5 text-sm font-medium text-slate-950 hover:bg-cyan-400">Create or rename</button>
+      </form>
+      {msg && <p className="mt-2 text-sm text-slate-300">{msg}</p>}
+      <ul className="mt-3 space-y-2">
+        {days.map((x) => (
+          <li key={x.day} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/5 p-3 text-sm">
+            <span>{x.day} · {x.title} · {x.published ? "published" : "hidden"}{x.hasResults ? " · results stored" : ""}</span>
+            <span className="flex gap-3">
+              <Link href={`/campus/dawn-chorus/${x.day}`} className="text-cyan-400 hover:underline">Open</Link>
+              <button className="text-cyan-400 hover:underline" onClick={() => run({ action: "dawnPublish", day: x.day, published: !x.published }, x.published ? "Hidden." : "Published.")}>{x.published ? "Hide" : "Publish"}</button>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export default function CampusAdmin({ registrations, campuses, dawn }: { registrations: AdminRegistration[]; campuses: AdminCampus[]; dawn: AdminDawn[] }) {
   const router = useRouter();
   const [editing, setEditing] = useState<{ key: string; draft: Draft } | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -106,13 +167,16 @@ export default function CampusAdmin({ registrations, campuses }: { registrations
               <p className="font-medium text-slate-100 [overflow-wrap:anywhere]">{c.name} <span className="font-normal text-slate-400">· {c.status} · {c.stations.split("\n").filter(Boolean).length} station(s)</span></p>
               <span className="flex gap-3">
                 <Link href={c.status === "draft" ? `/admin/campus/${c.slug}` : `/campus/${c.slug}`} className="text-cyan-400 hover:underline">{c.status === "draft" ? "Preview" : "Open"}</Link>
-                <button className="text-cyan-400 hover:underline" onClick={() => setEditing({ key: `c${c.id}`, draft: { ...c } })}>Edit</button>
+                <button className="text-cyan-400 hover:underline" onClick={() => { const { mascot: _m, options: _o, ...rest } = c; void _m; void _o; setEditing({ key: `c${c.id}`, draft: rest }); }}>Edit</button>
               </span>
             </div>
             {editing?.key === `c${c.id}` && <CampusForm draft={editing.draft} onDone={() => { setEditing(null); refresh(); }} />}
+            <p className="mt-1 text-slate-400">Mascot: {c.mascot.sci ? `${c.mascot.name || c.mascot.sci}` : "none"} <button className="text-cyan-400 hover:underline" onClick={() => setEditing(editing?.key === `m${c.id}` ? null : { key: `m${c.id}`, draft: empty })}>{c.options.length ? "Set mascot" : ""}</button></p>
+            {editing?.key === `m${c.id}` && <MascotForm c={c} onDone={refresh} />}
           </li>
         ))}
       </ul>
+      <DawnAdmin days={dawn} onDone={refresh} />
     </>
   );
 }
