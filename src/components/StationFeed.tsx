@@ -53,7 +53,7 @@ export function useSensitiveLabel() {
 export function SpeciesName({ sci, common, name }: { sci: string; common: string | null; name: (sci: string, en: string | null) => string }) {
   return (
     <Link href={speciesHref(sci)} className="text-slate-100 hover:text-cyan-300 hover:underline">
-      {name(sci, common)}{common || name(sci, common) !== sci ? <span className="ml-1.5 text-xs italic text-slate-500">{sci}</span> : null}
+      {common || name(sci, common) !== sci ? <>{name(sci, common)}<span className="ml-1.5 text-xs italic text-slate-500">{sci}</span></> : <i>{sci}</i>}
     </Link>
   );
 }

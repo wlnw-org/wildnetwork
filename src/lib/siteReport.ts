@@ -42,7 +42,8 @@ export async function refreshStationWeekly(): Promise<void> {
       AND source_system <> ALL(${PULLED_SOURCES}) AND source_system <> ALL(${PENDING_SOURCES})
     GROUP BY 1, 2, 3
     ON CONFLICT (week, deployment_id, scientific_name) DO UPDATE SET
-      count = EXCLUDED.count, high_conf_count = EXCLUDED.high_conf_count, vernacular_name = EXCLUDED.vernacular_name`;
+      count = EXCLUDED.count, high_conf_count = EXCLUDED.high_conf_count,
+      vernacular_name = COALESCE(EXCLUDED.vernacular_name, station_weekly.vernacular_name)`; // keep a name filled in by scripts/fill-common-names.mts
 }
 
 export interface Period { from: string; to: string }

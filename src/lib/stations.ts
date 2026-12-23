@@ -1,3 +1,4 @@
+import { commonNames } from "@/lib/commonName";
 import { sql } from "@/lib/db";
 import { delayFilter } from "@/lib/delay";
 import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
@@ -64,14 +65,6 @@ export async function loadStations(ids: string[]): Promise<Station[]> {
     .sort((a, b) => ok.indexOf(a.id) - ok.indexOf(b.id));
 }
 
-/** English common names (GBIF's, as on the map) for scientific names missing one. */
-async function commonNames(list: string[]): Promise<Record<string, string>> {
-  if (!list.length) return {};
-  const rows = await sql<{ scientific_name: string; vernacular_name: string }[]>`
-    SELECT DISTINCT ON (scientific_name) scientific_name, vernacular_name FROM gbif_taxa
-    WHERE scientific_name = ANY(${list}) AND vernacular_name IS NOT NULL`.catch(() => []);
-  return Object.fromEntries(rows.map((r) => [r.scientific_name, r.vernacular_name]));
-}
 
 export interface FeedRow { t: string; sci: string | null; common: string | null; grp: string | null; conf: number | null; station: string; sensitive?: true }
 

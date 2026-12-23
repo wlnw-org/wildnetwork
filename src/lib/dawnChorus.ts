@@ -1,4 +1,5 @@
 import { sql } from "@/lib/db";
+import { commonNames } from "@/lib/commonName";
 import { delayFilter } from "@/lib/delay";
 import { campusStations, getCampus } from "@/lib/campusData";
 import { nameable, stationTimeZone, type Station } from "@/lib/stations";
@@ -62,6 +63,8 @@ export async function dawnResults(day: string): Promise<DawnResults> {
     campuses.push({ slug: c.slug, name: c.name, city: c.city, state: c.state, species: named.size + hidden.size, protectedSpecies: hidden.size, detections: ev.length, tz });
     for (const e of ev.slice(0, 40)) feed.push({ t: e.t.toISOString(), sci: nameable(e.sci) ? e.sci : null, common: nameable(e.sci) ? e.common : null, campus: c.name, slug: c.slug });
   }
+  const names = await commonNames(feed.filter((r) => r.sci && !r.common).map((r) => r.sci)).catch(() => ({} as Record<string, string>));
+  for (const r of feed) if (r.sci && !r.common) r.common = names[r.sci] ?? null;
   campuses.sort((a, b) => b.species - a.species || b.detections - a.detections || a.name.localeCompare(b.name));
   feed.sort((a, b) => b.t.localeCompare(a.t));
   return { campuses, total: all.size, allIndia: rows.length > 0 && rows.every((r) => (r.country ?? "India") === "India"), feed: feed.slice(0, 40), stored: false };

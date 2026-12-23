@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { commonNames } from "@/lib/commonName";
 import { sql } from "@/lib/db";
 import { getSpeciesMedia } from "@/lib/media";
 import { getAdminSession } from "@/lib/orcid";
@@ -63,14 +64,6 @@ export async function getCampus(slug: string, draft = false): Promise<Campus | n
 /** The campus's stations that may be shown (loadStations drops test stations and hidden sources). */
 export const campusStations = (c: Pick<Campus, "stationIds">): Promise<Station[]> => loadStations(c.stationIds);
 
-/** English common names (GBIF's) for scientific names missing one, as on station pages. */
-async function commonNames(list: string[]): Promise<Record<string, string>> {
-  if (!list.length) return {};
-  const rows = await sql<{ scientific_name: string; vernacular_name: string }[]>`
-    SELECT DISTINCT ON (scientific_name) scientific_name, vernacular_name FROM gbif_taxa
-    WHERE scientific_name = ANY(${list}) AND vernacular_name IS NOT NULL`.catch(() => []);
-  return Object.fromEntries(rows.map((r) => [r.scientific_name, r.vernacular_name]));
-}
 
 export const campusSpecies = cache(async (stationIds: string[]): Promise<CampusSpeciesList> => {
   if (!stationIds.length) return { species: [], protectedCount: 0, protectedThisWeek: 0, protectedNew: 0 };
@@ -182,14 +175,6 @@ export const loadCampus = cache(async (slug: string, draft = false): Promise<Cam
   if (missing.length) {
     await Promise.all(missing.map((n) => getSpeciesMedia(n).catch(() => null)));
     photos = await speciesPhotos(list.species.map((s) => s.sci));
-  }
-  // No common name from the station or GBIF: use the species picture's page title (Wikipedia or iNaturalist), like the events API.
-  const unnamed = list.species.filter((s) => !s.name).map((s) => s.sci);
-  if (unnamed.length) {
-    const rows = await sql<{ scientific_name: string; title: string }[]>`
-      SELECT scientific_name, title FROM species_media WHERE scientific_name = ANY(${unnamed}) AND title IS NOT NULL AND lower(title) <> lower(scientific_name)`.catch(() => []);
-    const t = Object.fromEntries(rows.map((r) => [r.scientific_name, r.title]));
-    list.species = list.species.map((s) => (s.name || !t[s.sci] ? s : { ...s, name: t[s.sci] }));
   }
   const { liveFeed, campusBirdOfMonth, mascotFacts } = await import("@/lib/campusLive");
   const [feed, month, facts] = await Promise.all([

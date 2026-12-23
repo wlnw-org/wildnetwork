@@ -37,12 +37,12 @@ function SpeciesCard({ s, photo, isNew, slug }: { s: CampusSpecies; photo?: Phot
         <div className="relative aspect-[4/3] bg-slate-900">
           {photo
             // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={photo.url} alt={s.name ?? s.sci} loading="lazy" className="h-full w-full object-cover" />
+            ? <img src={photo.url} alt={s.name ?? s.sci} width={400} height={300} loading="lazy" className="h-full w-full object-cover" />
             : <div className="flex h-full items-center justify-center text-xs text-slate-600">No picture yet</div>}
           {isNew && <span className="absolute left-2 top-2 rounded-full bg-emerald-400 px-2 py-0.5 text-[11px] font-semibold text-slate-950">New this week</span>}
         </div>
         <div className="p-3">
-          <p className="font-medium text-slate-100 [overflow-wrap:anywhere]">{s.name ?? s.sci}</p>
+          <p className="font-medium text-slate-100 [overflow-wrap:anywhere]">{s.name ?? <i>{s.sci}</i>}</p>
           {s.name && <p className="text-xs italic text-slate-400 [overflow-wrap:anywhere]">{s.sci}</p>}
           <p className="mt-2 text-xs text-slate-400">First heard {day(s.first)}</p>
           <p className="text-xs text-slate-400">Heard in {s.weeks} {s.weeks === 1 ? "week" : "weeks"}</p>
@@ -58,15 +58,16 @@ function SpeciesCard({ s, photo, isNew, slug }: { s: CampusSpecies; photo?: Phot
 
 /** A highlighted species (mascot, bird of the month): photo, title lines, play button. */
 function Feature({ kicker, title, sub, sci, photo, slug, children }: { kicker: string; title: string; sub: string; sci: string; photo?: Photo; slug: string; children?: React.ReactNode }) {
+  const italic = title === sci; // no common name known: the scientific name, in italics
   return (
     <div className="flex gap-4 rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-4">
       <Link href={`/species/${speciesSlug(sci)}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-900 sm:h-28 sm:w-28">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {photo ? <img src={photo.url} alt={title} className="h-full w-full object-cover" /> : null}
+        {photo ? <img src={photo.url} alt={title} width={112} height={112} className="h-full w-full object-cover" /> : null}
       </Link>
       <div className="min-w-0 flex-1 space-y-1">
         <p className="text-xs uppercase tracking-widest text-cyan-300">{kicker}</p>
-        <p className="text-lg font-semibold leading-tight text-slate-100 [overflow-wrap:anywhere]">{title}</p>
+        <p className={`text-lg font-semibold leading-tight text-slate-100 [overflow-wrap:anywhere] ${italic ? "italic" : ""}`}>{title}</p>
         <p className="text-sm text-slate-400 [overflow-wrap:anywhere]">{sub}</p>
         {children}
         <PlayButton target={{ kind: "campus", slug }} sci={sci} label={title} />

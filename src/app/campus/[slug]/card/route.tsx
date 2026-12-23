@@ -29,7 +29,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
           {top.length ? top.map((s, i) => (
             <div key={s.sci} style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 40 }}>
               <div style={{ width: 52, height: 52, borderRadius: 26, background: "#0e7490", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 700 }}>{i + 1}</div>
-              <div style={{ display: "flex" }}>{s.name ?? s.sci}</div>
+              <div style={{ display: "flex", fontStyle: s.name ? "normal" : "italic" }}>{s.name ?? s.sci}</div>
             </div>
           )) : <div style={{ display: "flex", fontSize: 36, color: "#94a3b8" }}>Listening for the first species of the week.</div>}
         </div>
