@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import "./testDbUrl";
-import { batchDeployment, isTestEvent, normalizeHealth, testEventFeature } from "./baseDevices";
+import { batchDeployment, batchStationName, isTestEvent, normalizeHealth, testEventFeature } from "./baseDevices";
 import type { WdxEvent } from "./wdx/types";
 
 const now = Date.parse("2026-11-19T12:00:00Z");
@@ -67,4 +67,12 @@ test("a device's batch is filed under the station of its newest event", () => {
   const ev = (id: string, at: string) => ({ eventId: id, eventStart: at, source: { system: "wildnetwork-base" }, deployment: { deploymentId: id, latitude: 0, longitude: 0 }, detection: {} }) as unknown as WdxEvent;
   assert.equal(batchDeployment([ev("old", "2026-11-20T10:00:00Z"), ev("new", "2026-11-21T10:00:00Z")]), "wildnetwork-base:new");
   assert.equal(batchDeployment([]), null);
+});
+
+test("a renamed station's newest name is the one the device keeps", () => {
+  const ev = (name: string | undefined, at: string) => ({ eventId: at, eventStart: at, source: { system: "wildnetwork-base" }, deployment: { deploymentId: "b", latitude: 0, longitude: 0, ...(name === undefined ? {} : { name }) }, detection: {} }) as unknown as WdxEvent;
+  assert.equal(batchStationName([ev("ggn station", "2026-12-01T10:00:00Z"), ev(" arun-home-station ", "2026-12-02T10:00:00Z")]), "arun-home-station");
+  assert.equal(batchStationName([ev(undefined, "2026-12-02T10:00:00Z")]), null);
+  assert.equal(batchStationName([ev("ab", "2026-12-02T10:00:00Z")]), null);
+  assert.equal(batchStationName([]), null);
 });
