@@ -174,11 +174,27 @@ export function batchDeployment(events: WdxEvent[]): string | null {
   return best ? eventRow(best).deployment_id : null;
 }
 
-/** Remembers which station a device sends to, so station pages can link them reliably. */
+/**
+ * The station name a device's batch carries: the newest event's deployment name, trimmed to the registry's 80
+ * characters. Null when it has none or it is shorter than registration allows (3), so the saved name stays. Pure.
+ */
+export function batchStationName(events: WdxEvent[]): string | null {
+  let best: WdxEvent | null = null;
+  for (const e of events) if (!best || Date.parse(e.eventStart) > Date.parse(best.eventStart)) best = e;
+  const name = (best?.deployment?.name ?? "").trim().slice(0, 80);
+  return name.length >= 3 ? name : null;
+}
+
+/**
+ * Remembers which station a device sends to, so station pages can link them reliably, and follows a renamed
+ * station: the name saved at registration (My stations, the devices list) becomes the one the device now sends.
+ */
 export async function linkDeviceDeployment(deviceId: string | null, events: WdxEvent[]) {
   const dep = deviceId ? batchDeployment(events) : null;
   if (!dep) return;
-  await sql`UPDATE devices SET deployment_id = ${dep} WHERE id = ${deviceId} AND deployment_id IS DISTINCT FROM ${dep}`;
+  const name = batchStationName(events);
+  await sql`UPDATE devices SET deployment_id = ${dep}, name = COALESCE(${name}, name)
+    WHERE id = ${deviceId} AND (deployment_id IS DISTINCT FROM ${dep} OR (${name}::text IS NOT NULL AND name IS DISTINCT FROM ${name}))`;
 }
 
 /** Pause the server monitor's emails for a device until a time, or resume them (null). */
