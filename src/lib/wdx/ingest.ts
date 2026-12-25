@@ -38,6 +38,12 @@ const SOURCE_NAME: Record<string, string> = { gbif: "GBIF", inaturalist: "iNatur
 export async function upsertDeployments(rows: { id: string; source_system: string; deployment_id: string; name: string | null; sensor_type: string; sensor_model: string | null; latitude: number; longitude: number; coord_uncertainty_m: number | null }[], tx = sql, push?: PushOwner): Promise<Set<string>> {
   if (!rows.length) return new Set();
   const owned = rows.map((r) => ({ ...r, owner_key: push?.owner ?? null }));
+  // A device set up again (a Base after a fresh registration) gets a new device id and key but keeps its station id,
+  // which comes from the hardware: a newer device registered with the same hardware id and source takes over (never an older one).
+  const dev = push?.deviceId ?? null;
+  const sameHardware = tx`EXISTS (SELECT 1 FROM devices o JOIN devices n ON n.id = ${dev}::text
+    WHERE deployments.owner_key = 'device:' || o.id AND o.id <> n.id AND o.hardware_id IS NOT NULL AND o.hardware_id <> ''
+      AND o.hardware_id = n.hardware_id AND o.source_system = n.source_system AND n.created_at > o.created_at)`;
   const res = await tx<{ id: string }[]>`
     INSERT INTO deployments ${tx(owned)}
     ON CONFLICT (id) DO UPDATE SET
@@ -46,9 +52,10 @@ export async function upsertDeployments(rows: { id: string; source_system: strin
       latitude = EXCLUDED.latitude,
       longitude = EXCLUDED.longitude,
       coord_uncertainty_m = COALESCE(EXCLUDED.coord_uncertainty_m, deployments.coord_uncertainty_m),
-      owner_key = COALESCE(deployments.owner_key, EXCLUDED.owner_key),
+      owner_key = CASE WHEN deployments.owner_key IS NULL OR ${sameHardware} THEN EXCLUDED.owner_key ELSE deployments.owner_key END,
       last_seen = now()
     WHERE deployments.owner_key IS NOT DISTINCT FROM EXCLUDED.owner_key
+      OR ${sameHardware}
       OR (deployments.owner_key IS NULL AND EXCLUDED.owner_key IS NOT NULL AND (
         EXISTS (SELECT 1 FROM devices v WHERE v.id = ${push?.deviceId ?? null}::text AND v.deployment_id = deployments.id)
         OR deployments.first_seen >= ${push?.keyCreatedAt ?? null}::timestamptz))

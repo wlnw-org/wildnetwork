@@ -105,6 +105,23 @@ test("a push cannot change another key's station or records", { skip: !process.e
     const [o] = await sql`SELECT owner_key FROM deployments WHERE id = ${`birdnet-go:${tag}-old`}`;
     assert.equal(o.owner_key, "key:900001");
 
+    // A Base set up again: a new device with the same hardware id takes its station over; other hardware cannot.
+    const hw = `hw${tag}`;
+    await sql`INSERT INTO devices (id, name, model, source_system, hardware_id, created_at) VALUES
+      (${`wnd_${tag}_1`}, 'Base', 'wildnetwork-base', 'birdnet-go', ${hw}, now() - interval '30 days')`;
+    await sql`INSERT INTO devices (id, name, model, source_system, hardware_id) VALUES
+      (${`wnd_${tag}_2`}, 'Base again', 'wildnetwork-base', 'birdnet-go', ${hw}),
+      (${`wnd_${tag}_3`}, 'Other', 'wildnetwork-base', 'birdnet-go', 'other-hw'), (${`wnd_${tag}_4`}, 'No hw', 'wildnetwork-base', 'birdnet-go', NULL)`;
+    const dev = (n: number) => ({ owner: `device:wnd_${tag}_${n}`, deviceId: `wnd_${tag}_${n}`, keyCreatedAt: later });
+    assert.equal((await ingestEvents([ev("5", "base", "Turdus merula")], { push: dev(1) })).inserted, 1);
+    assert.equal((await ingestEvents([ev("6", "base", "Corvus corax")], { push: dev(3) })).notOwned, 1);
+    assert.equal((await ingestEvents([ev("6", "base", "Corvus corax")], { push: dev(4) })).notOwned, 1);
+    assert.equal((await ingestEvents([ev("6", "base", "Turdus merula")], { push: dev(2) })).inserted, 1);
+    const [b] = await sql`SELECT owner_key FROM deployments WHERE id = ${`birdnet-go:${tag}-base`}`;
+    assert.equal(b.owner_key, `device:wnd_${tag}_2`);
+    // The old registration no longer writes to it.
+    assert.equal((await ingestEvents([ev("7", "base", "Turdus merula")], { push: dev(1) })).notOwned, 1);
+
     // Pulled data (no owner) still updates its own rows.
     await ingestEvents([ev("4", "pulled", "Turdus merula")]);
     const pulled = await ingestEvents([ev("4", "pulled", "Turdus philomelos")]);
@@ -112,7 +129,7 @@ test("a push cannot change another key's station or records", { skip: !process.e
   } finally {
     await sql`DELETE FROM events WHERE event_id LIKE ${`birdnet-go:${tag}:%`}`;
     await sql`DELETE FROM deployments WHERE id LIKE ${`birdnet-go:${tag}-%`}`;
-    await sql`DELETE FROM devices WHERE id = ${`wnd_${tag}`}`;
+    await sql`DELETE FROM devices WHERE id = ${`wnd_${tag}`} OR id LIKE ${`wnd_${tag}_%`}`;
     await sql.end();
   }
 });
