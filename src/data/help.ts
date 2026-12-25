@@ -247,6 +247,7 @@ const studio: Guide[] = [
       { h: "Publish to Wildlife Network" },
       { steps: ["Create a dataset at [wlnw.org/datasets](/datasets/new) (sign in with ORCID).", "On the dataset page create its upload key.", "Paste the dataset id and key into Studio and send. Sending again is safe: duplicates are ignored. Records sent after you submitted (for example the next SD card) take the dataset back to draft until you submit it again."] },
       { p: "From Studio 0.1.15, Studio also sends the title, people to credit, institution, description and licence, and fills in the dataset id you used last time (the key is never stored). After sending it says how many detections were left out because a recorder or camera has no place or a file has no time, and links to your dataset. The site checks every record again and credits your dataset by name wherever it is used. From Studio 0.1.16, detections that came live from a Wildlife Network Base are not sent again (the Base already shares them), and a project with more than 300,000 records is stopped before anything is sent, with a note on how to split it." },
+      { p: "From Studio 0.1.29, records of [protected species](/help/site/protected-species) are rounded to about 100 km on your computer before they are sent, with no recorder or file name, so not even Wildlife Network holds their exact place. Studio says how many records were sent this way." },
     ],
   },
   {
@@ -301,6 +302,7 @@ const studio: Guide[] = [
         "Model downloads, when you choose them.",
         "With Wildlife Network online (Settings, on by default): the recorder's place, rounded, to show species known nearby and protected areas. Turn it off in Settings.",
         "Publishing, only when you choose it: the accepted detections of that dataset.",
+        "Records of protected species are sent rounded to about 100 km, with no recorder or file name.",
         "Sharing checked answers, only if you turn it on in Settings: for each clip you answered, the species, your answer, the clip's Perch embedding (numbers, not audio), the place rounded to about 100 km, and the year and week. See [sharing answers](/help/studio/share-answers).",
       ] },
       { p: "Recordings, photos, answers and projects are never uploaded. Full details are on the [privacy page](/privacy#apps)." },
