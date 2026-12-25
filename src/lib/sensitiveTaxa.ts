@@ -9,8 +9,10 @@ export function parseSensitiveTaxa(text: string): Set<string> {
 let cache: Set<string> | null = null;
 function list(): Set<string> {
   if (!cache) {
-    try { cache = parseSensitiveTaxa(readFileSync(join(process.cwd(), "scripts/sensitive_species.txt"), "utf8")); }
-    catch { cache = new Set(); }
+    // A missing list must not quietly publish protected species at full precision: fail loudly instead.
+    const taxa = parseSensitiveTaxa(readFileSync(join(process.cwd(), "scripts/sensitive_species.txt"), "utf8"));
+    if (!taxa.size) throw new Error("scripts/sensitive_species.txt is empty");
+    cache = taxa;
   }
   return cache;
 }

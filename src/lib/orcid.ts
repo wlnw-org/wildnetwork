@@ -15,8 +15,20 @@ export const REDIRECT_URI = `${SITE}/api/auth/orcid/callback`;
 const COOKIE = "wn_session";
 const DAYS = 30;
 
-const secret = () => createHash("sha256").update(process.env.SESSION_SECRET ?? `session:${process.env.CRON_SECRET ?? ""}`).digest();
+/** SESSION_SECRET, or one derived from CRON_SECRET. With neither, nothing is signed and no cookie or state is accepted. */
+function secret(): Buffer {
+  const base = process.env.SESSION_SECRET || (process.env.CRON_SECRET ? `session:${process.env.CRON_SECRET}` : "");
+  if (!base) throw new Error("SESSION_SECRET or CRON_SECRET must be set");
+  return createHash("sha256").update(base).digest();
+}
 const sign = (data: string) => createHmac("sha256", secret()).update(data).digest("base64url");
+/** Constant-time check of a signature; false (never a throw) when no secret is set. */
+function verify(data: string, mac: string): boolean {
+  let want: Buffer;
+  try { want = Buffer.from(sign(data)); } catch { return false; }
+  const got = Buffer.from(mac);
+  return want.length === got.length && timingSafeEqual(want, got);
+}
 
 export interface Session { orcid: string; name: string }
 
@@ -34,8 +46,7 @@ function decodeFull(raw: string | undefined): (Session & { exp: number }) | null
   if (!raw) return null;
   const [data, mac] = raw.split(".");
   if (!data || !mac) return null;
-  const want = Buffer.from(sign(data)), got = Buffer.from(mac);
-  if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
+  if (!verify(data, mac)) return null;
   try {
     const s = JSON.parse(Buffer.from(data, "base64url").toString()) as Session & { exp: number };
     return s.exp > Date.now() && /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(s.orcid) ? s : null;
@@ -77,7 +88,7 @@ export function makeState(next: string): string {
 export function readState(state: string | null): string | null {
   if (!state) return null;
   const [data, mac] = state.split(".");
-  if (!data || !mac || sign(data) !== mac) return null;
+  if (!data || !mac || !verify(data, mac)) return null;
   try {
     const s = JSON.parse(Buffer.from(data, "base64url").toString()) as { n: string; t: number };
     return Date.now() - s.t < 15 * 60_000 ? s.n : null;

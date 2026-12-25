@@ -10,7 +10,8 @@ import { CLAIM_COOKIE, CLAIM_DAYS, CLAIMS_PER_HOUR, claimSecret, cleanIds, decod
 
 /** Server side of /stations/mine: the claimed device ids from the signed cookie, and what the owner sees for each. */
 
-const cookieClaims = async () => decodeClaims((await cookies()).get(CLAIM_COOKIE)?.value, claimSecret());
+// No secret set: no claims are trusted (claimSecret throws), so the browser holds no stations.
+const cookieClaims = async () => { try { return decodeClaims((await cookies()).get(CLAIM_COOKIE)?.value, claimSecret()); } catch { return []; } };
 
 /**
  * This browser's stations, plus (when signed in with ORCID) the ones saved to that iD. Stations added on this browser

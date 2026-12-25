@@ -14,7 +14,14 @@ export const MAX_CLAIMS = 25;
 export const CLAIMS_PER_HOUR = 10;
 const DEVICE_ID = /^wn[a-z]_[A-Za-z0-9_-]{1,40}$/;
 
-export const claimSecret = (base = process.env.SESSION_SECRET ?? `session:${process.env.CRON_SECRET ?? ""}`) =>
+/** SESSION_SECRET, or one derived from CRON_SECRET; with neither it refuses, so no cookie can be made or forged. */
+function baseSecret(): string {
+  const base = process.env.SESSION_SECRET || (process.env.CRON_SECRET ? `session:${process.env.CRON_SECRET}` : "");
+  if (!base) throw new Error("SESSION_SECRET or CRON_SECRET must be set");
+  return base;
+}
+
+export const claimSecret = (base = baseSecret()) =>
   createHash("sha256").update(`stations:${base}`).digest();
 
 const mac = (data: string, secret: Buffer) => createHmac("sha256", secret).update(data).digest("base64url");
@@ -53,7 +60,7 @@ export function decodeClaims(raw: string | undefined, secret: Buffer, now = Date
  * expires after LINK_MINUTES, signed with its own label so it can never pass as a claims cookie.
  */
 export const LINK_MINUTES = 10;
-export const linkSecret = (base = process.env.SESSION_SECRET ?? `session:${process.env.CRON_SECRET ?? ""}`) =>
+export const linkSecret = (base = baseSecret()) =>
   createHash("sha256").update(`station-link:${base}`).digest();
 
 export function encodeLink(deviceId: string, secret: Buffer, now = Date.now()): string {

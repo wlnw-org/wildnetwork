@@ -1,5 +1,6 @@
 import { sql } from "@/lib/db";
 import { ALERTS_ENABLED, emailHash, encryptEmail, newToken, sendMail } from "@/lib/alerts";
+import { mailAttempt } from "@/lib/mailAttempts";
 import { SITE, SITE_NAME } from "@/lib/site";
 import type { Update } from "@/data/updates";
 
@@ -23,23 +24,24 @@ export async function subscribe(rawEmail: string, ipHash: string): Promise<Subsc
   const email = rawEmail.trim().toLowerCase();
   if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(email)) return { ok: false, status: 400, error: "Please enter a valid email address." };
   await sql`DELETE FROM update_subs WHERE confirmed_at IS NULL AND created_at < now() - interval '7 days'`;
-  const [{ n }] = await sql<{ n: number }[]>`SELECT COUNT(*)::int AS n FROM update_subs WHERE created_ip_hash = ${ipHash} AND created_at > now() - interval '1 day'`;
-  if (n >= UPDATE_LIMITS.PER_IP_PER_DAY) return { ok: false, status: 429, error: "Too many sign-ups from here today. Please try tomorrow." };
+  // Every request counts, repeats for the same address included.
+  if (!await mailAttempt("updates", ipHash, UPDATE_LIMITS.PER_IP_PER_DAY)) return { ok: false, status: 429, error: "Too many sign-ups from here today. Please try tomorrow." };
   const [row] = await sql<{ token: string; confirmed: boolean; fresh: boolean }[]>`
     INSERT INTO update_subs (email_enc, email_hash, token, created_ip_hash)
     VALUES (${encryptEmail(email)}, ${emailHash(email)}, ${newToken()}, ${ipHash})
     ON CONFLICT (email_hash) DO UPDATE SET email_hash = EXCLUDED.email_hash
     RETURNING token, confirmed_at IS NOT NULL AS confirmed, (xmax = 0) AS fresh`;
-  if (row.confirmed) return { ok: true, message: "You are already signed up for updates." };
+  // One answer whatever the address already has, so the form tells nobody which addresses are signed up.
+  const done = { ok: true, message: "Almost done: check your inbox and confirm." } as const;
   // One confirmation per address per request window: a repeat sign-up does not send another email (unconfirmed rows expire after 7 days).
-  if (!row.fresh) return { ok: true, message: "A confirmation email was already sent to this address. Check your inbox and spam folder." };
+  if (row.confirmed || !row.fresh) return done;
   const confirmUrl = `${SITE}/updates/confirm?token=${row.token}`;
   const sent = await sendMail("update-confirm", email, `Confirm ${SITE_NAME} updates`,
     `Someone (hopefully you) asked ${SITE_NAME} to send this address a short update every week or two about what is new on the site.\n\n` +
     `Confirm: ${confirmUrl}\n\n` +
     `If this was not you, ignore this email: nothing is sent without confirmation and the request is deleted after 7 days.\n\n${SITE_NAME}, ${SITE}`);
   if (!sent) return { ok: false, status: 503, error: "Could not send the confirmation email right now. Please try again later." };
-  return { ok: true, message: "Almost done: check your inbox and confirm." };
+  return done;
 }
 
 export async function unsubscribe(token: string): Promise<void> {

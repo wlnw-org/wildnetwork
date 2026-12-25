@@ -7,6 +7,7 @@ import { HIDDEN_DEPLOYMENT_SOURCES, PENDING_SOURCES } from "@/lib/sources";
 import { PULLED_SOURCES } from "@/lib/siteReport";
 import { PROTECTED_HELP, SITE } from "@/lib/site";
 import { areaLabel } from "@/lib/areaLabel";
+import { csvCell } from "@/lib/csv";
 
 /**
  * Area reports for officials and planners: a district, protected area or any boundary, with what was recorded inside it.
@@ -285,7 +286,7 @@ export const areaReportHref = (id: string, p: AreaPeriod, group: string, extra: 
   return `/report/area/${id}?${u}`;
 };
 
-const esc = (v: unknown) => (v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+const esc = csvCell;
 const xml = (s: string) => s.replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" })[c]!);
 
 /** Checklist as CSV: GBIF counts (CC0 / CC BY 4.0) and our stations' detections. */

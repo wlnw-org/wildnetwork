@@ -25,7 +25,7 @@ export async function GET(req: Request) {
   const rows = await sql`
     SELECT * FROM (
       SELECT e.event_id, e.event_start, e.scientific_name, e.vernacular_name, e.taxon_rank, e.confidence, e.latitude, e.longitude,
-             e.source_system, e.deployment_id, e.media_url, e.media_type, e.review_status, e.observation_method, e.individual_count,
+             e.source_system, e.deployment_id, e.media_url, e.media_type, e.media_shared, e.review_status, e.observation_method, e.individual_count,
              e.source_provider, e.source_provider_url, e.source_trusted, e.also_credit, e.license, e.classifier_name,
              CASE WHEN g.grp = 'avian' THEN 'Aves' WHEN g.grp = 'marine' THEN 'Marine' WHEN g.grp = 'mammal' THEN 'Mammalia' ELSE 'Marine' END AS grp,
              row_number() OVER (PARTITION BY floor(e.latitude / ${cell}), floor(e.longitude / ${cell}) ORDER BY e.event_start DESC) AS k
