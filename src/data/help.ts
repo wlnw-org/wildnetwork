@@ -229,6 +229,7 @@ const studio: Guide[] = [
       { tip: "Video guide: [share your results with GBIF and Wildlife Network](https://youtu.be/_JcTv45YZdo) (2 minutes)." },
       { p: "Only accepted detections leave Studio: in range for their place and week, at or above each species' reviewed threshold, and not marked wrong. Detections you marked yes are always included." },
       { steps: ["Open Export and publish.", "Fill in About this dataset: title, institution, people to credit, how it was collected, and the licence.", "Choose a format and where to save it."] },
+      { tip: "BirdNET results? The BirdNET model is under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (non-commercial, share alike). Whether that also covers its detections is not settled, so the screen says so next to the licence (Studio 0.1.27 and later): CC BY-NC 4.0 is the safe choice. Every export credits BirdNET and its paper." },
       { list: [
         "Darwin Core Archive: upload to your IPT or send to your GBIF node.",
         "Camtrap DP: camera-trap deployments, photos and observations, as CSV files (deployments.csv, media.csv, observations.csv) that open in R with read.csv or the camtraptor package.",
