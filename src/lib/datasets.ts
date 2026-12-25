@@ -6,11 +6,12 @@ import { gbifJson } from "@/lib/gbif";
 import { GROUPS, GRP, UPLOAD_CHECK, minAcousticWeek } from "@/lib/methods";
 import { MAINTAINER } from "@/lib/projects";
 import { sendMail } from "@/lib/alerts";
-import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
+import { isSensitiveName } from "@/lib/sensitiveTaxa";
 import { PROTECTED_HELP, SITE } from "@/lib/site";
 import { STORAGE, databaseMb } from "@/lib/storage";
 import type { UploadRow } from "@/lib/uploadParse";
 import { collapseGroups } from "@/lib/wdx/group";
+import { csvCell } from "@/lib/csv";
 
 /**
  * Contributed datasets (methods 0.21). A researcher signed in with ORCID describes a dataset, uploads its detection
@@ -320,16 +321,16 @@ export async function exportCsv(d: Dataset): Promise<string> {
     SELECT id::text, site, lat, lon, ts::text, scientific_name, confidence, individuals, verification FROM dataset_records
     WHERE dataset_id = ${d.id} AND verification = ANY(${INCLUDED}) ORDER BY ts`;
   const status: Record<string, string> = { passed: "passed automatic checks", unchecked: "unverified", confirmed: "verified by expert" };
-  const q = (v: unknown) => { const s = v === null || v === undefined ? "" : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const q = csvCell;
   const head = ["occurrenceID", "datasetID", "datasetName", "institutionCode", "rightsHolder", "recordedBy", "license", "basisOfRecord", "eventDate",
     "scientificName", "decimalLatitude", "decimalLongitude", "coordinateUncertaintyInMeters", "individualCount", "identificationVerificationStatus", "locationID", "confidence"];
   const people = d.people.map((p) => p.name).join(" | ");
-  const rounded = rows.filter((r) => isSensitiveTaxon([r.scientific_name])).length;
+  const rounded = rows.filter((r) => isSensitiveName(r.scientific_name)).length;
   // Said on the existing comment line (no extra line), so the column layout stays the same for parsers.
   const held = rounded ? ` ${rounded} records of protected species are rounded to 1 degree with no site name (${SITE}${PROTECTED_HELP}).` : "";
   const lines = [`# ${citation(d)}. Licence ${LICENSES[d.license]} (${LICENSE_URL[d.license]}).${held}`, head.join(",")];
   for (const r of rows) {
-    const sensitive = isSensitiveTaxon([r.scientific_name]);
+    const sensitive = isSensitiveName(r.scientific_name);
     const step = sensitive ? 1 : d.precision_km / 111;
     const round = (v: number) => (Math.floor(v / step) * step + step / 2).toFixed(step >= 1 ? 1 : 3);
     lines.push([`${SITE}/datasets/${d.id}#${r.id}`, d.id, d.title, d.institution, d.institution ?? people, people, LICENSE_URL[d.license],

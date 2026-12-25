@@ -3,6 +3,7 @@ import { HIDDEN_DEPLOYMENT_SOURCES, PENDING_SOURCES, SOURCES } from "@/lib/sourc
 import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
 import { PROTECTED_HELP, SITE } from "@/lib/site";
 import { minAcousticWeek, minObservedWeek } from "@/lib/methods";
+import { csvCell } from "@/lib/csv";
 
 /**
  * Site reports: what stations around a point recorded between two dates, optionally against a second period
@@ -232,7 +233,7 @@ export async function siteReportCsv(q: ReportQuery): Promise<string> {
     WHERE w.deployment_id = ANY(${ids}) ${grp}
       AND (${periods.map((p) => sql`(w.week >= date_trunc('week', ${p.from}::date)::date AND w.week <= ${p.to}::date)`).reduce((x, y) => sql`${x} OR ${y}`)})
     ORDER BY w.week, w.deployment_id, w.scientific_name LIMIT 200000` : [];
-  const esc = (v: unknown) => (v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  const esc = csvCell;
   // Said on the existing comment line (no extra line), so parsers that skip one header comment keep working.
   const dropped = new Set(rows.filter((x) => !nameable(x.scientific_name)).map((x) => x.scientific_name)).size;
   const held = dropped ? ` Rows of ${dropped} protected species are left out, so their stations cannot be found (${SITE}${PROTECTED_HELP}).` : "";

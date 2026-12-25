@@ -5,6 +5,7 @@ import { tryDecrypt } from "@/lib/optin";
 import { SITE, speciesSlug } from "@/lib/site";
 import { isSensitiveName } from "@/lib/sensitiveTaxa";
 import { withoutProtected } from "@/lib/projectStats";
+import { csvCell } from "@/lib/csv";
 
 /**
  * Study areas: a box of 5 degree cells, a class and an optional species list, owned by an ORCID-signed-in researcher.
@@ -84,7 +85,7 @@ export async function studyExport(s: Study): Promise<string> {
     FROM species_weekly w JOIN species_group g USING (scientific_name)
     WHERE w.source_system = 'gbif' AND g.grp = ${s.grp} AND ${inBox(s)} ${speciesFilter(s)}
     ORDER BY w.week, w.cell_lat, w.cell_lon, w.scientific_name LIMIT 200000`;
-  const esc = (v: unknown) => (v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  const esc = csvCell;
   return [
     `# Wildlife Network study "${s.title}" (${SITE}/studies/${s.id}). GBIF-derived weekly records only (CC0 / CC BY 4.0 records); cite the contributing datasets listed at ${SITE}/data. Cells are 5 degree squares named by their south-west corner.`,
     "week,cell_lat,cell_lon,scientific_name,vernacular_name,records",

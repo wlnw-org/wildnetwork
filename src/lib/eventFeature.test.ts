@@ -24,3 +24,12 @@ test("other species keep their position and station", () => {
   assert.deepEqual(f.geometry.coordinates, [77.6543, 12.3456]);
   assert.equal(f.properties.deployment, "wdx-agent:cam07");
 });
+
+test("a station's clip is public only when the station shared it, and never for a protected species", () => {
+  const clip = { ...row("Turdus merula"), media_url: "https://example.org/a.flac", media_type: "audio" };
+  assert.equal(toFeature(clip).properties.media, undefined, "not shared: no clip");
+  assert.equal(toFeature({ ...clip, media_shared: true }).properties.media, "https://example.org/a.flac");
+  assert.equal(toFeature({ ...clip, scientific_name: "Manis crassicaudata", media_shared: true }).properties.media, undefined);
+  // Pulled sources link their own public media.
+  assert.equal(toFeature({ ...clip, source_system: "inaturalist" }).properties.media, "https://example.org/a.flac");
+});

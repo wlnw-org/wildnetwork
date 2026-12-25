@@ -2,6 +2,7 @@ import { sql } from "@/lib/db";
 import { INCLUDED } from "@/lib/datasets";
 import { PROTECTED_HELP, SITE } from "@/lib/site";
 import { isSensitiveName } from "@/lib/sensitiveTaxa";
+import { csvCell } from "@/lib/csv";
 
 /**
  * Weekly records that may be redistributed: GBIF records (CC0 / CC BY 4.0 only, see src/lib/gbif.ts) and records of live
@@ -71,7 +72,7 @@ const PROTECTED_NOTE = "Protected species are given only per 5 degree cell, whic
 
 export async function openRecordsCsv(q: OpenQuery): Promise<string> {
   const rows = await openRows(q);
-  const esc = (v: unknown) => (v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  const esc = csvCell;
   const what = q.species ? `species ${q.species}` : `the 5 degree cell ${q.cell!.lat}, ${q.cell!.lon} (south-west corner)`;
   return [
     `# Wildlife Network open weekly records for ${what}, weeks ${q.from} to ${q.to}. GBIF records under CC0 or CC BY 4.0 (cite the datasets listed at ${SITE}/data) and contributed datasets under CC0 or CC BY 4.0 (source dataset:<id>, cite ${SITE}/datasets/<id>). BirdWeather detections are not included. Counts are records, not animals. Weeks start on Monday. ${PROTECTED_NOTE} (${SITE}${PROTECTED_HELP})`,

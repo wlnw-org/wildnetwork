@@ -188,13 +188,16 @@ export function batchStationName(events: WdxEvent[]): string | null {
 /**
  * Remembers which station a device sends to, so station pages can link them reliably, and follows a renamed
  * station: the name saved at registration (My stations, the devices list) becomes the one the device now sends.
+ * Run after the batch is stored, so a station the device has just taken over (src/lib/wdx/ingest.ts) is already its own.
  */
 export async function linkDeviceDeployment(deviceId: string | null, events: WdxEvent[]) {
   const dep = deviceId ? batchDeployment(events) : null;
   if (!dep) return;
   const name = batchStationName(events);
+  // Only to a station this device owns (or one not stored, such as a test station's): never to someone else's.
   await sql`UPDATE devices SET deployment_id = ${dep}, name = COALESCE(${name}, name)
-    WHERE id = ${deviceId} AND (deployment_id IS DISTINCT FROM ${dep} OR (${name}::text IS NOT NULL AND name IS DISTINCT FROM ${name}))`;
+    WHERE id = ${deviceId} AND (deployment_id IS DISTINCT FROM ${dep} OR (${name}::text IS NOT NULL AND name IS DISTINCT FROM ${name}))
+      AND NOT EXISTS (SELECT 1 FROM deployments d WHERE d.id = ${dep} AND d.owner_key IS DISTINCT FROM ${"device:" + deviceId})`;
 }
 
 /** Pause the server monitor's emails for a device until a time, or resume them (null). */

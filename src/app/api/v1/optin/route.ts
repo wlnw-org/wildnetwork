@@ -26,8 +26,10 @@ export async function POST(req: Request) {
 
   let station;
   try { station = await verifyToken(token); } catch (e) {
-    const msg = e instanceof Error ? e.message : "";
-    return Response.json({ error: msg.includes("token not accepted") ? "BirdWeather did not accept that token. Please copy it again from your station's settings." : msg || "Could not check the token with BirdWeather. Please try again." }, { status: 400 });
+    const msg = e instanceof Error ? e.message : String(e);
+    // BirdWeather's own error text stays in the server log; the visitor gets one of two fixed messages.
+    if (!msg.includes("token not accepted")) console.error("[optin] token check failed:", msg);
+    return Response.json({ error: msg.includes("token not accepted") ? "BirdWeather did not accept that token. Please copy it again from your station's settings." : "Could not check the token with BirdWeather. Please try again." }, { status: 400 });
   }
 
   if (b.action === "withdraw") {

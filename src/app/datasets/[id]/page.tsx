@@ -5,11 +5,11 @@ import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import { getSession, orcidUrl } from "@/lib/orcid";
 import { INCLUDED, LICENSES, LICENSE_URL, canManage, citation, getDataset, isReviewer } from "@/lib/datasets";
-import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
+import { isSensitiveName } from "@/lib/sensitiveTaxa";
 import { speciesSlug } from "@/lib/site";
 import CopyBlock from "@/components/CopyBlock";
 import DatasetActions, { type FlagGroup } from "@/components/DatasetActions";
-import DatasetForm from "@/components/DatasetForm";
+import DatasetForm, { type DatasetFormValues } from "@/components/DatasetForm";
 import { GROUP_LABELS } from "@/lib/datasetLabels";
 import DatasetUpload from "@/components/DatasetUpload";
 import DatasetKey from "@/components/DatasetKey";
@@ -23,6 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: d.title, description: `${d.records.toLocaleString("en")} detections of ${d.species} species${d.institution ? ` from ${d.institution}` : ""}, contributed to Wildlife Network.`,
     robots: d.status === "live" ? undefined : { index: false, follow: true }, alternates: { canonical: `/datasets/${d.id}` } };
 }
+
+/** Only the editable fields go to the browser (never the upload key's hash or other stored columns). */
+const formValues = (d: DatasetFormValues): DatasetFormValues => ({
+  title: d.title, institution: d.institution, description: d.description, people: d.people, license: d.license, grp: d.grp,
+  method: d.method, device: d.device, classifier: d.classifier, min_conf: d.min_conf, precision_km: d.precision_km, doi: d.doi,
+});
 
 export default async function DatasetPage({ params }: Props) {
   const [d, me] = await Promise.all([getDataset((await params).id), getSession()]);
@@ -39,7 +45,7 @@ export default async function DatasetPage({ params }: Props) {
     sql<{ n: number }[]>`SELECT COUNT(DISTINCT (FLOOR(lat / 5), FLOOR(lon / 5)))::int AS n FROM dataset_records WHERE dataset_id = ${d.id}`,
   ]);
   // Sensitive species are named only to the owner and reviewers.
-  const shown = manage ? species : species.filter((s) => !isSensitiveTaxon([s.scientific_name]));
+  const shown = manage ? species : species.filter((s) => !isSensitiveName(s.scientific_name));
   const hidden = species.length - shown.length;
   const c = d.checks;
   const statusText: Record<string, string> = {
@@ -120,7 +126,7 @@ export default async function DatasetPage({ params }: Props) {
             <div className="mt-6"><DatasetActions id={d.id} status={d.status} records={d.records} reviewer={reviewer} flagged={flagged} /></div>
             <details className="mt-6">
               <summary className="cursor-pointer text-slate-200">Edit details</summary>
-              <DatasetForm id={d.id} initial={d} live={d.status === "live"} />
+              <DatasetForm id={d.id} initial={formValues(d)} live={d.status === "live"} />
             </details>
           </section>
         )}

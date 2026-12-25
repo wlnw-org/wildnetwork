@@ -6,7 +6,7 @@ import { delayFilter } from "@/lib/delay";
 import { HIDDEN_DEPLOYMENT_SOURCES } from "@/lib/sources";
 import { toFeature } from "@/lib/eventFeature";
 import { isSensitiveName } from "@/lib/sensitiveTaxa";
-import { ingestEvents } from "@/lib/wdx/ingest";
+import { ingestEvents, ownerOf } from "@/lib/wdx/ingest";
 import { divertTestEvents, linkDeviceDeployment, ownerTestEvents } from "@/lib/baseDevices";
 import type { WdxEvent } from "@/lib/wdx/types";
 import { parseEventsBody, validateWdx } from "@/lib/wdx/validate";
@@ -43,8 +43,9 @@ export async function POST(req: Request) {
 
   // Test stations' detections are kept apart (src/lib/baseDevices.ts) and never reach the public tables.
   const { events: publicEvents, test } = await divertTestEvents(key.deviceId, valid);
+  // A push only writes stations and records this key (or its device) owns, or new ones; others are counted in notOwned.
+  const result = await ingestEvents(publicEvents, { push: { owner: ownerOf(key), deviceId: key.deviceId, keyCreatedAt: key.createdAt } });
   await linkDeviceDeployment(key.deviceId, valid);
-  const result = await ingestEvents(publicEvents);
   return Response.json({ ...result, received: valid.length, ...(test ? { test } : {}), rejected: rejected.length, rejectedDetails: rejected.slice(0, 20) });
 }
 
@@ -79,7 +80,7 @@ export async function GET(req: Request) {
   const rows = merge ? await sql`
     WITH base AS (
     SELECT e.event_id, 1 AS n, e.event_start, e.scientific_name, e.vernacular_name, e.confidence,
-           e.latitude, e.longitude, e.source_system, e.deployment_id, e.media_url, e.media_type, e.review_status,
+           e.latitude, e.longitude, e.source_system, e.deployment_id, e.media_url, e.media_type, e.media_shared, e.review_status,
            e.observation_method, e.individual_count, e.source_provider, e.source_trusted, e.source_provider_url, e.also_credit, e.license, e.taxon_rank, e.classifier_name,
            CASE WHEN e.media_type IN ('image', 'video') AND e.source_system NOT IN ('inaturalist') THEN 'camera'
                 WHEN g.grp = 'marine' THEN 'Marine' WHEN g.grp = 'bat' OR e.classifier_name ILIKE '%bat%' THEN 'bat' WHEN g.grp = 'avian' THEN 'Aves' WHEN g.grp = 'amphibian' THEN 'Amphibia' WHEN g.grp = 'insect' THEN 'Insecta' WHEN g.grp = 'mammal' THEN 'Mammalia'
@@ -100,7 +101,7 @@ export async function GET(req: Request) {
       SELECT * FROM base WHERE source_system <> 'birdweather'
       UNION ALL
       SELECT NULL AS event_id, count(*)::int AS n, max(event_start), scientific_name, max(vernacular_name), max(confidence),
-             latitude, longitude, 'birdweather', NULL, NULL, NULL, 'unreviewed', 'machine', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, max(grp)
+             latitude, longitude, 'birdweather', NULL, NULL, NULL, false, 'unreviewed', 'machine', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, max(grp)
       FROM base WHERE source_system = 'birdweather'
       GROUP BY latitude, longitude, scientific_name, floor(extract(epoch FROM event_start) / 900)
     ) x
@@ -108,7 +109,7 @@ export async function GET(req: Request) {
     LIMIT ${limit}
   ` : await sql`
     SELECT e.event_id, 1 AS n, e.event_start, e.scientific_name, COALESCE(e.vernacular_name, m.title) AS vernacular_name, e.vernacular_name AS sent_name, m.thumb_url, e.confidence,
-           e.latitude, e.longitude, e.source_system, e.deployment_id, e.media_url, e.media_type, e.review_status,
+           e.latitude, e.longitude, e.source_system, e.deployment_id, e.media_url, e.media_type, e.media_shared, e.review_status,
            e.observation_method, e.individual_count, e.source_provider, e.source_trusted, e.source_provider_url, e.also_credit, e.license, e.taxon_rank, e.classifier_name,
            CASE WHEN e.media_type IN ('image', 'video') AND e.source_system NOT IN ('inaturalist') THEN 'camera'
                 WHEN g.grp = 'marine' THEN 'Marine' WHEN g.grp = 'bat' OR e.classifier_name ILIKE '%bat%' THEN 'bat' WHEN g.grp = 'avian' THEN 'Aves' WHEN g.grp = 'amphibian' THEN 'Amphibia' WHEN g.grp = 'insect' THEN 'Insecta' WHEN g.grp = 'mammal' THEN 'Mammalia'

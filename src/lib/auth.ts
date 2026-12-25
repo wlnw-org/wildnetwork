@@ -14,6 +14,7 @@ export interface ApiKeyInfo {
   name: string;
   sourceSystem: string | null;
   deviceId: string | null;
+  createdAt: Date;
 }
 
 /** Returns key info or null. Accepts "Authorization: Bearer <key>" or "X-Api-Key". */
@@ -21,21 +22,23 @@ export async function authenticate(req: Request): Promise<ApiKeyInfo | null> {
   const auth = req.headers.get("authorization");
   const raw = auth?.startsWith("Bearer ") ? auth.slice(7) : req.headers.get("x-api-key");
   if (!raw) return null;
-  const rows = await sql<{ id: number; name: string; source_system: string | null; device_id: string | null }[]>`
+  const rows = await sql<{ id: number; name: string; source_system: string | null; device_id: string | null; created_at: Date }[]>`
     UPDATE api_keys SET last_used_at = now()
     WHERE key_hash = ${hashKey(raw)} AND revoked_at IS NULL
-    RETURNING id, name, source_system, device_id
+    RETURNING id, name, source_system, device_id, created_at
   `;
   const r = rows[0];
-  return r ? { id: r.id, name: r.name, sourceSystem: r.source_system, deviceId: r.device_id } : null;
+  return r ? { id: r.id, name: r.name, sourceSystem: r.source_system, deviceId: r.device_id, createdAt: r.created_at } : null;
 }
 
 /**
  * Visitor addresses are never stored. Rate limits use a keyed hash: without the secret, the hash cannot be reversed
- * by trying every IPv4 address. The secret is IP_SALT, or CRON_SECRET when IP_SALT is not set.
+ * by trying every IPv4 address. The secret is IP_SALT, or CRON_SECRET when IP_SALT is not set; with neither it refuses
+ * (an unsalted hash of an IPv4 address is as good as the address).
  */
 export function hashIp(scope: string, ip: string): string {
-  const salt = process.env.IP_SALT ?? process.env.CRON_SECRET ?? "";
+  const salt = process.env.IP_SALT || process.env.CRON_SECRET;
+  if (!salt) throw new Error("IP_SALT or CRON_SECRET must be set");
   return createHash("sha256").update(`${scope}:${salt}:${ip}`).digest("hex");
 }
 
