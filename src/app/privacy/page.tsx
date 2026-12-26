@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "What Wildlife Network collects about visitors and station owners, why, how long it is kept, and how to have it removed.",
 };
 
-const UPDATED = "23 December 2026";
+const UPDATED = "26 December 2026";
 
 export default function Privacy() {
   return (
@@ -28,6 +28,10 @@ export default function Privacy() {
         </p>
         <p className="mt-2">
           <TR k="To opt out, block cookies for this site in your browser, use a tracker blocker, or install [Google's Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout). The site works the same either way." />
+        </p>
+
+        <p className="mt-2" id="videos">
+          <TR k="Help guides can show our video guides from YouTube. Until you press play, only the cover picture is loaded (from YouTube's image server). Pressing play loads YouTube's player from its privacy-enhanced domain (youtube-nocookie.com), which then follows [Google's privacy policy](https://policies.google.com/privacy)." />
         </p>
 
         <H2><TR k="The question box" /></H2>

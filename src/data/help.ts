@@ -11,6 +11,8 @@ export type Block =
   | { steps: string[] }
   | { list: string[] }
   | { tip: string }
+  /** A YouTube video guide (id), shown with the caption; nothing loads from YouTube before play. */
+  | { video: string; tip: string }
   | { keys: [string, string][] };
 
 export interface Guide { slug: string; title: string; summary: string; body: Block[] }
@@ -44,6 +46,7 @@ const studio: Guide[] = [
     title: "Your first project",
     summary: "Create a project, add a folder of recordings and set where and when they were made.",
     body: [
+      { video: "vDXEllkJIJM", tip: "Video guide: [your first project, from recordings to results](https://youtu.be/vDXEllkJIJM) (3 minutes)." },
       { p: "A project is one file (ending in .wlnw) that holds your recorders, results, answers and history. Keep it next to your recordings or anywhere you like; it can be moved and shared." },
       { steps: [
         "Open Studio and choose New project. Give it a name and choose where to save it.",
@@ -120,6 +123,7 @@ const studio: Guide[] = [
     title: "Teach Studio your local species",
     summary: "Train the Wildlife Network Classifier on your answers and share it with others.",
     body: [
+      { video: "wjGv_3yQeBk", tip: "Video guide: [find more of a sound and teach Studio your local species](https://youtu.be/wjGv_3yQeBk) (2 minutes)." },
       { p: "The Wildlife Network Classifier learns from your yes and no answers and the sounds you named. It builds on Perch, so Perch must have run on the recordings." },
       { steps: [
         "Review some clips and name a few sounds (see [review](/help/studio/review)).",
@@ -169,6 +173,7 @@ const studio: Guide[] = [
     title: "Camera-trap photos and videos",
     summary: "Find animals in photos and videos with SpeciesNet and check them in a grid.",
     body: [
+      { video: "4oAlzlFbEHM", tip: "Video guide: [find the animals in your camera trap photos](https://youtu.be/4oAlzlFbEHM) (2 minutes)." },
       { p: "Studio finds JPEG and PNG photos in the folders you add, next to or instead of recordings. Each camera is listed like a recorder." },
       { steps: [
         "On Recordings, set each camera's place and its country as three letters (for example KEN, IND, BRA, or USA with the state code). SpeciesNet uses the country to rule out species that do not live there.",
@@ -198,6 +203,7 @@ const studio: Guide[] = [
     title: "Bring in results from other tools",
     summary: "BirdNET-Analyzer, BirdNET-Pi, BirdNET-Go, Raven and Kaleidoscope results, without processing again.",
     body: [
+      { video: "sbfrETlYG44", tip: "Video guide: [bring in your BirdNET-Pi or BirdNET-Go results](https://youtu.be/sbfrETlYG44) (1 minute)." },
       { p: "Already ran another tool on the same recordings? Import its results to review and publish them in Studio." },
       { steps: [
         "Add the recordings first (Recordings, Add a folder or drive).",
@@ -212,7 +218,7 @@ const studio: Guide[] = [
     title: "Check a live station's detections",
     summary: "Read a Wildlife Network Base or BirdNET-Go station over your network and review what it found.",
     body: [
-      { tip: "Video guide: [check a live station without taking its memory card out](https://youtu.be/CT6yEPsOC1c) (2 minutes)." },
+      { video: "CT6yEPsOC1c", tip: "Video guide: [check a live station without taking its memory card out](https://youtu.be/CT6yEPsOC1c) (2 minutes)." },
       { p: "From Studio 0.1.16 you can check what a running station is detecting, without taking its memory card out. Studio reads the station's detections over your network, and you review them in Review like any other results. This is how researchers can validate a live station." },
       { steps: ["Make sure the computer is on the same network as the station (the same Wi-Fi, or the Base's own Wi-Fi).", "On the Recordings screen choose Add a live station, type the station's address (for example the Base's address, or http://<station>:8080 for BirdNET-Go) and pick the days to read.", "Studio adds the detections to the project. In Review, each clip is fetched from the station the first time you play it and then kept with the project, so it plays later without the station.", "Choose Refresh later to add only the detections made since the last time. Nothing is added twice."] },
       { list: ["Works with a Wildlife Network Base and with BirdNET-Go. BirdNET-Pi has no stable way to read its detections over the network: copy its files and use [Import results](/help/studio/import).", "Studio only reads from the station and never changes anything on it. It works only while the station can be reached on the network.", "Detections that came from a Wildlife Network Base are not published to Wildlife Network again, because the Base already shares them. Exports (Darwin Core, CSV and the others) include them as usual.", "If a BirdNET-Go station also sends to Wildlife Network itself (with wdx-agent) or to BirdWeather, do not publish its detections from Studio, or they would count twice."] },
@@ -226,7 +232,7 @@ const studio: Guide[] = [
     title: "Export and publish your results",
     summary: "Darwin Core for GBIF, Camtrap DP, CSV, Raven, Kaleidoscope, or publish to Wildlife Network.",
     body: [
-      { tip: "Video guide: [share your results with GBIF and Wildlife Network](https://youtu.be/_JcTv45YZdo) (2 minutes)." },
+      { video: "_JcTv45YZdo", tip: "Video guide: [share your results with GBIF and Wildlife Network](https://youtu.be/_JcTv45YZdo) (2 minutes)." },
       { p: "Only accepted detections leave Studio: in range for their place and week, at or above each species' reviewed threshold, and not marked wrong. Detections you marked yes are always included." },
       { steps: ["Open Export and publish.", "Fill in About this dataset: title, institution, people to credit, how it was collected, and the licence.", "Choose a format and where to save it."] },
       { tip: "BirdNET results? The BirdNET model is under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (non-commercial, share alike). Whether that also covers its detections is not settled, so the screen says so next to the licence (Studio 0.1.27 and later): CC BY-NC 4.0 is the safe choice. Every export credits BirdNET and its paper." },
@@ -317,7 +323,7 @@ const site: Guide[] = [
     summary: "What the dots mean, the time slider, classes and the side panels.",
     body: [
       { p: "The [map](/) shows where birds, bats, frogs, insects and other animals were detected, from sound recorders, observers and research datasets around the world." },
-      { tip: "Video guide: [find the birds around you on the live map](https://youtu.be/vkVJQbgUHQU) (2 minutes)." },
+      { video: "vkVJQbgUHQU", tip: "Video guide: [find the birds around you on the live map](https://youtu.be/vkVJQbgUHQU) (2 minutes)." },
       { list: [
         "Each dot is a recent detection: light blue was heard by a sound recorder, orange was seen by people, purple comes from an ocean survey. Click one to see the species and its source.",
         "The slider at the bottom picks the time: the last hour or 3 hours live, or the last 7 days, 30 days or 12 months.",
@@ -391,7 +397,7 @@ const site: Guide[] = [
       { steps: ["Open [Your patch](/patch).", "Search a town or choose Use my area. You can follow up to 5 places; the buttons at the top switch between them.", "The list shows every bird recorded around the place this year, newest first, with the date it was first recorded. New this week lists the ones first recorded in the latest week.", "Tick the birds you saw or heard yourself. Still to find shows the ones you have not ticked yet."] },
       { p: "Around a place means its area of about 550 km across, the same area as the place pages. Records come from recording stations, observers and research datasets, so some species may be far from the town itself. A bird needs at least 3 records this year, and one heard only by automatic sound identification is listed only when people have also recorded it around the area, because sound identification sometimes names birds from other continents." },
       { tip: "Your places and ticks are kept only in this browser. Nothing is sent to Wildlife Network and there is no sign-up. A new list starts each January." },
-      { tip: "Video guide: [a bird sound a day, your patch and guess the arrival](https://youtu.be/_AW9uWrQNxA) (2 minutes)." },
+      { video: "_AW9uWrQNxA", tip: "Video guide: [a bird sound a day, your patch and guess the arrival](https://youtu.be/_AW9uWrQNxA) (2 minutes)." },
     ],
   },
   {
@@ -405,7 +411,7 @@ const site: Guide[] = [
       { h: "Migration watch by email" },
       { p: "Prefer a reminder? At the bottom of [Guess the arrival](/guess) and [Your patch](/patch), enter your email and town for the weekly migration watch. In weeks with news it lists the migrants that arrived lately around your town and those due in the next three weeks; in quiet weeks nothing is sent. Confirm it from the email we send, and stop it with the link in any email." },
       { tip: "Your guesses are kept only in this browser. Nothing is sent to Wildlife Network and there is no sign-up." },
-      { tip: "Video guide: [a bird sound a day, your patch and guess the arrival](https://youtu.be/_AW9uWrQNxA) (2 minutes)." },
+      { video: "_AW9uWrQNxA", tip: "Video guide: [a bird sound a day, your patch and guess the arrival](https://youtu.be/_AW9uWrQNxA) (2 minutes)." },
     ],
   },
   {
@@ -484,7 +490,7 @@ const site: Guide[] = [
     summary: "The free BirdEcho app shows what your BirdNET-Pi, BirdNET-Go, BirdWeather station or Base hears, and connects it to Wildlife Network.",
     body: [
       { p: "[BirdEcho](/birdecho) is a free, open source phone app. It does not listen or identify birds itself: your station does that. BirdEcho reads what the station has already detected and shows it on your phone. It runs on iPhone (from the App Store), Android phones and Wear OS watches." },
-      { tip: "Video guide: [how to use BirdEcho](https://youtu.be/DkeRI1e-wbE) (6 minutes)." },
+      { video: "DkeRI1e-wbE", tip: "Video guide: [how to use BirdEcho](https://youtu.be/DkeRI1e-wbE) (6 minutes)." },
       { h: "How it gets your detections" },
       { list: ["BirdNET-Pi and BirdNET-Go: straight from the station over your home Wi-Fi (or a VPN). No cloud account.", "BirdWeather: from the BirdWeather website, with your station id and API token. The token stays on the phone.", "Wildlife Network Base: from the Base on the same Wi-Fi, or from Wildlife Network when the phone cannot reach it. Recordings play only on the same Wi-Fi as the Base."] },
       { h: "Get started" },
@@ -534,7 +540,7 @@ const site: Guide[] = [
     summary: "An open listening station on a Raspberry Pi: flash the card, power on, set it up from your phone.",
     body: [
       { p: "A Wildlife Network Base is an open station you build yourself: a Raspberry Pi 4 or 5 with a USB microphone (optionally a 4G modem and a solar battery) in a weatherproof box. It identifies birds on the spot with BirdNET-Go and sends what it hears to Wildlife Network. Without internet it keeps its detections until it can send them, or until a phone carries them out. It is still in testing." },
-      { tip: "Video guide: [build your own listening station with a Raspberry Pi](https://youtu.be/Cmg2bY7uJ3A) (2 minutes)." },
+      { video: "XYzXWtM7KK4", tip: "Video guide: [build your own listening station with a Raspberry Pi](https://youtu.be/XYzXWtM7KK4) (2 minutes)." },
       { h: "What you need" },
       { list: ["A Raspberry Pi 4 or 5 and its power supply.", "A microSD card of 32 GB or more.", "A USB microphone. The Base picks the first USB microphone it finds.", "For outdoors: a weatherproof box, and a 4G modem or a Wi-Fi network in reach."] },
       { h: "Set it up" },

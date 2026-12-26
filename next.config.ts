@@ -10,6 +10,8 @@ const csp = [
   "font-src 'self' data:",
   "connect-src 'self' https://tiles.openfreemap.org https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
   "worker-src 'self' blob:",
+  // Help guides embed our YouTube videos (privacy-enhanced domain), loaded only when the visitor presses play.
+  "frame-src https://www.youtube-nocookie.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
