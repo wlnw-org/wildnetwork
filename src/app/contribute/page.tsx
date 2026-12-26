@@ -143,6 +143,9 @@ export default async function Contribute() {
         <p>
           <TR k="The installer finds BirdNET-Pi's database, registers your station, and starts a background service. It uses the location you set in BirdNET-Pi. That is all." />
         </p>
+        <p className="mt-3"><TR k="**Already have a key** (from the BirdEcho app or the API)? Let the installer ask for it, so the key is not saved in your shell history:" /></p>
+        <CopyBlock>{`curl -fsSL ${SITE}/agent/install.sh | WDX_KEY_PROMPT=1 bash`}</CopyBlock>
+        <p className="text-sm text-slate-400"><TR k="Paste the key when asked; it is not shown. Or save the key in a file only you can read and put WDX_KEY_FILE=/path/to/key in front of bash instead. Typing WDX_KEY=... into the command also works, but the key then stays in your shell history." /></p>
 
         <H3 id="birdnet-go">BirdNET-Go</H3>
         <p><TR k="Run the same command on the machine that runs BirdNET-Go:" /></p>
