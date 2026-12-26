@@ -11,7 +11,7 @@
     "db:migrate": "tsx --env-file=.env.local scripts/migrate.mts",
     "key:create": "tsx --env-file=.env.local scripts/create-key.mts",
     "pull": "tsx --env-file=.env.local scripts/pull.mts",
-    "postinstall": "mkdir -p public/maplibre && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/maplibre/ && mkdir -p public/agent && cp agent/wdx_agent.py agent/install.sh agent/wdx-agent.service agent/VERSION public/agent/",
+    "postinstall": "mkdir -p public/maplibre && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/maplibre/ && mkdir -p public/agent && cp agent/wdx_agent.py agent/install.sh agent/wdx-agent.service agent/VERSION public/agent/ && node -e \"const c=require('node:crypto'),f=require('node:fs');f.writeFileSync('public/agent/wdx_agent.py.sha256',c.createHash('sha256').update(f.readFileSync('agent/wdx_agent.py')).digest('hex')+'  wdx_agent.py\\n')\"",
     "backfill": "tsx --env-file=.env.local scripts/backfill.mts",
     "backfill:weekly": "tsx --env-file=.env.local scripts/backfill-weekly.mts",
     "backfill:gbif": "tsx --env-file=.env.local scripts/backfill-gbif.mts",
