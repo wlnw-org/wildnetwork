@@ -506,6 +506,7 @@ const site: Guide[] = [
     title: "Campus Chorus: a listening station for your school or college",
     summary: "Register your campus, build a Base, and get a public page of every species your campus hears, with levels and a weekly card to share.",
     body: [
+      { video: "PA4mQCGVae8", tip: "Video guide: [Campus Chorus for schools, colleges and institutes](https://youtu.be/PA4mQCGVae8) (2 minutes)." },
       { p: "[Campus Chorus](/campus) helps schools, colleges and institutes put a Wildlife Network Base on their grounds. Each campus gets its own page with every species its stations heard with confidence, when each was first heard, and a weekly card to share. See the [sample campus page](/campus/sample)." },
       { h: "How to join" },
       { steps: ["Fill in the form at [wlnw.org/campus](/campus#register). We write back within a few days.", "Build a Base: see [Set up a Wildlife Network Base](/help/site/base) and the build guide linked from the campus page.", "Send us the station's page address once it is running. We connect it to your campus page and make the page public."] },
