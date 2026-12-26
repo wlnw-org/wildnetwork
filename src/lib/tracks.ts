@@ -7,7 +7,6 @@ import { join } from "node:path";
  * TRACKS_DIR (not the database: about 50 MB of JSON that changes only when the build is rerun).
  */
 export const TRACKS_DIR = process.env.TRACKS_DIR ?? "/var/lib/wlnw/tracks";
-export const trackSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export type TrackFile = {
   species: string;

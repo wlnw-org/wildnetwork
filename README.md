@@ -154,22 +154,22 @@ Optional: `pnpm backfill:weekly 52` fills a year of weekly history for the movem
 | `pnpm key:create "<name>" [source]` | Issue a push key by hand |
 | `pnpm lint` / `pnpm exec tsc --noEmit` / `pnpm test` | Checks that CI runs |
 
-### Self-host with Neon and Vercel
+### Self-host with Neon
 
-The public site runs this way, and it fits in free tiers to start.
+The public site uses Neon for the database and one small DigitalOcean droplet for the app (Node behind Caddy, pull-based deploys; files in [deploy/](deploy/)).
 
-1. Create a [Neon](https://neon.com) project (or add Neon from the Vercel Marketplace: `vercel integration add neon`). PostGIS is available on Neon; the first migration enables it with `CREATE EXTENSION postgis`.
+1. Create a [Neon](https://neon.com) project. PostGIS is available on Neon; the first migration enables it with `CREATE EXTENSION postgis`.
 2. Put the pooled connection string in `DATABASE_URL`.
 3. Apply the schema: `DATABASE_URL=... pnpm exec tsx scripts/migrate.mts`.
 4. Build history: `DATABASE_URL=... pnpm exec tsx scripts/backfill.mts 14`. Rollups keep the database small: about 200 million detections fit in a few hundred thousand rows.
-5. Deploy the app to Vercel (`vercel --prod`) with `DATABASE_URL` and `CRON_SECRET` set.
+5. Build and start the app on a Node host (`pnpm build && pnpm start`) with `DATABASE_URL` and `CRON_SECRET` set.
 6. Schedule the pull and rollup endpoints (below). Neon scales to zero when idle, so the first request after a quiet period takes about a second.
 
-**Ask box (optional).** Set `ASK_ENABLED=true` to switch on plain language questions, answered by an AI model that can only read this site's own data through four lookups (see [methods](https://wlnw.org/methods#ask)). The free route needs no payment card: create a key in [Google AI Studio](https://aistudio.google.com/apikey), leave billing off, and store it as `GOOGLE_GENERATIVE_AI_API_KEY` in your host's secret store (`vercel env add GOOGLE_GENERATIVE_AI_API_KEY production`), never in a file. Without that key the app uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway), which needs no key on Vercel but does need a card on the account.
+**Ask box (optional).** Set `ASK_ENABLED=true` to switch on plain language questions, answered by an AI model that can only read this site's own data through four lookups (see [methods](https://wlnw.org/methods#ask)). The free route needs no payment card: create a key in [Google AI Studio](https://aistudio.google.com/apikey), leave billing off, and store it as `GOOGLE_GENERATIVE_AI_API_KEY` in your host's secret store, never in a committed file. Without that key the app uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway), which needs no key on Vercel but does need a card on the account.
 
-**Analytics (optional).** Set `NEXT_PUBLIC_GA_ID` to a Google Analytics 4 measurement id. Visitors are asked first, and nothing is loaded from Google unless they allow it. Leave it unset for no analytics at all.
+**Analytics (optional).** Set `NEXT_PUBLIC_GA_ID` to a Google Analytics 4 measurement id. It loads on every visit, with ad features off. Leave it unset for no analytics at all.
 
-**Deploying elsewhere.** Any Node host with a Postgres + PostGIS database works. The public site runs on Vercel with Neon. Set `DATABASE_URL` and `CRON_SECRET`, run the migrations against the production database, and schedule `GET /api/cron/pull` every few minutes and `GET /api/cron/rollup` hourly with `Authorization: Bearer $CRON_SECRET` (see [.github/workflows/ingest.yml](.github/workflows/ingest.yml)).
+**Deploying elsewhere.** Any Node host with a Postgres + PostGIS database works. Set `DATABASE_URL` and `CRON_SECRET`, run the migrations against the production database, and schedule `GET /api/cron/pull` every few minutes and `GET /api/cron/rollup` hourly with `Authorization: Bearer $CRON_SECRET` (the public site uses systemd timers, see [deploy/](deploy/)).
 
 ## Project layout
 
@@ -220,7 +220,7 @@ Species panels on the map have a **Listen** block with up to two reference recor
 - **Non-commercial.** Wildlife Network is a non-commercial project, so NC licensed recordings can be played. A commercial fork must not show NC recordings.
 - **Caching.** Candidate pools (including "none found") are cached per species and continent for 7 days, and the country choice is made per request from the pool, so it costs no extra xeno-canto requests. They are kept in the `xc_recordings` table, with a day of CDN caching on top, to keep requests to xeno-canto low. If xeno-canto is slow (4 second timeout) or down, the panel loads as usual without the Listen block, and nothing is cached.
 - **Sensitive species.** xeno-canto only ever receives a continent name, never coordinates. The browser sends this site the map centre rounded to whole degrees (about 100 km) for the country choice. For species listed in `scripts/sensitive_species.txt`, both are dropped and xeno-canto is queried by species alone.
-- **Key.** Set `XENO_CANTO_API_KEY` (from your xeno-canto account page) as a server-side environment variable, for example `vercel env add XENO_CANTO_API_KEY`. It is never sent to the browser or committed. Without it, the Listen block stays hidden.
+- **Key.** Set `XENO_CANTO_API_KEY` (from your xeno-canto account page) as a server-side environment variable. It is never sent to the browser or committed. Without it, the Listen block stays hidden.
 ## Marine data
 
 Three open marine sources sit on the map beside the land data, as their own **Marine** class and a **Marine records** layer that can be switched off in the legend. Each source's licence status, polling, retention and privacy rules live in one file, `src/config/sources.json`, read by both the site and `scripts/aws-export.py`.
