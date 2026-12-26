@@ -23,6 +23,7 @@ function walk(dir: string) {
       for (const m of s.matchAll(/<TR\s+k="([^"]+)"/g)) keys.add(m[1]);
       // <X lang={lang} k="..."> on the per-language pages (src/components/ServerTr.tsx).
       for (const m of s.matchAll(/<X\s+lang=\{\w+\}\s+k="([^"]+)"/g)) keys.add(m[1]);
+      for (const m of s.matchAll(/\bcaption="([^"]+)"/g)) keys.add(m[1]);
       for (const m of s.matchAll(/\b(?:tb|tx)\("([^"]+)"/g)) keys.add(m[1]);
     }
   }
