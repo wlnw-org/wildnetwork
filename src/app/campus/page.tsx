@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CampusRegister from "@/components/CampusRegister";
+import { PriceNote, PriceRange } from "@/components/Price";
+import { BUILD_COST_INR } from "@/lib/prices";
 import { LEVELS } from "@/lib/campus";
 import { liveCampuses } from "@/lib/campusData";
 
@@ -22,9 +24,9 @@ const A = ({ href, children }: { href: string; children: React.ReactNode }) =>
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => <h2 id={id} className="mt-12 mb-3 text-2xl font-semibold text-slate-100 scroll-mt-6">{children}</h2>;
 
 const BUILDS = [
-  { name: "Indoor", where: "A window sill or a verandah facing the garden", power: "Wall socket", net: "Campus Wi-Fi", cost: "about ₹7,000 to ₹15,000" },
-  { name: "Outdoor", where: "A garden, a tree line, a playground edge", power: "Wall socket through an outdoor cable", net: "Campus Wi-Fi or a 4G SIM", cost: "about ₹8,500 to ₹18,000, plus ₹2,000 to ₹4,000 for 4G" },
-  { name: "Solar", where: "A far corner of the grounds with no socket", power: "Solar panel and battery", net: "4G SIM, or a phone collects the data", cost: "about ₹15,000 to ₹25,000" },
+  { name: "Indoor", where: "A window sill or a verandah facing the garden", power: "Wall socket", net: "Campus Wi-Fi", cost: BUILD_COST_INR.indoor },
+  { name: "Outdoor", where: "A garden, a tree line, a playground edge", power: "Wall socket through an outdoor cable", net: "Campus Wi-Fi or a 4G SIM", cost: BUILD_COST_INR.outdoor, extra4g: BUILD_COST_INR.modem4g },
+  { name: "Solar", where: "A far corner of the grounds with no socket", power: "Solar panel and battery", net: "4G SIM, or a phone collects the data", cost: BUILD_COST_INR.solar },
 ];
 
 const FAQ: [string, string][] = [
@@ -106,12 +108,12 @@ export default async function CampusLanding() {
             <thead className="bg-white/5 text-slate-100"><tr><th className="p-3">Build</th><th className="p-3">Where</th><th className="p-3">Power</th><th className="p-3">Internet</th><th className="p-3">Parts cost</th></tr></thead>
             <tbody>
               {BUILDS.map((b) => (
-                <tr key={b.name} className="border-t border-white/10 align-top"><td className="p-3 font-medium text-slate-100">{b.name}</td><td className="p-3">{b.where}</td><td className="p-3">{b.power}</td><td className="p-3">{b.net}</td><td className="p-3">{b.cost}</td></tr>
+                <tr key={b.name} className="border-t border-white/10 align-top"><td className="p-3 font-medium text-slate-100">{b.name}</td><td className="p-3">{b.where}</td><td className="p-3">{b.power}</td><td className="p-3">{b.net}</td><td className="p-3">about <PriceRange lo={b.cost[0]} hi={b.cost[1]} />{"extra4g" in b && b.extra4g && <>, plus <PriceRange lo={b.extra4g[0]} hi={b.extra4g[1]} /> for 4G</>}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-sm text-slate-400">Rough totals from Indian retail prices in 2026, not quotes. The <A href={HARDWARE}>build guide</A> lists every part with its own price range.</p>
+        <p className="mt-2 text-sm text-slate-400"><PriceNote> The <A href={HARDWARE}>build guide</A> lists every part with its own price range.</PriceNote></p>
 
         <H2 id="parts">Parts</H2>
         <ul className="list-disc space-y-1 pl-5">
