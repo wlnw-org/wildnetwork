@@ -2,7 +2,6 @@ import { google } from "@ai-sdk/google";
 import { generateText, isStepCount, tool } from "ai";
 import { z } from "zod";
 import { sql } from "@/lib/db";
-import { METHODS_VERSION } from "@/lib/methods";
 
 /**
  * Answers a plain language question using only this site's own data.
@@ -163,5 +162,3 @@ Rules:
     tokens: result.usage?.totalTokens ?? 0,
   };
 }
-
-export const ASK_METHODS = METHODS_VERSION;

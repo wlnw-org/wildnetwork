@@ -19,7 +19,6 @@ const BODY: Record<string, Record<string, string>> = new Proxy({} as Record<stri
     return cache[lang];
   },
 });
-export const isPageLang = (l: string): l is Exclude<PageLang, "en"> => (PAGE_LANGS as readonly string[]).includes(l);
 /** Only the listed keys, for client components on a language page (the whole dictionary is ~300 KB). */
 export const bodyPick = (lang: PageLang, keys: readonly string[]) =>
   (lang === "en" ? {} : Object.fromEntries(keys.filter((k) => k in BODY[lang]).map((k) => [k, BODY[lang][k]])));

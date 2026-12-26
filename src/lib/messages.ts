@@ -2454,5 +2454,3 @@ const COUNTRY: Record<string, Dict> = {
 };
 
 export const MESSAGES: Record<string, Dict> = Object.fromEntries(Object.entries({ es, fr, de, pt, hi, ta }).map(([k, d]) => [k, { ...d, ...PLACES[k], ...HISTORY[k], ...TOUR2[k], ...PAGES[k], ...STUDIO[k], ...LOCAL[k], ...AREA[k], ...PAGEUX[k], ...MAPUX[k], ...AUDIT[k], ...COUNTRY[k] }]));
-export const TOUR_TEXT = { T1, T2, T3, T4, T4A, T4B, T5, T6 };
-export const ALERT_TEXT = { AL1, AL2 };

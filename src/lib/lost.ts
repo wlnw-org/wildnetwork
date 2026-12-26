@@ -27,7 +27,6 @@ async function load() {
 
 /** Watched names, lower case, cached for 10 minutes. Empty when the tables do not exist yet (before migration 0038). */
 export async function watchNames(): Promise<Map<string, number>> { return (await load()).names; }
-export function resetWatchCache() { cache = null; }
 
 export interface FlagRow {
   flag_key: string; lost_id: number; name_received: string; kind: "record" | "count"; source_system: string;
