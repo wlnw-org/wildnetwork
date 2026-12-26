@@ -431,6 +431,7 @@ const site: Guide[] = [
     title: "Reports for a site or a protected area",
     summary: "Printable species reports for a station, a 5 degree area or your own boundary.",
     body: [
+      { video: "muoKKUGZSOM", tip: "Video guide: [site reports, area checklists and open data](https://youtu.be/muoKKUGZSOM) (1 minute)." },
       { h: "Site report" },
       { p: "[Site reports](/report) summarise one place: with a recording station nearby, its weekly records; otherwise the species of the surrounding area. Type a town (or choose it on the map) and press Show report. Dates, the radius, a name for the place and a second period to compare are under More options. Download CSV where the data allows it." },
       { h: "Area report" },
@@ -617,6 +618,7 @@ const site: Guide[] = [
     title: "Download data and cite it",
     summary: "Open records, data releases and the API.",
     body: [
+      { video: "muoKKUGZSOM", tip: "Video guide: [site reports, area checklists and open data](https://youtu.be/muoKKUGZSOM) (1 minute)." },
       { list: [
         "Download records for a species or area as CSV from its page, or from [Get the data](/data).",
         "Yearly open data releases with a DOI are on [Data](/data).",
