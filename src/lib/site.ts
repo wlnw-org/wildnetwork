@@ -100,5 +100,5 @@ export const BIRDECHO = {
   appStore: "https://apps.apple.com/app/birdecho/id6831905164",
   releases: "https://github.com/arunrajiah/birdecho/releases/latest",
   source: "https://github.com/arunrajiah/birdecho",
-  video: "https://youtu.be/DkeRI1e-wbE",
+  video: "https://youtu.be/qYWjUrJg02M",
 };

@@ -492,7 +492,7 @@ const site: Guide[] = [
     summary: "The free BirdEcho app shows what your BirdNET-Pi, BirdNET-Go, BirdWeather station or Base hears, and connects it to Wildlife Network.",
     body: [
       { p: "[BirdEcho](/birdecho) is a free, open source phone app. It does not listen or identify birds itself: your station does that. BirdEcho reads what the station has already detected and shows it on your phone. It runs on iPhone (from the App Store), Android phones and Wear OS watches." },
-      { video: "DkeRI1e-wbE", tip: "Video guide: [how to use BirdEcho](https://youtu.be/DkeRI1e-wbE) (6 minutes)." },
+      { video: "qYWjUrJg02M", tip: "Video guide: [how to use BirdEcho](https://youtu.be/qYWjUrJg02M) (2 minutes)." },
       { h: "How it gets your detections" },
       { list: ["BirdNET-Pi and BirdNET-Go: straight from the station over your home Wi-Fi (or a VPN). No cloud account.", "BirdWeather: from the BirdWeather website, with your station id and API token. The token stays on the phone.", "Wildlife Network Base: from the Base on the same Wi-Fi, or from Wildlife Network when the phone cannot reach it. Recordings play only on the same Wi-Fi as the Base."] },
       { h: "Get started" },
