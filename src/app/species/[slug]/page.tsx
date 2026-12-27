@@ -23,6 +23,7 @@ import { getClimate, getYearSpan, speciesStory } from "@/lib/story";
 import { TR } from "@/components/TR";
 import INDIA from "@/data/india-seasons.json";
 import { statesFor } from "@/lib/indiaStates";
+import { countryStatesFor } from "@/lib/countryStates";
 import HeroImage from "@/components/HeroImage";
 import { commonsThumb } from "@/lib/commonsThumb";
 import PLACES from "@/data/places.json";
@@ -238,6 +239,13 @@ export default async function SpeciesPage({ params }: { params: Promise<{ slug: 
                 {statesFor(d.name).slice(0, 10).map((s, i) => <span key={s.slug}>{i ? ", " : ""}<Link href={`/arrivals/india/${s.slug}`} prefetch={false} className="text-cyan-400 hover:underline">{s.name}</Link></span>)}
               </span>
             )}
+          </p>
+        )}
+
+        {countryStatesFor(d.name).length > 0 && (
+          <p className="mt-3 text-sm">
+            <TR k="Comes and goes in:" />{" "}
+            {countryStatesFor(d.name).slice(0, 12).map((s, i) => <span key={`${s.country}/${s.slug}`}>{i ? ", " : ""}<Link href={`/arrivals/${s.country}/${s.slug}`} prefetch={false} className="text-cyan-400 hover:underline">{s.name}</Link></span>)}
           </p>
         )}
 

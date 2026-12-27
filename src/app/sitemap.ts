@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import INDIA from "@/data/india-seasons.json";
 import { INDIA_STATES } from "@/lib/indiaStates";
+import { STATE_COUNTRIES, listedStates } from "@/lib/countryStates";
 import { countryCounts, countrySlug, lostSpeciesPublic, MIN_COUNTRY_PAGE } from "@/lib/lostPublic";
 import { PAGE_LANGS, countryLangs } from "@/lib/pageLang";
 import { COUNTRIES, OWN_PAGE, hasPage } from "@/lib/countries";
@@ -56,6 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...s.guides.map((g) => ({ url: `${SITE}/help/${s.id}/${g.slug}`, changeFrequency: "monthly" as const, priority: 0.5 }))]),
     ...PLACES.map((p) => ({ url: `${SITE}/places/${p.slug}`, changeFrequency: "weekly" as const, priority: 0.6 })),
     ...INDIA_STATES.filter((s) => s.migrants.length >= 5).map((s) => ({ url: `${SITE}/arrivals/india/${s.slug}`, changeFrequency: "weekly" as const, priority: 0.7 })),
+    ...STATE_COUNTRIES.flatMap((c) => listedStates(c)).map((s) => ({ url: `${SITE}/arrivals/${s.country}/${s.slug}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     // Hindi and Tamil versions of the India pages (src/app/hi, src/app/ta).
     ...PAGE_LANGS.flatMap((l) => [`/arrivals/india`, ...INDIA_STATES.filter((s) => s.migrants.length >= 5).map((s) => `/arrivals/india/${s.slug}`)]
       .map((p) => ({ url: `${SITE}/${l}${p}`, changeFrequency: "weekly" as const, priority: 0.6 }))),

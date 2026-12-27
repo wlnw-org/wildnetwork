@@ -357,6 +357,7 @@ const site: Guide[] = [
     summary: "When species arrive in your region, and the ones possibly arriving now.",
     body: [
       { p: "[Arrivals](/arrivals) lists, per region, the week each migrant usually arrives, worked out from a year of records. Weak estimates are left out." },
+      { p: "Some countries also have a page per state, county or nation with the months each migrant is there: every [US state](/arrivals/united-states), the [counties of Kenya](/arrivals/kenya) with enough records, [England, Scotland, Wales and Northern Ireland](/arrivals/uk), and the [states of India](/arrivals/india)." },
       { p: "On the map's Now panel, choose More trends to see Possibly arriving: species that have just started being recorded in an area after weeks without records." },
       { h: "What the date range means" },
       { p: "A species reaches the south of a region before the north, so a region shows a first and a last arrival. Each species page also gives the likely spread of its date in each area. Dates come from last year's records, so this year can differ by a week or two." },
