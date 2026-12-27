@@ -29,6 +29,17 @@ export const DATA_CONCEPT_DOI = "10.5281/zenodo.23193453";
 
 export const DATA_RELEASES: { date: string; url: string; zip: string; weeks: string; rows: { weekly: number; effort: number; arrivals: number; datasets: number; taxa?: number }; doi?: string; notes?: string; period?: string; methods?: string }[] = [
   {
+    date: "2026-12-27",
+    url: "https://github.com/wlnw-org/wildnetwork/releases/tag/data-2026-12-27",
+    zip: "https://github.com/wlnw-org/wildnetwork/releases/download/data-2026-12-27/wildnetwork-open-2026-12-27.zip",
+    weeks: "22 Dec 2025 to 13 Dec 2026",
+    period: "2025-12-22/2026-12-13",
+    rows: { weekly: 570964, effort: 54535, arrivals: 7530, datasets: 447, taxa: 21952 },
+    doi: "10.5281/zenodo.25696322",
+    methods: "0.31",
+    notes: "Release 6: adds mammals (bats stay their own class; Grey Whale and Killer Whale are in a marine class) and runs to December 2026. Arrival rules as in release 5.",
+  },
+  {
     date: "2026-10-30",
     url: "https://github.com/wlnw-org/wildnetwork/releases/tag/data-2026-10-30",
     zip: "https://github.com/wlnw-org/wildnetwork/releases/download/data-2026-10-30/wildnetwork-open-2026-10-30.zip",
