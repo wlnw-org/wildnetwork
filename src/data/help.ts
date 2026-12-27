@@ -123,7 +123,7 @@ const studio: Guide[] = [
     title: "Teach Studio your local species",
     summary: "Train the Wildlife Network Classifier on your answers and share it with others.",
     body: [
-      { video: "wjGv_3yQeBk", tip: "Video guide: [find more of a sound and teach Studio your local species](https://youtu.be/wjGv_3yQeBk) (2 minutes)." },
+      { video: "X0Szo4Y_jpE", tip: "Video guide: [find more of a sound and teach Studio your local species](https://youtu.be/X0Szo4Y_jpE) (2 minutes)." },
       { p: "The Wildlife Network Classifier learns from your yes and no answers and the sounds you named. It builds on Perch, so Perch must have run on the recordings." },
       { steps: [
         "Review some clips and name a few sounds (see [review](/help/studio/review)).",
@@ -184,6 +184,7 @@ const studio: Guide[] = [
       { p: "Photos with people in them stay on your computer: they are never exported or published. Photos without a date in their EXIF data are kept out of publishing." },
       { p: "Export camera-trap results as Camtrap DP for GBIF or Agouti, see [export](/help/studio/export)." },
       { h: "Camera-trap videos" },
+      { video: "wuRCvu1pO60", tip: "Video guide: [find animals in camera-trap videos](https://youtu.be/wuRCvu1pO60) (2 minutes)." },
       { p: "From Studio 0.1.23, Studio also reads MP4, MOV and AVI videos in the folders you add. Each video's sound goes through the sound models like a recording, timed from the first frame, and its frames go through MegaDetector and SpeciesNet." },
       { steps: [
         "Studio reads videos with FFmpeg, a free program. If it is not on your computer, choose Download FFmpeg on the Recordings screen (about 30 MB on a Mac or Linux, 120 MB on Windows; Intel Macs and Linux from Studio 0.1.24, Linux needs Ubuntu 22.04, Debian 12 or newer). The download is checked against a fixed checksum before use.",
@@ -232,7 +233,7 @@ const studio: Guide[] = [
     title: "Export and publish your results",
     summary: "Darwin Core for GBIF, Camtrap DP, CSV, Raven, Kaleidoscope, or publish to Wildlife Network.",
     body: [
-      { video: "_JcTv45YZdo", tip: "Video guide: [share your results with GBIF and Wildlife Network](https://youtu.be/_JcTv45YZdo) (2 minutes)." },
+      { video: "Jt6I0BYi_pk", tip: "Video guide: [share your results with GBIF and Wildlife Network](https://youtu.be/Jt6I0BYi_pk) (2 minutes)." },
       { p: "Only accepted detections leave Studio: in range for their place and week, at or above each species' reviewed threshold, and not marked wrong. Detections you marked yes are always included." },
       { steps: ["Open Export and publish.", "Fill in About this dataset: title, institution, people to credit, how it was collected, and the licence.", "Choose a format and where to save it."] },
       { tip: "BirdNET results? The BirdNET model is under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (non-commercial, share alike). Whether that also covers its detections is not settled, so the screen says so next to the licence (Studio 0.1.27 and later): CC BY-NC 4.0 is the safe choice. Every export credits BirdNET and its paper." },
