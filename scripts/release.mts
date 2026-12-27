@@ -82,12 +82,13 @@ const datasets = await csv("datasets.csv", ["dataset_key", "title", "doi", "data
 
 const doc = `# Wildlife Network open data release ${RELEASE_NO} (${today})
 
-Weekly records of birds, bats, amphibians and insects on a 5 degree grid, with observation effort and seasonal arrival dates, from openly licensed records published through GBIF.org. Made by Wildlife Network (https://wlnw.org), methods version ${METHODS_VERSION}.
+Weekly records of birds, insects, mammals, amphibians and bats on a 5 degree grid, with observation effort and seasonal arrival dates, from openly licensed records published through GBIF.org. Made by Wildlife Network (https://wlnw.org), methods version ${METHODS_VERSION}.
 
 Weeks covered: ${range.first} to ${range.last} (weeks start on Monday). Licence: CC BY 4.0. Please cite this release and the GBIF datasets listed in datasets.csv.
 
 ## Changes since the previous release
-- Methods 0.15 and ${METHODS_VERSION}: an arrival now needs a real absence. A species still recorded in at least 70 percent of the weeks before its arrival, at a mean of at least 2 percent of its seasonal peak, gets no arrival date: that is a resident gone quiet, not a bird that left. A date is also dropped when its 90% interval is wider than 8 weeks or does not contain the estimate. This changes arrivals.csv only; the weekly records and effort are built the same way as before. Earlier releases keep the old rule, so use this version for arrival dates.
+- Release 6 adds mammals (GBIF Mammalia, key 359; bats stay a class of their own, and Grey Whale and Killer Whale are in a 'marine' class).
+- Arrival rules are unchanged since release 5 (methods 0.15 to 0.17: real absence, intervals of at most 8 weeks, comparable effort before an arrival).
 - The year now runs to the week of ${range.last}.
 
 ## What is and is not included
@@ -102,7 +103,7 @@ Weeks covered: ${range.first} to ${range.last} (weeks start on Monday). Licence:
 |---|---|
 | week | Monday of the week (ISO date) |
 | cell_lat, cell_lon | south-west corner of the 5 degree cell, in degrees |
-| class | avian, bat, amphibian, insect (bats are the order Chiroptera, reported separately from mammals) |
+| class | avian, insect, mammal, amphibian, bat, marine (bats are the order Chiroptera, reported separately from mammals; marine = whales shown with the marine layers) |
 | scientific_name | GBIF backbone canonical name of the species |
 | gbif_species_key | GBIF backbone species key (join on this, not on the name) |
 | vernacular_name | English name most checklists agree on, where one exists |
@@ -124,10 +125,10 @@ The GBIF datasets whose records fall in the classes and weeks above, with DOIs, 
 
 ## How this release was made
 - Code: https://github.com/wlnw-org/wildnetwork at commit ${COMMIT}, script scripts/release.mts; methods version ${METHODS_VERSION} (definitions at https://wlnw.org/methods).
-- Weekly counts: GBIF occurrence search API (https://api.gbif.org/v1/occurrence/search), one facet query per 5 degree cell and week, facet=speciesKey, with license=CC0_1_0 and CC_BY_4_0, hasCoordinate=true, hasGeospatialIssue=false, occurrenceStatus=PRESENT, basisOfRecord in HUMAN_OBSERVATION, MACHINE_OBSERVATION, OBSERVATION, OCCURRENCE, and taxonKey 212 (Aves), 734 (Chiroptera), 131 (Amphibia), 216 (Insecta). Cells queried: every 5 degree cell with at least 10 such bird records in the 90 days before the cell list was built.
+- Weekly counts: GBIF occurrence search API (https://api.gbif.org/v1/occurrence/search), one facet query per 5 degree cell and week, facet=speciesKey, with license=CC0_1_0 and CC_BY_4_0, hasCoordinate=true, hasGeospatialIssue=false, occurrenceStatus=PRESENT, basisOfRecord in HUMAN_OBSERVATION, MACHINE_OBSERVATION, OBSERVATION, OCCURRENCE, and taxonKey ${CLASS_TAXA.map((c) => c.key).join(", ")} (birds, bats, amphibians, insects and other mammals). Cells queried: every 5 degree cell with at least 10 such bird records in the 90 days before the cell list was built.
 - Effort: the same counts summed over all species of a class per cell and week.
 - Arrivals: computed from these counts alone by computeSeasons("gbif") in src/lib/phenology.ts.
-- Records were accessed from GBIF between 3 and ${Number(today.slice(8))} October ${today.slice(0, 4)}; GBIF data changes as publishers update, so a rebuild later will differ slightly.
+- Weekly counts are refreshed on a rolling schedule (the newest three weeks hourly, older weeks back a year in turn), so records were accessed from GBIF over the weeks before ${today}; GBIF data changes as publishers update, so a rebuild later will differ slightly.
 
 ## Limits
 Counts are records, not animals: they follow where and when people look and report. Coverage is uneven (strongest in northern and western Europe and North America); use effort.csv to judge it. GBIF receives records a week or two after they are made, so the most recent weeks are under-counted and are left out of this release.
