@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StateLinks } from "@/components/CountryStateArrivals";
 import { X } from "@/components/ServerTr";
 import { LocalName } from "@/components/T";
 import { BirdTable } from "@/components/CityBirds";
@@ -224,6 +225,7 @@ export default async function CountryArrivals({ c, lang = "en" }: { c: Country; 
           {FAQ.map(([q, a]) => <div key={q}><dt className="font-medium text-slate-100">{q}</dt><dd className="mt-1">{a}</dd></div>)}
         </dl>
 
+        {lang === "en" && <StateLinks country={c.slug} heading={c.slug === "kenya" ? "Migratory birds by county" : "Migratory birds by state"} />}
         {cities.length > 0 && (<>
           <h2 className="mt-10 text-xl font-semibold text-slate-100"><X lang={lang} k="Birds around cities {in}" v={{ in: w }} /></h2>
           <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">

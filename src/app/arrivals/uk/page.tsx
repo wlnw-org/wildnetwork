@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StateLinks } from "@/components/CountryStateArrivals";
 import { TR } from "@/components/TR";
 import { sql } from "@/lib/db";
 import { SITE, speciesSlug } from "@/lib/site";
@@ -144,6 +145,8 @@ export default async function UkArrivals() {
           <p className="mt-1 text-sm text-slate-400"><TR k="Here from autumn to spring, from breeding grounds further north and east. Earliest arrivals first." /></p>
           <List items={winter} thumbs={thumbs} pages={pages} />
         </>)}
+
+        <StateLinks country="uk" heading="England, Scotland, Wales and Northern Ireland" />
 
         <h2 className="mt-10 text-xl font-semibold text-slate-100"><TR k="Questions" /></h2>
         <dl className="mt-3 space-y-4">
