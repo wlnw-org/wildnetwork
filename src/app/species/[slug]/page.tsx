@@ -15,7 +15,7 @@ import { ALERTS_ENABLED } from "@/lib/alerts";
 import { getSpeciesMedia } from "@/lib/media";
 import { LocalDate, LocalName, T } from "@/components/T";
 import { getNames } from "@/lib/names";
-import { REGION } from "@/lib/methods";
+import { MIN_EFFORT_WEEK, REGION, SMALL_CLASS } from "@/lib/methods";
 import { regionSlug } from "@/lib/regions";
 import { INDEXED_GROUPS, SITE, speciesSlug } from "@/lib/site";
 import { yearRound } from "@/lib/yearRound";
@@ -29,6 +29,7 @@ import PLACES from "@/data/places.json";
 import { citiesFor } from "@/components/CityBirds";
 import { ukArrival, ukSeason } from "@/lib/ukSeasons";
 import { isSensitiveTaxon } from "@/lib/sensitiveTaxa";
+import { MIGRATES, migrationAnswer, migrationText, type MigrationAnswer } from "@/lib/migrates";
 
 // Daily: the page's numbers change with the daily recompute, and an hourly refresh made every crawler visit re-render it.
 export const revalidate = 86400;
@@ -75,8 +76,24 @@ const load = cache(async (slug: string) => {
     credits({ species: name }),
   ]);
   // Recorded all year in its main region: the search text says so instead of an "arrival" (src/lib/yearRound.ts).
-  const resident = arrivals[0] ? (await yearRound(arrivals[0].region, [name], sp.grp).catch(() => new Set<string>())).has(name) : false;
-  return { name, grp: sp.grp, resident, common: names[0]?.vernacular_name ?? null, recent: recent[0], arrivals, media, story: speciesStory(name, [], climate, span), top, genus, sameTime, contributed };
+  const allYear = await Promise.all(arrivals.map((a) => yearRound(a.region, [name], sp.grp).then((x) => x.has(name)).catch(() => false)));
+  const resident = allYear[0] ?? false;
+  // "Does it migrate?": each continent with arrival dates, judged area by area (MIGRATES in src/lib/migrates.ts).
+  const areas = arrivals.length ? await sql<{ region: string; areas: number; year_round: number; seasonal: number }[]>`
+    WITH e AS (SELECT cell_lat, cell_lon, date_trunc('month', week) AS m, SUM(detections) AS eff FROM effort_weekly
+               WHERE grp = ${sp.grp} AND week >= CURRENT_DATE - 364 GROUP BY 1, 2, 3 HAVING SUM(detections) >= ${sp.grp === "avian" ? MIN_EFFORT_WEEK : SMALL_CLASS.MIN_EFFORT_WEEK}),
+         s AS (SELECT cell_lat, cell_lon, date_trunc('month', week) AS m, SUM(count) AS n FROM species_weekly
+               WHERE scientific_name = ${name} AND week >= CURRENT_DATE - 364 GROUP BY 1, 2, 3),
+         c AS (SELECT cell_lat, cell_lon, COUNT(*) AS watched, SUM(COALESCE(s.n, 0)) AS total,
+                      COUNT(*) FILTER (WHERE s.n >= 2 AND s.n >= ${MIGRATES.PRESENT_SHARE}::float8 * e.eff) AS present
+               FROM e LEFT JOIN s USING (cell_lat, cell_lon, m) GROUP BY 1, 2)
+    SELECT ${REGION} AS region, COUNT(*)::int AS areas, COUNT(*) FILTER (WHERE present >= ${MIGRATES.YEAR_ROUND_MONTHS}::float8 * watched)::int AS year_round,
+           COUNT(*) FILTER (WHERE present >= 2 AND present <= ${MIGRATES.SEASONAL_MONTHS}::float8 * watched)::int AS seasonal
+    FROM c WHERE watched >= ${MIGRATES.MIN_MONTHS} AND total >= ${MIGRATES.CELL_RECORDS} GROUP BY 1`.catch((e) => { console.error("migrates", e); return []; }) : [];
+  const migration = migrationAnswer({ grp: sp.grp,
+    regions: arrivals.map((a, i) => { const r = areas.find((x) => x.region === a.region); return { region: a.region, areas: r?.areas ?? 0, yearRound: r?.year_round ?? 0, seasonal: r?.seasonal ?? 0, allYearInContinent: allYear[i] }; }),
+    uk: ukSeason(name)?.status ?? null, india: indiaSeason(name)?.status ?? null });
+  return { name, grp: sp.grp, resident, migration, common: names[0]?.vernacular_name ?? null, recent: recent[0], arrivals, media, story: speciesStory(name, [], climate, span), top, genus, sameTime, contributed };
 });
 
 const MIGRANT_GROUPS = new Set(["avian", "bat"]);
@@ -150,6 +167,7 @@ export default async function SpeciesPage({ params }: { params: Promise<{ slug: 
         { "@type": "ListItem", position: 2, name: "Species", item: `${SITE}/species` },
         { "@type": "ListItem", position: 3, name: title, item: url },
       ] },
+      ...(d.migration ? [{ "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: `Does the ${title} migrate?`, acceptedAnswer: { "@type": "Answer", text: migrationText(d.migration) } }] }] : []),
     ],
   };
   return (
@@ -172,6 +190,8 @@ export default async function SpeciesPage({ params }: { params: Promise<{ slug: 
             {(d.media.attribution || d.media.license) && <figcaption className="mt-1 text-xs text-slate-400">Image: {[d.media.attribution, d.media.license, d.media.source && !(d.media.attribution ?? "").toLowerCase().includes(d.media.source.toLowerCase()) ? d.media.source : null].filter(Boolean).join(", ")}</figcaption>}
           </figure>
         )}
+
+        {d.migration && <Migrates a={d.migration} title={title} nm={nm} />}
 
         <h2 className="mt-8 text-xl font-semibold text-slate-100"><T k="Where is the {name} now?" v={{ name: title }} names={nm} /></h2>
         <p className="mt-2">
@@ -310,4 +330,28 @@ function RelatedList({ items, names }: { items: Related[]; names: Record<string,
 
 function isWikipedia(url: string) {
   try { return /(^|\.)wikipedia\.org$/.test(new URL(url).hostname); } catch { return false; }
+}
+
+/** "Does the X migrate?", answered from our own data (src/lib/migrates.ts). Region names are separate keys so they translate. */
+function Migrates({ a, title, nm }: { a: MigrationAnswer; title: string; nm: Record<string, string> }) {
+  const regions = (xs: string[]) => xs.map((r, i) => <span key={r}>{i === 0 ? " " : i === xs.length - 1 ? <> <T k="and" /> </> : ", "}<T k={r} /></span>);
+  return (
+    <>
+      <h2 className="mt-8 text-xl font-semibold text-slate-100"><T k="Does the {name} migrate?" v={{ name: title }} names={nm} /></h2>
+      <p className="mt-2">
+        {a.kind === "no" ? (
+          <><T k="Not where we can measure it. It is recorded all year in" />{regions(a.resident)}. <T k="Short or partial movements can still happen." /></>
+        ) : (
+          <>
+            {a.kind === "yes" ? <T k="Yes, it migrates." /> : <T k="Partly." />}
+            {a.migrant.length > 0 && <> <T k="It arrives each year after weeks away in" />{regions(a.migrant)}.</>}
+            {a.kind === "partly" && <> <T k="It is recorded all year in" />{regions(a.resident)}. <T k="In many species some populations migrate and others stay." /></>}
+            {a.uk && <> <T k={a.uk === "summer" ? "In the UK it is a summer visitor." : "In the UK it is a winter visitor."} /></>}
+            {a.india && <> <T k={a.india === "winter" ? "In India it is a winter visitor." : a.india === "summer" ? "In India it is a summer visitor." : "It passes through India on migration."} /></>}
+          </>
+        )}
+      </p>
+      <p className="mt-1 text-sm text-slate-400"><T k="From when it is recorded in our data, not from a field guide." /> <Link href="/methods#migrates" className="text-cyan-400 hover:underline"><T k="How this is measured" /></Link></p>
+    </>
+  );
 }

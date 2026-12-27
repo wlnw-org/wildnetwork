@@ -362,6 +362,8 @@ const site: Guide[] = [
       { p: "A species reaches the south of a region before the north, so a region shows a first and a last arrival. Each species page also gives the likely spread of its date in each area. Dates come from last year's records, so this year can differ by a week or two." },
       { h: "Why a bird that stays all year may have an arrival date" },
       { p: "The records only show when a bird is heard or seen. Birds recorded in every season are listed apart under Here all year on each region page, so they do not show as arriving. A few residents that go quiet in winter can still slip through, so treat a date for a resident bird as the week it became easy to hear." },
+      { h: "Does it migrate?" },
+      { p: "Bird and bat pages answer Does it migrate? from our own records: Yes when it turns up after weeks away and is not around all year anywhere we can measure, Partly when some areas have it all year and others only in season, and Not where we can measure it when it is around all year. Places with too few records are left out. [How this is measured](/methods#migrates)." },
       { h: "Get told when one arrives" },
       { p: "Open a species page and use Get an email when it arrives near you. You get one email when it turns up in your area after weeks away, at most once every two months. See [Species alerts](/alerts)." },
     ],
