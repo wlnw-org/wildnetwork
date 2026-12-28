@@ -8,6 +8,7 @@ import { REGION } from "@/lib/methods";
 import { compass, radarNight, type RadarNight } from "@/lib/radar";
 import { SITE, speciesSlug } from "@/lib/site";
 import { trackIndex } from "@/lib/tracks";
+import { commonNames } from "@/lib/commonName";
 import { yearRound } from "@/lib/yearRound";
 
 // The radar import runs once a day (Europe 05:00, US 06:00 UTC); an hourly refresh is plenty.
@@ -68,15 +69,17 @@ async function arrivingNow() {
   return out.sort((a, b) => b.birds.length - a.birds.length);
 }
 
-/** Species with GPS tracks, most animals first, with an English name where the records have one. */
+/** Pets and farm animals carry GPS tags too (cat and cattle studies), but their tracks are not journeys. */
+const DOMESTIC = new Set(["Felis catus", "Canis familiaris", "Canis lupus familiaris", "Bos taurus", "Bos indicus", "Ovis aries",
+  "Capra hircus", "Equus caballus", "Sus domesticus", "Gallus gallus domesticus", "Anser anser domesticus"]);
+
+/** Species with GPS tracks, most animals first, with the site's usual English name (commonNames). */
 async function trackedSpecies() {
   const idx = await trackIndex();
-  const names = Object.keys(idx);
+  const names = Object.keys(idx).filter((n) => !DOMESTIC.has(n));
   if (!names.length) return [];
-  const vern = await sql<{ scientific_name: string; v: string | null }[]>`
-    SELECT scientific_name, MAX(vernacular_name) AS v FROM species_weekly WHERE week >= CURRENT_DATE - 120 AND scientific_name = ANY(${names}) GROUP BY 1`.catch(() => []);
-  const v = new Map(vern.map((r) => [r.scientific_name, r.v]));
-  return names.map((n) => ({ name: n, common: v.get(n) ?? null, animals: idx[n].animals })).sort((a, b) => b.animals - a.animals);
+  const v = await commonNames(names).catch(() => ({} as Record<string, string>));
+  return names.map((n) => ({ name: n, common: v[n] ?? null, animals: idx[n].animals })).sort((a, b) => b.animals - a.animals);
 }
 
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : 0; };
