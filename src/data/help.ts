@@ -3,7 +3,7 @@
 
 /** Studio version the Studio guides were last checked against. .github/workflows/help-check.yml opens an issue when a newer
  * Studio release is out; update the guides, then raise this. */
-export const HELP_CHECKED_STUDIO = "0.1.29";
+export const HELP_CHECKED_STUDIO = "0.1.30";
 
 export type Block =
   | { p: string }
@@ -211,7 +211,7 @@ const studio: Guide[] = [
         "Under Import results from another tool choose Import a results file, or Import a folder of results.",
         "Studio reports how many rows matched a recording. Rows are matched by path or file name (BirdNET-Pi and BirdNET-Go by date and time).",
       ] },
-      { p: "Read: BirdNET-Analyzer CSV and Raven selection tables, BirdNET-Pi and BirdNET-Go exports, and Kaleidoscope id.csv. Kaleidoscope manual IDs count as review answers. Importing again adds nothing twice." },
+      { p: "Read: BirdNET-Analyzer CSV and Raven selection tables (including results from your own custom classifiers, even for species no model knows), BirdNET-Pi and BirdNET-Go exports, Raven Pro selection tables you made by hand, and Kaleidoscope id.csv. Kaleidoscope manual IDs and Raven Pro selections you made by hand count as review answers. Importing again adds nothing twice." },
     ],
   },
   {
