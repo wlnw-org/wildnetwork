@@ -12,6 +12,7 @@ import { UK_SPECIES } from "@/lib/ukSeasons";
 import { REGIONS } from "@/lib/regions";
 import { HELP } from "@/data/help";
 import { INDEXED_GROUPS, SITE, speciesSlug } from "@/lib/site";
+import { VIDEOS, thumb } from "@/lib/videos";
 
 export const revalidate = 3600;
 
@@ -85,5 +86,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Lost species by country (src/app/lost-species/in/[country]).
   const lost = countryCounts(await lostSpeciesPublic().catch(() => [])).filter(([, n]) => n >= MIN_COUNTRY_PAGE)
     .map(([c]) => ({ url: `${SITE}/lost-species/in/${countrySlug(c)}`, changeFrequency: "monthly" as const, priority: 0.6 }));
-  return [...pages, ...lost, ...campuses.map((c) => ({ url: `${SITE}/campus/${c.slug}`, changeFrequency: "weekly" as const, priority: 0.6 })), ...dawn.map((d) => ({ url: `${SITE}/campus/dawn-chorus/${d.day}`, changeFrequency: "yearly" as const, priority: 0.4 })), ...datasets.map((d) => ({ url: `${SITE}/datasets/${d.id}`, changeFrequency: "weekly" as const, priority: 0.5 })), ...[...seen].map(([name, lm]) => ({ url: `${SITE}/species/${speciesSlug(name)}`, ...(lm ? { lastModified: lm } : {}), changeFrequency: "weekly" as const, priority: 0.6 }))];
+  // Video watch pages with video sitemap tags (src/lib/videos.ts).
+  const videos = [{ url: `${SITE}/videos`, changeFrequency: "monthly" as const, priority: 0.7 }, ...VIDEOS.map((v) => ({
+    url: `${SITE}/videos/${v.slug}`, changeFrequency: "monthly" as const, priority: 0.7,
+    videos: [{ title: v.title, description: v.summary, thumbnail_loc: thumb(v.id), player_loc: `https://www.youtube.com/embed/${v.id}`, duration: v.seconds, publication_date: v.uploaded, family_friendly: "yes" as const }],
+  }))];
+  return [...pages, ...videos, ...lost, ...campuses.map((c) => ({ url: `${SITE}/campus/${c.slug}`, changeFrequency: "weekly" as const, priority: 0.6 })), ...dawn.map((d) => ({ url: `${SITE}/campus/dawn-chorus/${d.day}`, changeFrequency: "yearly" as const, priority: 0.4 })), ...datasets.map((d) => ({ url: `${SITE}/datasets/${d.id}`, changeFrequency: "weekly" as const, priority: 0.5 })), ...[...seen].map(([name, lm]) => ({ url: `${SITE}/species/${speciesSlug(name)}`, ...(lm ? { lastModified: lm } : {}), changeFrequency: "weekly" as const, priority: 0.6 }))];
 }

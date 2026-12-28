@@ -22,6 +22,7 @@ export const NAV: { label: string; links: { label: string; href: string; footer?
     { label: "Campus Chorus", href: "/campus" },
     { label: "BirdEcho phone app", href: "/birdecho" },
     { label: "Stations", href: "/stations" },
+    { label: "Video guides", href: "/videos" },
     { label: "Upload a dataset", href: "/datasets/new", footer: true },
   ] },
   { label: "For researchers", links: [

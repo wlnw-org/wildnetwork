@@ -1,0 +1,814 @@
+[
+ {
+  "id": "EWrCntBzz5w",
+  "slug": "wildlife-network-in-2-minutes",
+  "title": "Wildlife Network in 2 minutes: a free live bird map and tools",
+  "summary": "A quick tour of everything in Wildlife Network, all free: the live map of birds and other wildlife, Studio for your recordings and camera trap photos, Base for building your own listening station with a Raspberry Pi, BirdEcho for your station on your phone, Campus Chorus for schools, colleges and institutes, and open data for everyone.",
+  "group": "Getting started",
+  "help": "/help",
+  "seconds": 117,
+  "uploaded": "2026-12-26T13:46:19-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "The live map"
+   ],
+   [
+    26,
+    "Studio, on your computer"
+   ],
+   [
+    48,
+    "Base, a station you build"
+   ],
+   [
+    70,
+    "BirdEcho, on your phone"
+   ],
+   [
+    89,
+    "Campus Chorus"
+   ],
+   [
+    97,
+    "Open for everyone"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "The live map",
+    "p": "Wildlife Network is a free, live map of the birds and other animals that listening stations and people are recording around the world. Light blue dots were heard by a recorder, orange ones were seen by people. Pick any species to see where it is now, and when it usually arrives near you."
+   },
+   {
+    "h": "Studio, on your computer",
+    "p": "Got recordings or camera trap photos? Wildlife Network Studio is a free app for Mac, Windows and Linux. Add a folder, let the models find the species on your own computer, then check the results and answer yes or no. Export them, or share them with GBIF and the map. There are step by step videos for each part."
+   },
+   {
+    "h": "Base, a station you build",
+    "p": "Want to listen all the time? Wildlife Network Base turns a Raspberry Pi and a USB microphone into a listening station. Write the free image to a memory card, power it on, and set it up from your phone. It recognises birds on the device and sends only the species and the time. Human voices are never stored."
+   },
+   {
+    "h": "BirdEcho, on your phone",
+    "p": "BirdEcho is the free phone app for your station, on Android and iPhone. See every detection as it happens, get alerts for your favourite species, and check your Base's health. It works with Wildlife Network Base, BirdNET-Pi, BirdNET-Go and BirdWeather stations."
+   },
+   {
+    "h": "Campus Chorus",
+    "p": "Schools, colleges and institutes can put a station on their grounds, and get their own campus page with Campus Chorus."
+   },
+   {
+    "h": "Open for everyone",
+    "p": "Not sure where to start? Contribute data walks you through every way to take part. And the data comes back out, free and open, for anyone to download, study and cite."
+   },
+   {
+    "h": "",
+    "p": "That's Wildlife Network. Everything is free, at wlnw.org."
+   }
+  ]
+ },
+ {
+  "id": "vkVJQbgUHQU",
+  "slug": "which-birds-are-near-me",
+  "title": "Which birds are near me? Live bird map and migration arrival dates",
+  "summary": "Which birds are around you right now, and when do the migrants arrive? This short guide shows how to use Wildlife Network, a free website with a live map of the birds and other wildlife that sound recorders and people are finding around the world. No sign-up needed.",
+  "group": "Website",
+  "help": "/help/site/map",
+  "seconds": 118,
+  "uploaded": "2026-11-23T01:31:53-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "Read the live map"
+   ],
+   [
+    42,
+    "Search your town"
+   ],
+   [
+    61,
+    "Open a species page and get an email when it arrives"
+   ],
+   [
+    86,
+    "Follow your patch and play the daily bird sound"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "The live map",
+    "p": "Wildlife Network is a free map of the birds and other animals that recorders and people are finding, right now, all over the world. Each dot is a recent detection. Light blue was heard by a sound recorder, orange was seen by people. The lists on the left show what is arriving and what is most heard near you. To see only birds, choose Birds at the top. Choose any species to see where it has been recorded, and when it usually arrives. Scroll down for its picture, a short description, and a link to its own page."
+   },
+   {
+    "h": "Search your town",
+    "p": "To see what lives near a place, type a town or city in the search box at the top. Pick it from the list of places. The panel shows what arrived there in the last four weeks, what is expected soon, and the birds recorded most in the area. For the full picture, open the full report for that place."
+   },
+   {
+    "h": "A species page",
+    "p": "Every species has its own page. It starts with the answer most people want: when it arrives. You can see where it is now, and open it on the live map. Want to know when it reaches you? Open Get an email when it arrives near you, add your email and your town, and we'll send one email when it turns up. Further down, you'll find when it arrives in each part of the world."
+   },
+   {
+    "h": "Make it yours",
+    "p": "In Your patch, follow your town, or a place you love. You'll see every bird recorded around it this year. Tick the ones you saw or heard yourself, and watch your own list grow. It stays in your browser, with no sign up. And every day there's a new bird sound to guess. Listen, pick the bird from four names, and keep your run of days going."
+   },
+   {
+    "h": "",
+    "p": "That's how to find the birds around you. You'll find step by step guides at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "_AW9uWrQNxA",
+  "slug": "daily-bird-sound-quiz",
+  "title": "Daily bird sound quiz, your local patch and guessing the arrivals",
+  "summary": "Three free ways to play along with the birds near you on Wildlife Network: guess the daily bird sound, follow a place through the year and tick off the birds you see or hear, and guess when the migrants will come back. No sign-up needed, and your results stay in your browser.",
+  "group": "Website",
+  "help": "/help/site/patch",
+  "seconds": 106,
+  "uploaded": "2026-11-23T01:51:52-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "Play the daily bird sound"
+   ],
+   [
+    42,
+    "Follow your patch"
+   ],
+   [
+    70,
+    "Guess when the migrants arrive"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "Daily bird sound",
+    "p": "Every day, Wildlife Network picks one bird sound from your part of the world: a bird that people are recording a lot right now. It starts with your part of the world. The buttons at the top switch to another one, and each has its own sound. Press play and listen, as often as you like. Then pick the bird from four names. The right answer turns green, and you can see a picture of the sound, open the species, or share your result. Your score and your run of days are kept in your browser. A new sound comes every day at midnight, UTC."
+   },
+   {
+    "h": "Your patch",
+    "p": "Your patch lets you follow a place through the year. Type a town and pick it from the list. You'll see every bird recorded around it this year, newest first, from recording stations, observers and research data. Tick the birds you saw or heard yourself. Still to find shows the ones you haven't ticked yet, and Mine shows your own list. You can follow up to five places. Your places and ticks stay in your browser, with no sign up."
+   },
+   {
+    "h": "Guess the arrival",
+    "p": "Swallows, swifts and warblers come back at about the same time every year, but never quite the same day. Guess when they'll reach you. Choose your place. The list shows the migrants due there in the coming months, with the date they arrived last year. Pick a date, and choose Guess. When the birds come back, the page tells you how many days off you were. Within a week is spot on."
+   },
+   {
+    "h": "",
+    "p": "Have fun, and come back tomorrow for a new sound. You'll find step by step guides at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "muoKKUGZSOM",
+  "slug": "bird-checklists-reports-open-data",
+  "title": "Bird checklists for any area, site reports and open wildlife data",
+  "summary": "How to see what changed at a place, make a printable species checklist for a district or protected area, download open data with a DOI, and get started with research using Wildlife Network. All free.",
+  "group": "Website",
+  "help": "/help/site/reports",
+  "seconds": 82,
+  "uploaded": "2026-12-26T13:48:11-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "What changed at a place"
+   ],
+   [
+    27,
+    "Your district or reserve"
+   ],
+   [
+    39,
+    "Open data"
+   ],
+   [
+    55,
+    "For researchers"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "What changed at a place",
+    "p": "A site report shows what the listening stations around a place recorded, week by week. Pick a place, a radius and dates. You'll see the stations listening there, and a chart of detections. Every species is listed with how often it was heard, and you can compare two periods, like before and after a restoration."
+   },
+   {
+    "h": "Your district or reserve",
+    "p": "For a district, a protected area, or your own boundary, make an area report. It prints as a checklist, with a citation, and downloads for spreadsheets and maps."
+   },
+   {
+    "h": "Open data",
+    "p": "Open data has every release, with a DOI, so you can cite exactly what you used. Each release explains what is in it, and what is left out. For the newest figures, use the open API, with examples in Python and R."
+   },
+   {
+    "h": "For researchers",
+    "p": "Research with Wildlife Network gathers everything for scientists and students. Copy a starter snippet, or open the notebook, and you'll have arrival dates in five minutes. Set up a study area to follow a region each week, and review arrival dates with other experts."
+   },
+   {
+    "h": "",
+    "p": "That's reports and open data. Find more guides at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "PA4mQCGVae8",
+  "slug": "campus-bird-listening-station",
+  "title": "Campus Chorus: a bird listening station for schools and colleges",
+  "summary": "Campus Chorus helps schools, colleges and institutes put a Wildlife Network Base on their grounds and share every species their campus hears. Each campus gets its own public page, levels to reach, a weekly card to share, a live widget for its website and a Dawn Chorus Day with every other campus. The sample campus in this video runs on a real station in Chennai.",
+  "group": "Stations",
+  "help": "/help/site/campus-chorus",
+  "seconds": 149,
+  "uploaded": "2026-12-26T10:05:13-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "What Campus Chorus is"
+   ],
+   [
+    35,
+    "The station"
+   ],
+   [
+    61,
+    "Register your campus"
+   ],
+   [
+    69,
+    "Your campus page"
+   ],
+   [
+    95,
+    "Share your week"
+   ],
+   [
+    110,
+    "On a stream or website"
+   ],
+   [
+    125,
+    "Dawn Chorus Day"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "What Campus Chorus is",
+    "p": "Campus Chorus helps schools, colleges and institutes put a bird listening station on their grounds, and share every species their campus hears. Each campus gets its own page, with a photo card for every species heard, a weekly card to share, and real science that researchers can use. As the list grows, your campus moves up three levels: Sparrow Campus at 25 species, Kingfisher at 50, and Hornbill at 100."
+   },
+   {
+    "h": "The station",
+    "p": "The station is a Wildlife Network Base: a Raspberry Pi with a USB microphone in a small box. Human voices are filtered out on the station, and never stored. Pick a build for your grounds: on a window sill, outdoors in a garden, or solar powered in a far corner. Six steps take you from registering to your first species, often on the day the station goes up."
+   },
+   {
+    "h": "Register your campus",
+    "p": "To join, fill in the form at the bottom of the page. We write back within a few days, and help you set up the station."
+   },
+   {
+    "h": "Your campus page",
+    "p": "Here's a sample campus page, made from a real station in Chennai. Live now shows the last species heard, updated every minute. New this week shows species heard on campus for the first time. The species we live with lists every bird your stations have heard, when each was first heard, and a button to hear it. There's a bird of the month, your progress to the next level, and the station doing the listening."
+   },
+   {
+    "h": "Share your week",
+    "p": "Under Share, copy a ready made post, or download this week's card. The card shows how many species your campus heard this week, the top three, and how close you are to the next level. Ready for the notice board, or WhatsApp."
+   },
+   {
+    "h": "On a stream or website",
+    "p": "To show your station live, copy the overlay link into OBS, or paste the widget code into your school website. The widget shows the last five species heard and the total so far, and refreshes every minute."
+   },
+   {
+    "h": "Dawn Chorus Day",
+    "p": "On Dawn Chorus Day, every campus listens to the dawn chorus on the same morning. Students listen outside from half past five, and every campus's detections appear in one live feed, with a leaderboard."
+   },
+   {
+    "h": "",
+    "p": "That's Campus Chorus. Register your campus at wlnw.org/campus."
+   }
+  ]
+ },
+ {
+  "id": "XYzXWtM7KK4",
+  "slug": "build-raspberry-pi-bird-station",
+  "title": "Build a Raspberry Pi bird listening station that names the birds it hears",
+  "summary": "A Wildlife Network Base is a listening station you build yourself from a Raspberry Pi and a USB microphone. It hears the birds around it, names them on the spot with BirdNET-Go, and adds them to the free live map at wlnw.org. This short guide shows the whole setup, from downloading the software to checking your station from anywhere. Updated for Base 0.5.0 (December 2026): twelve character setup codes and signing in with ORCID on My stations.",
+  "group": "Stations",
+  "help": "/help/site/base",
+  "seconds": 141,
+  "uploaded": "2026-12-26T09:26:54-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "What you need"
+   ],
+   [
+    36,
+    "Get the software"
+   ],
+   [
+    54,
+    "Set it up from your phone"
+   ],
+   [
+    98,
+    "Watch it listen"
+   ],
+   [
+    110,
+    "Check it from anywhere"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "What you need",
+    "p": "A Wildlife Network Base is a listening station you build yourself. It hears the birds around it, names them on the spot, and adds them to the live map. You need a Raspberry Pi 4 or 5 with its power supply, a memory card of 32 gigabytes or more, and a USB microphone. For outdoors, add a weatherproof box, and 4G or Wi-Fi in reach. The steps are all in the guide on the website. Here's how they go."
+   },
+   {
+    "h": "Get the software",
+    "p": "Download the newest Base image from the releases page, linked from the guide. Write it to the memory card with Raspberry Pi Imager: choose Use custom, and pick the file you downloaded. Put the card in the Pi and switch it on. The first start takes about two minutes."
+   },
+   {
+    "h": "Set it up from your phone",
+    "p": "On your phone, join the Base's own Wi-Fi, named Wildlife Network and four letters. The password is on its label. Then open the BirdEcho app, or open 10.42.0.1 in your browser, and open Setup. Type the setup code from the label, twelve letters and numbers, and give your station a name. Tap Use this phone's location. It's rounded to about a kilometre before anything leaves the Base. Tell it how to reach the internet: your Wi-Fi, a 4G SIM, or neither, if a phone will carry its detections out. While you try it out at home, tick Test station, so its detections stay off the public map. Then choose Save."
+   },
+   {
+    "h": "Watch it listen",
+    "p": "The Base's page shows its health, how many detections are waiting to be sent, and every bird it heard in the last day. Tap play on any detection to hear the clip it recorded."
+   },
+   {
+    "h": "Check it from anywhere",
+    "p": "Once it's online, open My stations on wlnw.org, from any browser. Add your station once with its device key, or sign in with ORCID to see it from any browser. Then check its health, turn test mode off when it's in its real place, and see its milestones grow."
+   },
+   {
+    "h": "",
+    "p": "That's your own station, listening for the birds around you. You'll find step by step guides at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "qYWjUrJg02M",
+  "slug": "birdecho-bird-station-app",
+  "title": "BirdEcho: a free bird station app for Android and iPhone",
+  "summary": "BirdEcho is the free phone app for your listening station, on Android and iPhone. This guide uses a real Wildlife Network Base at home.",
+  "group": "Stations",
+  "help": "/help/site/birdecho",
+  "seconds": 107,
+  "uploaded": "2026-12-27T06:02:04-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "Your station's feed"
+   ],
+   [
+    34,
+    "Species and favourites"
+   ],
+   [
+    58,
+    "Your station's health"
+   ],
+   [
+    77,
+    "Add a station"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "Your station's feed",
+    "p": "BirdEcho is the free phone app for your listening station, on Android and iPhone. This is a real Wildlife Network Base at home. The feed shows today's detections and every bird the station heard, newest first, with how sure the model was. Tap a detection to see the species, the time, and which station heard it. Tap Play recording to hear the clip the station saved, or share the sighting."
+   },
+   {
+    "h": "Species and favourites",
+    "p": "Species lists every bird your station has heard, and how many times. Open one for its picture and its recent sightings. Tap the star to keep it in Favorites. Mark as rare sends you a notification the first time it turns up each day. Favorites keeps the birds you care about in one place. Stats shows the last fourteen days, and your top species."
+   },
+   {
+    "h": "Your station's health",
+    "p": "Settings lists every station you've added. Tap Health to see how a Base is doing: its microphone, temperature, Wi-Fi signal and free storage. Near the Base, BirdEcho can also read it straight over its own Wi-Fi or Bluetooth, and collect detections when it has no internet."
+   },
+   {
+    "h": "Add a station",
+    "p": "To add a station, tap Add a device. BirdEcho works with a Wildlife Network Base, BirdWeather stations, BirdNET-Pi, BirdNET-Go, and devices you build yourself. No station yet? Pick Nothing yet to look around with sample data, and see what's arriving near you."
+   },
+   {
+    "h": "",
+    "p": "That's BirdEcho. It's free on Google Play and the App Store. You'll find the guide at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "vDXEllkJIJM",
+  "slug": "identify-birds-in-recordings",
+  "title": "How to identify the birds in your audio recordings, free",
+  "summary": "Got a folder of recordings from your garden, a park or a field trip? This short guide shows how to find out which birds and animals are in them, with Wildlife Network Studio, a free app for Mac, Windows and Linux. No special skills needed.",
+  "group": "Studio",
+  "help": "/help/studio/first-project",
+  "seconds": 189,
+  "uploaded": "2026-11-09T21:57:43-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "Start a project"
+   ],
+   [
+    25,
+    "Add your recordings"
+   ],
+   [
+    40,
+    "Say where the recorder was"
+   ],
+   [
+    58,
+    "Find the species"
+   ],
+   [
+    75,
+    "Check what Studio found"
+   ],
+   [
+    102,
+    "Save your results"
+   ],
+   [
+    127,
+    "Share your results on the Wildlife Network map"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "Start a project",
+    "p": "Wildlife Network Studio is a free app for Mac, Windows and Linux. It listens to your recordings, and tells you which birds and animals are in them. It all happens on your own computer, so your recordings stay with you. To begin, click New project, and give your project a name."
+   },
+   {
+    "h": "Add your recordings",
+    "p": "Next, add your recordings. Click Add a folder or drive. Then choose the folder where your recordings are. For example, the memory card from your recorder. Studio also looks inside any folders within it."
+   },
+   {
+    "h": "Say where the recorder was",
+    "p": "Studio lists the recorders it found. Type where the recorder was, as latitude and longitude. Or click Map, and point to the spot. Give it a name, like Back garden. The place helps Studio know which species live there. Click Save, and then Next."
+   },
+   {
+    "h": "Find the species",
+    "p": "Next, find the species. You don't need to change any settings. The recommended choice works for most people. Just click Start. Studio listens to every recording, and picks out the calls it knows. Here, four minutes of sound took only a few seconds."
+   },
+   {
+    "h": "Check what it found",
+    "p": "Now check what Studio found. Click a species on the left. Then press Play, to hear a clip. Is it the right bird? Click Yes, No, or Not sure. Studio shows its surest guesses first. After you answer eight clips, Studio learns how sure it needs to be for that species. So the results you keep are right at least nine times out of ten."
+   },
+   {
+    "h": "Save your results",
+    "p": "When you're done, save your results. Add a title, the names of the people to credit, and a licence that says how others may use your data. Then pick a format. Most people choose CSV, which opens in Excel or Google Sheets. Scientists can use the other formats. For example, for gee biff, the global database of where species are found."
+   },
+   {
+    "h": "Share on the map",
+    "p": "To share your results on the Wildlife Network map, go to wlnw.org/datasets, and create a dataset. You sign in with ORCID, a free ID used by researchers. Describe your data, and who to credit. Then create an upload key. It works like a password, that lets Studio send your results. Back in Studio, copy in the dataset id and the upload key, and click Send and submit. It is safe to send again later. Nothing is counted twice. A person checks your first datasets before they go live. After that, your records appear on the map when you click twelve months, and on each species page, with credit to you. Want your sightings on the live map as they happen? You can set up a listening station. The Contribute page on our website shows you how."
+   },
+   {
+    "h": "",
+    "p": "That's it. You've made your first project. Download Studio for free at wlnw.org/studio."
+   }
+  ]
+ },
+ {
+  "id": "X0Szo4Y_jpE",
+  "slug": "check-bird-sound-ids",
+  "title": "Check bird sound IDs and teach Studio your local species",
+  "summary": "Check what Studio found and teach it the sounds in your recordings.",
+  "group": "Studio",
+  "help": "/help/studio/review",
+  "seconds": 106,
+  "uploaded": "2026-12-27T03:23:34-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    11,
+    "A goal for each species"
+   ],
+   [
+    29,
+    "Answer a few clips"
+   ],
+   [
+    62,
+    "Find more like this"
+   ],
+   [
+    80,
+    "Teach Studio"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "A goal for each species",
+    "p": "In this guide, you'll check what Studio found, and teach it your sounds. Open Review. At the top, Your reviewing shows how many answers you've given, and how many species have their own threshold. Each species has a goal. Here, 3 of 8 checked. After eight yes or no answers, it gets its own threshold. Not sure doesn't count."
+   },
+   {
+    "h": "Answer a few clips",
+    "p": "Pick a species. Here, the Eurasian Blackbird. Listen to the clip. If it's right, click Yes. If not, click No. Studio picks clips from sure to doubtful, so a few answers tell it a lot. The goal counts up as you go. On the eighth answer, Studio tells you: it now keeps twenty detections, estimated ninety one percent right. Your reviewing shows what your answers changed: detections left out that were likely wrong, and ones now kept."
+   },
+   {
+    "h": "Find more like this",
+    "p": "Want more of one sound? Open a clip. Here, a Common Cuckoo. Open Name this sound, and click Find more like this. Studio searches all your recordings, and shows the most similar moments. Listen to each one. Mark the cuckoos, and click Not it for the rest."
+   },
+   {
+    "h": "Teach Studio",
+    "p": "Then click Train, at the top of the list. Studio learns from every clip you've checked, and looks for those species in all your recordings. What it finds appears in the list as WN Classifier. Check those clips, just like any others."
+   },
+   {
+    "h": "",
+    "p": "That's it. Studio now knows your sounds a little better. You'll find more guides at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "4oAlzlFbEHM",
+  "slug": "identify-animals-camera-trap-photos",
+  "title": "How to identify the animals in camera trap photos, free and offline",
+  "summary": "Got a memory card full of camera trap photos? This short guide shows how to find out which animals are in them, with Wildlife Network Studio, a free app for Mac, Windows and Linux. No special skills needed.",
+  "group": "Studio",
+  "help": "/help/studio/camera-traps",
+  "seconds": 103,
+  "uploaded": "2026-11-10T07:12:15-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "Add your photos"
+   ],
+   [
+    25,
+    "Say where each camera was"
+   ],
+   [
+    40,
+    "Find the animals"
+   ],
+   [
+    55,
+    "Check the photos"
+   ],
+   [
+    81,
+    "Save your results"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "Add your photos",
+    "p": "Studio can also find the animals in your camera trap photos. Start a new project. Then click Add a folder or drive, and choose the folder from your camera's memory card. Each folder becomes one camera. Studio reads the date and time from every photo."
+   },
+   {
+    "h": "Say where each camera was",
+    "p": "For each camera, type where it was. Or click Map, and point to the spot. Then add the country, as three letters. For Italy, that's ITA. The country helps Studio rule out animals that don't live there. Then click Save."
+   },
+   {
+    "h": "Find the animals",
+    "p": "Open Find species, and click Start. Two models look at every photo. The first finds the animals, people and vehicles. The second names each animal. It all runs on your own computer, so your photos stay with you."
+   },
+   {
+    "h": "Check the photos",
+    "p": "Open Images. The animals are listed on the left, and the photos on the right. Pick an animal, like the badger. A box shows where it is in each photo. If the box is right, click Yes. If not, click No. Sometimes it can only tell it's a bird. The other suggestions can help you decide. Photos with people in them always stay on your computer. They are never exported or shared."
+   },
+   {
+    "h": "Save your results",
+    "p": "When you're done, open Export and publish. Choose Camtrap DP. It's the standard format for camera trap data, used by gee biff and Agouti."
+   },
+   {
+    "h": "",
+    "p": "That's it. Your camera trap photos, checked and ready to share. You'll find more guides at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "wuRCvu1pO60",
+  "slug": "find-animals-camera-trap-videos",
+  "title": "How to find the animals in camera trap videos, free",
+  "summary": "Camera traps that film video work just like photo cameras in Wildlife Network Studio.",
+  "group": "Studio",
+  "help": "/help/studio/camera-traps",
+  "seconds": 110,
+  "uploaded": "2026-12-27T03:26:53-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "Add your videos"
+   ],
+   [
+    31,
+    "Find animals in videos"
+   ],
+   [
+    57,
+    "Check each sighting"
+   ],
+   [
+    85,
+    "Check the soundtrack"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "Add your videos",
+    "p": "Camera traps that film video work just like photo cameras. Add the card or folder on the Recordings screen. Studio reads MP4, MOV and AVI files, and notices which videos have sound. Give the new camera its place, time zone and country, then press Save. The country lets SpeciesNet rule out animals that don't live there."
+   },
+   {
+    "h": "Find animals in videos",
+    "p": "On Find species, two settings are just for videos. How many frames a second Studio reads, and how long each clip can be. Studio follows each animal from frame to frame, keeps its sharpest frame, and cuts a short clip around it. Press Start. The pictures go through MegaDetector and SpeciesNet, and the soundtrack goes through the bird models. Everything runs on your computer."
+   },
+   {
+    "h": "Check each sighting",
+    "p": "Each video sighting shows up on the Images screen, next to your photos, marked with the part of the video it came from. Pick a species to check it. Here SpeciesNet found a European roe deer in the first video. Enlarge it to see the sharpest frame, with the animal's box drawn on it. The short clip plays below. Answer yes, no or not sure, just like a photo. A sighting keeps its full time in view in every export."
+   },
+   {
+    "h": "Check the soundtrack",
+    "p": "Birds heard on the soundtrack appear on the Review screen, like any recording. Check them the usual way. A bird that doesn't live there, like an American Goldfinch in Italy, deserves a No."
+   },
+   {
+    "h": "",
+    "p": "That's it. Videos, photos and sounds, all checked in one place. You'll find more guides at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "sbfrETlYG44",
+  "slug": "import-birdnet-pi-birdnet-go-results",
+  "title": "Import BirdNET-Pi and BirdNET-Go results into Studio",
+  "summary": "Already run BirdNET-Pi, BirdNET-Go or BirdNET-Analyzer? This short guide shows how to bring their results into Wildlife Network Studio, a free app for Mac, Windows and Linux, check them clip by clip, and share the ones that are right. The sound is not analysed again, so it takes seconds.",
+  "group": "Studio",
+  "help": "/help/studio/import",
+  "seconds": 84,
+  "uploaded": "2026-11-10T09:03:27-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "Add the same recordings"
+   ],
+   [
+    23,
+    "Import the results"
+   ],
+   [
+    42,
+    "Check them"
+   ],
+   [
+    62,
+    "Share them"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "Add the same recordings",
+    "p": "Already use BirdNET-Pi, BirdNET-Go, or BirdNET-Analyzer? You can bring their results into Studio, and check them here. First, add the same recordings to a project, just like in Tutorial 1, and say where the recorder was."
+   },
+   {
+    "h": "Import the results",
+    "p": "Then, under Import results from another tool, click Import a folder of results. Or pick a single results file. Studio matches each result to its recording, by the file name. Here, all 79 matched. The sound isn't analysed again, so this takes seconds."
+   },
+   {
+    "h": "Check them",
+    "p": "Open Review. Each species is marked with the tool that found it. Listen to each clip, and answer: Yes, it is. No. Or Not sure. After eight answers, Studio sets a cut-off for that species, so what you keep is right at least nine times in ten."
+   },
+   {
+    "h": "Share them",
+    "p": "Then save them, just like your own results. Send them to GBIF, open them in a spreadsheet, or publish them to Wildlife Network."
+   },
+   {
+    "h": "",
+    "p": "That's it. Your BirdNET results, checked and ready to share. You'll find more guides at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "CT6yEPsOC1c",
+  "slug": "check-live-bird-station",
+  "title": "Check a live bird station from your desk, without its memory card",
+  "summary": "Running a Wildlife Network Base or BirdNET-Go station? This short guide shows how to check what it is detecting from your desk with Wildlife Network Studio, a free app for Mac, Windows and Linux: read its detections over your network, play each clip, mark it right or wrong, and refresh later to add only what is new.",
+  "group": "Studio",
+  "help": "/help/studio/live-station",
+  "seconds": 137,
+  "uploaded": "2026-11-21T00:30:41-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "Add the station"
+   ],
+   [
+    60,
+    "Check its detections"
+   ],
+   [
+    93,
+    "Keep it up to date"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "Add the station",
+    "p": "A station in the field keeps listening for months. You can check what it's finding, without walking out to swap its memory card. Your computer just needs to be on the same network as the station: the same Wi-Fi, or the Base's own Wi-Fi. On the Recordings screen, find Add a live station. Type the station's address. For a Wildlife Network Base, that's its address on your network. For BirdNET Go, add colon 8080. Pick the days to read, and choose Import detections. Studio reads the station's detections, with their clips, into your project. Nothing is sent to the station. The station appears as a recorder, marked live station. A BirdNET Go station doesn't say where it is, so type its place once. A Wildlife Network Base fills this in by itself."
+   },
+   {
+    "h": "Check its detections",
+    "p": "Open Review. The station's detections are here, grouped by species, like any other results. Pick a species, and the clip plays. The first time, Studio fetches it from the station, then keeps it with your project. So it plays later, even when the station is out of reach. Clips saved as A A C, the format a Base uses, play straight away. Mark each detection right or wrong, just like in Tutorial 2."
+   },
+   {
+    "h": "Keep it up to date",
+    "p": "Later, come back to the Recordings screen, and choose Refresh. Studio adds only the detections made since the last time. Nothing is added twice. If a Base is moved more than about a kilometre, Studio starts a new recorder for the new place, so older detections keep their old location. Studio only reads from the station. It never changes anything on it. And detections from a Base aren't published to Wildlife Network again, because the Base already shares them. Your exports still include them."
+   },
+   {
+    "h": "",
+    "p": "That's how to check a station from your desk. You'll find step by step guides at wlnw.org/help."
+   }
+  ]
+ },
+ {
+  "id": "Jt6I0BYi_pk",
+  "slug": "share-bird-recordings-gbif",
+  "title": "Share your bird detections with GBIF: export and publish",
+  "summary": "Share the detections you checked: export them for GBIF, R, Raven or Audacity, or publish them to Wildlife Network.",
+  "group": "Studio",
+  "help": "/help/studio/export",
+  "seconds": 122,
+  "uploaded": "2026-12-27T03:25:22-08:00",
+  "chapters": [
+   [
+    0,
+    "Intro"
+   ],
+   [
+    7,
+    "Describe your dataset"
+   ],
+   [
+    34,
+    "Export files"
+   ],
+   [
+    62,
+    "Publish to Wildlife Network"
+   ]
+  ],
+  "transcript": [
+   {
+    "h": "Describe your dataset",
+    "p": "When your results are checked, open Export and publish. Only the detections you accepted leave Studio. Anything you marked wrong stays behind. Fill in About this dataset: a title, and who to credit. Put each person on their own line, with their full name. Then pick a licence. If your project has BirdNET results, Studio explains BirdNET's own licence, and how to stay on the safe side."
+   },
+   {
+    "h": "Export for GBIF or your own analysis",
+    "p": "To share with gee biff, choose Darwin Core Archive. Upload it to your I P T, or send it to your national gee biff node. For R, or a spreadsheet, choose C S V. For occupancy models, choose Occupancy by day, or by week. You can set a first and last day, to leave out the half days at the start and end. Raven users get one table for each site. Audacity labels are a separate choice."
+   },
+   {
+    "h": "Publish to Wildlife Network",
+    "p": "To put your records on Wildlife Network, make a dataset at wlnw.org/datasets. You sign in with ORCID, a free researcher ID. On the dataset page, create its upload key. Paste the dataset ID and the key here, then choose Send and submit. Studio tells you how many records were added, and how many were already there. Sending again is safe: duplicates are ignored. Protected species, like sea turtles and animals that are poached, are rounded to about a hundred and ten kilometres on your computer before they're sent. Studio tells you how many. And detections from a Wildlife Network Base aren't sent twice, because the Base already shares them. They still go into your exports."
+   },
+   {
+    "h": "",
+    "p": "That's it. Your recordings, shared with the people who can use them. You'll find more guides at wlnw.org/help."
+   }
+  ]
+ }
+]

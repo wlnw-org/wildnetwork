@@ -22,6 +22,7 @@ export default function Help() {
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-100"><TR k="Help and how-to guides" /></h1>
         <p className="mt-3"><TR k="Short, step-by-step guides for the desktop app and the website. Can't find what you need? [Ask us](/feedback)." /></p>
         <div className="mt-6 max-w-2xl"><VideoGuide id="EWrCntBzz5w" caption="Video guide: [Wildlife Network in 2 minutes: the live map, Studio, Base and BirdEcho](https://youtu.be/EWrCntBzz5w). All our videos are on [YouTube](https://www.youtube.com/@wlnw-org)." /></div>
+        <p className="mt-2 text-sm"><Link href="/videos" className="text-cyan-400 hover:underline"><TR k="All video guides, with transcripts" /></Link></p>
         <HelpSearch items={items} />
         <div className="mt-10 grid gap-10 md:grid-cols-2">
           {HELP.map((s) => (
