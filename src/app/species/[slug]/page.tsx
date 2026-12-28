@@ -64,16 +64,23 @@ const load = cache(async (slug: string) => {
   ]);
   const top = arrivals[0]?.region ?? null;
   // Links to neighbouring pages: the same genus, and species arriving in the same region within about ten days.
+  // Only pages in the sitemap (indexed class, a well supported arrival). Same-time links take the nearest arrival
+  // dates, not the most widespread species, so links spread over every species page instead of the same few
+  // (2026-12-28: 1,116 of 1,453 indexable species pages linked from another species page, was 787).
+  const indexable = sql`SELECT p.scientific_name FROM phenology p JOIN species_group g USING (scientific_name)
+    WHERE g.grp IN ${sql([...INDEXED_GROUPS])} AND COALESCE(p.arrival_support, 0) >= 0.5`;
   const [genus, sameTime, contributed] = await Promise.all([
     sql<Related[]>`SELECT scientific_name, MIN(vernacular_name) AS vernacular_name FROM phenology
       WHERE split_part(scientific_name, ' ', 1) = ${name.split(" ")[0]} AND scientific_name <> ${name}
+        AND scientific_name IN (${indexable})
       GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 8`,
     top ? sql<Related[]>`
       WITH a AS (SELECT scientific_name, MIN(vernacular_name) AS vernacular_name, COUNT(*) AS n,
                         percentile_disc(0.5) WITHIN GROUP (ORDER BY arrival_week) AS w
                  FROM phenology WHERE ${REGION} = ${top} GROUP BY 1)
       SELECT a.scientific_name, a.vernacular_name FROM a, (SELECT w FROM a WHERE scientific_name = ${name}) me
-      WHERE a.scientific_name <> ${name} AND abs(a.w - me.w) <= 10 ORDER BY a.n DESC LIMIT 8` : Promise.resolve([] as Related[]),
+      WHERE a.scientific_name <> ${name} AND abs(a.w - me.w) <= 10 AND a.scientific_name IN (${indexable})
+      ORDER BY abs(a.w - me.w), a.n DESC, a.scientific_name LIMIT 8` : Promise.resolve([] as Related[]),
     credits({ species: name }),
   ]);
   // Recorded all year in its main region: the search text says so instead of an "arrival" (src/lib/yearRound.ts).
