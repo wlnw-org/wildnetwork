@@ -59,7 +59,7 @@ export default function BirdEcho() {
         </div>
 
         <h2 className="mt-10 mb-2 text-xl font-semibold text-slate-100"><TR k="Privacy" /></h2>
-        <p><TR k="No accounts, ads or analytics. BirdEcho talks to your station directly, and your settings and BirdWeather token stay on the phone. It contacts Wildlife Network only when you open its screens (your rough area, about 100 km, is used for Near you), share a station or set up a Base. Location is used only when you tap Use this phone's location for a Base, rounded to about 1 km. [Full app privacy policy]({policy})." v={{ policy: `${BIRDECHO.source}/blob/main/PRIVACY.md` }} /></p>
+        <p><TR k="No accounts, ads or analytics. BirdEcho talks to your station directly, and your settings and BirdWeather token stay on the phone. It contacts Wildlife Network only when you open its screens (your rough area, about 100 km, is used for Near you), share a station or set up a Base. Location is used only when you tap Use this phone's location for a Base, rounded to about 1 km. If you ask to be emailed when a species arrives, your email address goes to Wildlife Network, stored encrypted and deleted when you unsubscribe. [Full app privacy policy]({policy})." v={{ policy: `${BIRDECHO.source}/blob/main/PRIVACY.md` }} /></p>
 
         <p className="mt-10 text-sm text-slate-400">
           <TR k="Source code: [github.com/arunrajiah/birdecho]({source}). Problems or ideas? [Send feedback](/feedback?from=birdecho) or [open an issue]({source}/issues)." v={{ source: BIRDECHO.source }} />
