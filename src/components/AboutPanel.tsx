@@ -88,7 +88,7 @@ export default function AboutPanel() {
       <section>
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Privacy</h3>
         <p>
-          No account and no ads; nothing is sold. Google Analytics counts visits and which features are used. Station owners: to hide a species, a station or a location, email arunrajiah@gmail.com and it is removed within two days. Full details: <a href="/privacy" className="text-cyan-400 hover:underline">privacy</a>. The name and logo: <a href="https://github.com/wlnw-org/wildnetwork/blob/main/TRADEMARKS.md" className="text-cyan-400 hover:underline">trademark note</a>.
+          No account and no ads; nothing is sold. Google Analytics counts visits and which features are used, only if you allow it. Station owners: to hide a species, a station or a location, email arunrajiah@gmail.com and it is removed within two days. Full details: <a href="/privacy" className="text-cyan-400 hover:underline">privacy</a>. The name and logo: <a href="https://github.com/wlnw-org/wildnetwork/blob/main/TRADEMARKS.md" className="text-cyan-400 hover:underline">trademark note</a>.
         </p>
       </section>
 

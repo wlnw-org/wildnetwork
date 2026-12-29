@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TR } from "@/components/TR";
+import { ConsentChoice } from "@/components/Analytics";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   description: "What Wildlife Network collects about visitors and station owners, why, how long it is kept, and how to have it removed.",
 };
 
-const UPDATED = "26 December 2026";
+const UPDATED = "29 December 2026";
 
 export default function Privacy() {
   return (
@@ -20,15 +21,16 @@ export default function Privacy() {
           <TR k="Wildlife Network is a free, non-commercial, open source project run by Arun Rajiah in Chennai, India. Most of the site needs no account (researchers can sign in with ORCID, see below). There are no ads, and no data is sold. This page lists everything the site collects. Questions or requests: [arunrajiah@gmail.com](mailto:arunrajiah@gmail.com)." />
         </p>
 
-        <H2><TR k="Visit statistics" /></H2>
+        <h2 id="statistics" className="mt-8 mb-2 text-xl font-semibold text-slate-100"><TR k="Visit statistics" /></h2>
         <p>
-          <TR k="Every page loads Google Analytics, which counts visits so the project can show funders and researchers how it is used. It records the pages you view, the features you use (choosing a species or animal class, playing a year, downloading a CSV, showing coverage, and the kind of visitor you pick in the welcome tour if you pick one), your approximate location at city level, your device and browser, and the site you came from. It sets cookies (named" />{" "}
+          <TR k="If you allow it, the site loads Google Analytics, which counts visits so the project can show funders and researchers how it is used. It records the pages you view, the features you use (choosing a species or animal class, playing a year, downloading a CSV, showing coverage, and the kind of visitor you pick in the welcome tour if you pick one), your approximate location at city level, your device and browser, and the site you came from. It sets cookies (named" />{" "}
           <code className="text-slate-200">_ga</code>
           <TR k=") to recognise a returning browser. Google processes your IP address to do this. Advertising features are off. Detailed visit data is kept for 14 months and then deleted by Google; reports keep only totals after that. Google's own policy: [policies.google.com/privacy](https://policies.google.com/privacy)." />
         </p>
         <p className="mt-2">
-          <TR k="To opt out, block cookies for this site in your browser, use a tracker blocker, or install [Google's Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout). The site works the same either way." />
+          <TR k="Google Analytics only loads after you press Allow in the box shown on your first visit. If you press No thanks, or your browser sends a Global Privacy Control signal, it never loads. The site works the same either way. Your choice is kept in your browser (local storage, wn_consent). Withdrawing is as easy as allowing: use the button below, and the _ga cookies are deleted at once." />
         </p>
+        <ConsentChoice />
 
         <p className="mt-2" id="videos">
           <TR k="Help guides can show our video guides from YouTube. Until you press play, only the cover picture is loaded (from YouTube's image server). Pressing play loads YouTube's player from its privacy-enhanced domain (youtube-nocookie.com), which then follows [Google's privacy policy](https://policies.google.com/privacy)." />
@@ -114,7 +116,7 @@ export default function Privacy() {
           <TR k="The site looks up your IP address in a copy of the free [DB-IP](https://db-ip.com) City Lite database (CC BY 4.0) kept on its own server, which gives an approximate city and a position this site rounds to whole degrees (about 100 km). It is used only to start the map near you and to suggest your town in the alert form. Your address is not sent anywhere for this, and the result is not stored or logged." />
         </p>
         <p>
-          <TR k="The site runs on a DigitalOcean server and its database on Neon, both in the United States. The server processes IP addresses and request details to serve pages and protect the service, and keeps them in logs for a short time. No other cookies or tracking are used." />
+          <TR k="The site runs on a DigitalOcean server and its database on Neon, both in the United States. Cloudflare carries traffic to the site and protects it from attacks. The server processes IP addresses and request details to serve pages and protect the service, and keeps them in logs for a short time. No other cookies or tracking are used." />
         </p>
         <p>
           <TR k="Reference recordings in species panels are streamed straight from xeno-canto.org, and only when you press play (the sonogram image loads with the panel). Your browser then contacts xeno-canto, which sees your IP address. To pick the recordings, this site sends xeno-canto the species name and, for most species, the continent in view. Never your location or a detection's coordinates. Your browser also sends this site the centre of the map rounded to whole degrees (about 100 km), used only to put recordings from that country first; it is not passed to xeno-canto, and it is not sent for sensitive species." />
@@ -127,9 +129,37 @@ export default function Privacy() {
           <TR k="**The daily bird sound quiz** ([/quiz](/quiz)) keeps your results (which sounds you answered, how many were right, your run of days and the area you chose) only in your browser's local storage. Nothing about your answers is sent to this site. To pick your area the first time, the page asks this site for your approximate location (whole degrees, not stored). Visit statistics count when a sound is played, answered (right or not, and the area) or shared. For a class made on [/quiz/class](/quiz/class), the site keeps the class code, its area and, for each day, how many answers chose each name: no names and nothing about who answered. A keyed hash of the address that made the class is kept to limit it to 20 classes a day. Classes and their counts are deleted after 6 months." />
         </p>
 
+        <H2><TR k="Who is responsible" /></H2>
+        <p>
+          <TR k="Arun Rajiah, Chennai, India, decides why and how this data is used (the data fiduciary under India's Digital Personal Data Protection Act, 2023, and the controller under the EU and UK GDPR). He is also the contact for questions and complaints (grievance officer): [arunrajiah@gmail.com](mailto:arunrajiah@gmail.com)." />
+        </p>
+
+        <H2><TR k="Why the site may use your data" /></H2>
+        <p>
+          <TR k="Visit statistics: only with your consent. Email alerts, update emails, station sign-ups, dataset uploads, sign-in and feedback: because you asked for that service, and only to provide it. Short-lived logs, hashed IP addresses and rate limits: to keep the service running and safe (legitimate interest; under India's law, a reasonable use for security). Nothing is used for advertising, profiling or automated decisions about you, and nothing is sold or shared for others' marketing." />
+        </p>
+
+        <H2><TR k="Service providers and transfers" /></H2>
+        <p>
+          <TR k="The providers named on this page process data only to run their part of the service: DigitalOcean, Neon and Resend (United States), Cloudflare (worldwide network), Google (Analytics if you allow it, and the Gemini API for Ask), and ORCID for researcher sign-in. Because the project runs from India and these providers are abroad, your data leaves your country. Each provider's standard data processing terms, including the EU Standard Contractual Clauses where they apply, cover these transfers. No data goes to a country restricted under India's law." />
+        </p>
+
+        <H2><TR k="Children" /></H2>
+        <p>
+          <TR k="The map, species pages and quizzes need no personal data and are open to everyone. Email sign-ups, station registration, uploads and sign-in are for adults. A school or club taking part (for example in Campus Chorus) is registered by a teacher or other adult, and no child's name or contact details are asked for. Visit statistics are not used to track children or to target anything at them. If you think a child under 18 gave us personal data without a parent's consent, write and it will be deleted." />
+        </p>
+
+        <H2><TR k="Security and breaches" /></H2>
+        <p>
+          <TR k="Email addresses and station tokens are stored encrypted, IP addresses only as keyed hashes, and the server accepts only encrypted connections. If a breach affects your personal data, you will be told by email as soon as possible with what happened and what to do, and it will be reported to the Data Protection Board of India and, where the GDPR applies, to the relevant authority within 72 hours." />
+        </p>
+
         <H2><TR k="Removal and your rights" /></H2>
         <p>
-          <TR k="Email [arunrajiah@gmail.com](mailto:arunrajiah@gmail.com) to see, correct or delete anything held about you or your station, to hide a species or a location, or to withdraw a station. Requests are handled within two days. Data already published in a dated, citable release cannot be recalled from people who downloaded it, so future releases will leave it out. You have these rights under India's Digital Personal Data Protection Act, 2023 and, in the EU and UK, under the GDPR." />
+          <TR k="Email [arunrajiah@gmail.com](mailto:arunrajiah@gmail.com) to see, correct, delete or get a copy of anything held about you or your station, to object to a use, to withdraw consent, to hide a species or a location, or to withdraw a station. Under India's law you can also name someone to act for you if you die or cannot act. Requests are usually handled within two days and always within 30 days. Data already published in a dated, citable release cannot be recalled from people who downloaded it, so future releases will leave it out. These rights come from India's Digital Personal Data Protection Act, 2023, the EU and UK GDPR, and similar laws such as Brazil's LGPD and California's privacy law; the site gives them to everyone, wherever you live." />
+        </p>
+        <p className="mt-2">
+          <TR k="If you are not happy with the answer, you can complain to the Data Protection Board of India ([MeitY data protection page](https://www.meity.gov.in/data-protection-framework)), to your country's data protection authority (in the UK the [ICO](https://ico.org.uk), in the EU your [national authority](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en)), or to the authority where you live." />
         </p>
 
         <H2><TR k="Changes" /></H2>
